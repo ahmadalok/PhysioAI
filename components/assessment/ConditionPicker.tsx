@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState, useTransition } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { GoalSelector } from './GoalSelector'
 import type { BodyRegion, Goal } from '@/types'
@@ -34,7 +34,7 @@ export function ConditionPicker({ region, onClose }: ConditionPickerProps) {
   const [selectedCondition, setSelectedCondition] = useState<string | null>(null)
   const [freeText, setFreeText] = useState('')
   const [goal, setGoal] = useState<Goal | null>(null)
-  const [isPending, startTransition] = useTransition()
+  const [isPending, setIsPending] = useState(false)
 
   useEffect(() => {
     setSelectedCondition(null)
@@ -45,7 +45,7 @@ export function ConditionPicker({ region, onClose }: ConditionPickerProps) {
   const conditions = region ? (REGION_CONDITIONS[region] ?? []) : []
   const canGenerate = goal !== null && (selectedCondition !== null || freeText.trim().length > 0)
 
-  const handleGenerate = () => {
+  const handleGenerate = async () => {
     if (!region || !goal) return
     const stored = localStorage.getItem('physioai-guest-token')
     const guestToken = stored ?? (() => {
@@ -53,16 +53,22 @@ export function ConditionPicker({ region, onClose }: ConditionPickerProps) {
       localStorage.setItem('physioai-guest-token', t)
       return t
     })()
-
-    startTransition(async () => {
+    setIsPending(true)
+    try {
       const res = await fetch('/api/generate-program', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ region, condition: selectedCondition, description: freeText || null, goal, guest_token: guestToken }),
       })
+      if (!res.ok) throw new Error('Failed to generate program')
       const data = await res.json()
       if (data.id) router.push(`/program/${data.id}`)
-    })
+    } catch {
+      // show error to user
+      alert('Something went wrong. Please try again.')
+    } finally {
+      setIsPending(false)
+    }
   }
 
   if (!region) {
