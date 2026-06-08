@@ -17,7 +17,7 @@ export function ExerciseCard({ programExercise, isComplete, onToggleComplete }: 
           <p className="text-sm font-medium dark:text-white text-clinical-muted truncate">{exercise.name}</p>
           <p className="text-[10px] dark:text-emd-muted/70 text-clinical-muted/70 mt-0.5">{sets} sets · {reps} reps · {rest_seconds}s rest</p>
         </div>
-        <button onClick={onToggleComplete} className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors ${isComplete ? 'dark:bg-emd-accent dark:border-emd-accent bg-clinical-accent border-clinical-accent' : 'dark:border-emd-accent/30 border-clinical-border'}`}>
+        <button onClick={() => onToggleComplete?.()} className={`w-5 h-5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-colors ${isComplete ? 'dark:bg-emd-accent dark:border-emd-accent bg-clinical-accent border-clinical-accent' : 'dark:border-emd-accent/30 border-clinical-border'}`}>
           {isComplete && <span className="text-white text-[10px] leading-none">✓</span>}
         </button>
       </div>
