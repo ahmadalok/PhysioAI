@@ -48,10 +48,10 @@ create table programs (
 alter table programs enable row level security;
 create policy "Users see own programs"
   on programs for select
-  using (auth.uid() = user_id or user_id is null);
+  using (auth.uid() = user_id);
 create policy "Users insert programs"
   on programs for insert
-  with check (auth.uid() = user_id or user_id is null);
+  with check (auth.uid() = user_id);
 create policy "Users update own programs"
   on programs for update
   using (auth.uid() = user_id);
@@ -68,7 +68,7 @@ create policy "Weeks visible with program"
   using (exists (
     select 1 from programs p
     where p.id = program_id
-    and (p.user_id = auth.uid() or p.user_id is null)
+    and p.user_id = auth.uid()
   ));
 
 -- Program sessions
@@ -85,7 +85,7 @@ create policy "Sessions visible with program"
     select 1 from program_weeks pw
     join programs p on p.id = pw.program_id
     where pw.id = week_id
-    and (p.user_id = auth.uid() or p.user_id is null)
+    and p.user_id = auth.uid()
   ));
 
 -- Program exercises
@@ -107,7 +107,7 @@ create policy "Program exercises visible with program"
     join program_weeks pw on pw.id = ps.week_id
     join programs p on p.id = pw.program_id
     where ps.id = session_id
-    and (p.user_id = auth.uid() or p.user_id is null)
+    and p.user_id = auth.uid()
   ));
 
 -- Session logs
