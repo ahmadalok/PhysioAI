@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createClient as createServiceClient } from '@supabase/supabase-js'
-import { anthropic } from '@/lib/claude/client'
+import { geminiModel } from '@/lib/claude/client'
 import { buildSystemPrompt, buildUserPrompt } from '@/lib/claude/prompts'
 import type { GenerateProgramInput, Exercise } from '@/types'
 import type { ClaudeProgram } from '@/lib/claude/types'
@@ -29,19 +29,15 @@ export async function POST(request: NextRequest) {
     exercises = data ?? []
   }
 
-  // Call Claude
-  const message = await anthropic.messages.create({
-    model: 'claude-sonnet-4-6',
-    max_tokens: 4096,
-    system: buildSystemPrompt(),
-    messages: [{ role: 'user', content: buildUserPrompt(input, exercises) }],
-  })
+  // Call Gemini (free tier: 1,500 requests/day)
+  const fullPrompt = buildSystemPrompt() + '\n\n' + buildUserPrompt(input, exercises)
+  const result = await geminiModel.generateContent(fullPrompt)
+  const rawText = result.response.text()
 
-  const rawText = message.content[0].type === 'text' ? message.content[0].text : ''
   let parsed: ClaudeProgram
   try {
-    // Strip markdown code fences if present
-    const cleaned = rawText.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '').trim()
+    // Strip markdown code fences if present (Gemini sometimes wraps in ```json)
+    const cleaned = rawText.replace(/^```(?:json)?\n?/m, '').replace(/\n?```$/m, '').trim()
     parsed = JSON.parse(cleaned)
   } catch {
     return NextResponse.json({ error: 'Failed to parse AI response' }, { status: 500 })
