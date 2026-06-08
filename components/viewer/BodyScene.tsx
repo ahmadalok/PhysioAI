@@ -63,6 +63,7 @@ export function BodyScene({ layers, filter, onSelectRegion }: BodySceneProps) {
           <BodyModel
             layers={layers}
             filter={filter}
+            hoveredMesh={hoveredMesh}
             onHover={setHoveredMesh}
             onSelect={onSelectRegion}
           />

@@ -16,7 +16,7 @@ const INITIAL_LAYERS: LayerState = {
 
 export function useBodyViewer() {
   const [layers, setLayers] = useState<LayerState>(INITIAL_LAYERS)
-  const [filter, setFilter] = useState<LayerFilter>('all')
+  const [filter, setFilter] = useState<LayerFilter>('All')
   const [selectedRegion, setSelectedRegion] = useState<BodyRegion | null>(null)
   const [hoveredMesh, setHoveredMesh] = useState<string | null>(null)
 

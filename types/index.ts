@@ -81,7 +81,7 @@ export interface GenerateProgramInput {
 
 export type LayerName = 'skin' | 'superficial_muscle' | 'deep_muscle' | 'tendons' | 'nerves' | 'skeleton'
 
-export type LayerFilter = 'all' | 'muscle' | 'nerves' | 'bone' | 'tendons'
+export type LayerFilter = 'All' | 'Muscles' | 'Nerves' | 'Bones' | 'Tendons'
 
 export interface LayerState {
   skin: boolean

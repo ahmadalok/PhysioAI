@@ -27,6 +27,9 @@ const MESH_LAYER_MAP: Record<string, keyof LayerState> = {
   spine: 'skeleton',
   femur_l: 'skeleton',
   femur_r: 'skeleton',
+  Achilles_Tendon: 'tendons',
+  Patellar_Tendon: 'tendons',
+  Rotator_Cuff_Tendon: 'tendons',
 }
 
 // Mesh name → body region
@@ -54,11 +57,12 @@ const MESH_REGION_MAP: Record<string, BodyRegion> = {
 interface BodyModelProps {
   layers: LayerState
   filter: LayerFilter
+  hoveredMesh: string | null
   onHover: (meshName: string | null) => void
   onSelect: (region: BodyRegion) => void
 }
 
-export function BodyModel({ layers, filter, onHover, onSelect }: BodyModelProps) {
+export function BodyModel({ layers, filter, hoveredMesh, onHover, onSelect }: BodyModelProps) {
   const { scene } = useGLTF('/models/body.glb')
   const { raycaster, pointer, camera } = useThree()
   const meshesRef = useRef<THREE.Mesh[]>([])
@@ -66,16 +70,16 @@ export function BodyModel({ layers, filter, onHover, onSelect }: BodyModelProps)
   const layerVisible = useCallback((meshName: string): boolean => {
     const layer = MESH_LAYER_MAP[meshName]
     if (!layer || !layers[layer]) return false
-    if (filter === 'all') return true
-    if (filter === 'muscle') return layer === 'superficial_muscle' || layer === 'deep_muscle'
-    if (filter === 'nerves') return layer === 'nerves'
-    if (filter === 'bone') return layer === 'skeleton'
-    if (filter === 'tendons') return layer === 'tendons'
+    if (filter === 'All') return true
+    if (filter === 'Muscles') return layer === 'superficial_muscle' || layer === 'deep_muscle'
+    if (filter === 'Nerves') return layer === 'nerves'
+    if (filter === 'Bones') return layer === 'skeleton'
+    if (filter === 'Tendons') return layer === 'tendons'
     return true
   }, [layers, filter])
 
   useFrame(() => {
-    // Update mesh visibility based on layer state
+    // Update mesh visibility and hover emissive glow based on layer state
     scene.traverse((child) => {
       if (child instanceof THREE.Mesh) {
         child.visible = layerVisible(child.name)
@@ -83,6 +87,20 @@ export function BodyModel({ layers, filter, onHover, onSelect }: BodyModelProps)
           meshesRef.current.push(child)
         } else if (!child.visible) {
           meshesRef.current = meshesRef.current.filter(m => m !== child)
+        }
+
+        // Hover emissive glow (electric blue)
+        const mats = Array.isArray(child.material) ? child.material : [child.material]
+        for (const mat of mats) {
+          if (mat instanceof THREE.MeshStandardMaterial || mat instanceof THREE.MeshPhysicalMaterial) {
+            if (hoveredMesh === child.name) {
+              mat.emissive.set('#3b82f6')
+              mat.emissiveIntensity = 0.4
+            } else {
+              mat.emissive.set('#000000')
+              mat.emissiveIntensity = 0
+            }
+          }
         }
       }
     })

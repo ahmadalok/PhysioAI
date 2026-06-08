@@ -14,11 +14,11 @@ const LAYER_LABELS: Record<LayerName, string> = {
 }
 
 const FILTERS: { value: LayerFilter; label: string }[] = [
-  { value: 'all', label: 'All' },
-  { value: 'muscle', label: 'Muscle' },
-  { value: 'nerves', label: 'Nerves' },
-  { value: 'bone', label: 'Bone' },
-  { value: 'tendons', label: 'Tendons' },
+  { value: 'All', label: 'All' },
+  { value: 'Muscles', label: 'Muscles' },
+  { value: 'Nerves', label: 'Nerves' },
+  { value: 'Bones', label: 'Bones' },
+  { value: 'Tendons', label: 'Tendons' },
 ]
 
 interface LayerControlsProps {
