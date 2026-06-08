@@ -1,7 +1,7 @@
 // components/viewer/BodyModel.tsx
 'use client'
 
-import { useRef, useCallback } from 'react'
+import { useRef, useCallback, useEffect } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
@@ -66,6 +66,7 @@ export function BodyModel({ layers, filter, hoveredMesh, onHover, onSelect }: Bo
   const { scene } = useGLTF('/models/body.glb')
   const { raycaster, pointer, camera } = useThree()
   const meshesRef = useRef<THREE.Mesh[]>([])
+  const currentHoveredRef = useRef<string | null>(null)
 
   const layerVisible = useCallback((meshName: string): boolean => {
     const layer = MESH_LAYER_MAP[meshName]
@@ -78,18 +79,26 @@ export function BodyModel({ layers, filter, hoveredMesh, onHover, onSelect }: Bo
     return true
   }, [layers, filter])
 
-  useFrame(() => {
-    // Update mesh visibility and hover emissive glow based on layer state
+  // Build meshes list once after GLTF loads
+  useEffect(() => {
+    const meshes: THREE.Mesh[] = []
+    scene.traverse(obj => { if ((obj as THREE.Mesh).isMesh) meshes.push(obj as THREE.Mesh) })
+    meshesRef.current = meshes
+  }, [scene])
+
+  // Update mesh visibility when layers or filter changes
+  useEffect(() => {
     scene.traverse((child) => {
       if (child instanceof THREE.Mesh) {
         child.visible = layerVisible(child.name)
-        if (child.visible && !meshesRef.current.includes(child)) {
-          meshesRef.current.push(child)
-        } else if (!child.visible) {
-          meshesRef.current = meshesRef.current.filter(m => m !== child)
-        }
+      }
+    })
+  }, [scene, layers, filter, layerVisible])
 
-        // Hover emissive glow (electric blue)
+  // Update emissive glow when hoveredMesh changes
+  useEffect(() => {
+    scene.traverse((child) => {
+      if (child instanceof THREE.Mesh) {
         const mats = Array.isArray(child.material) ? child.material : [child.material]
         for (const mat of mats) {
           if (mat instanceof THREE.MeshStandardMaterial || mat instanceof THREE.MeshPhysicalMaterial) {
@@ -104,14 +113,16 @@ export function BodyModel({ layers, filter, hoveredMesh, onHover, onSelect }: Bo
         }
       }
     })
+  }, [scene, hoveredMesh])
 
+  useFrame(() => {
     // Raycasting for hover
     raycaster.setFromCamera(pointer, camera)
     const intersects = raycaster.intersectObjects(meshesRef.current, false)
-    if (intersects.length > 0) {
-      onHover(intersects[0].object.name)
-    } else {
-      onHover(null)
+    const newHovered = intersects.length > 0 ? (intersects[0].object as THREE.Mesh).name : null
+    if (newHovered !== currentHoveredRef.current) {
+      currentHoveredRef.current = newHovered
+      onHover(newHovered)
     }
   })
 

@@ -38,8 +38,7 @@ export function LayerControls({ layers, onToggleLayer, filter, onFilterChange }:
         dark:text-emd-accent text-clinical-accent">LAYERS</p>
 
       <div className="flex flex-col gap-2">
-        {LAYER_ORDER.map((name) => {
-          const idx = LAYER_ORDER.indexOf(name)
+        {LAYER_ORDER.map((name, idx) => {
           // Disabled if an outer layer is off (can't jump layers)
           const outerOff = idx > 0 && !layers[LAYER_ORDER[idx - 1]]
           return (

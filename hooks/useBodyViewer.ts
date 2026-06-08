@@ -18,8 +18,6 @@ export function useBodyViewer() {
   const [layers, setLayers] = useState<LayerState>(INITIAL_LAYERS)
   const [filter, setFilter] = useState<LayerFilter>('All')
   const [selectedRegion, setSelectedRegion] = useState<BodyRegion | null>(null)
-  const [hoveredMesh, setHoveredMesh] = useState<string | null>(null)
-
   // Onion-peel: can only enable a layer if all outer layers are enabled
   // Can only disable a layer if all inner layers are disabled
   const toggleLayer = (name: LayerName) => {
@@ -44,7 +42,5 @@ export function useBodyViewer() {
     setFilter,
     selectedRegion,
     setSelectedRegion,
-    hoveredMesh,
-    setHoveredMesh,
   }
 }

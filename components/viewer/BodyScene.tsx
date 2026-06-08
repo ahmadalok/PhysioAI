@@ -42,15 +42,6 @@ export function BodyScene({ layers, filter, onSelectRegion }: BodySceneProps) {
     <div className="relative flex-1 h-full">
       <HoverTooltip name={tooltip?.name ?? null} region={tooltip?.region ?? null} />
 
-      <div className="absolute bottom-3 right-3 flex flex-col gap-1 z-10">
-        <button className="w-7 h-7 rounded flex items-center justify-center text-sm font-bold
-          dark:bg-emd-surface dark:border dark:border-emd-accent/30 dark:text-emd-accent
-          bg-clinical-surface border border-clinical-border text-clinical-accent">+</button>
-        <button className="w-7 h-7 rounded flex items-center justify-center text-sm font-bold
-          dark:bg-emd-surface dark:border dark:border-emd-accent/30 dark:text-emd-accent
-          bg-clinical-surface border border-clinical-border text-clinical-accent">−</button>
-      </div>
-
       <Canvas
         camera={{ position: [0, 0, 3.5], fov: 45 }}
         style={{ cursor: hoveredMesh ? 'pointer' : 'grab' }}
