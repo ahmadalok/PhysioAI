@@ -52,7 +52,7 @@ export function LayerBar({ layers, onToggleLayer, depth, onToggleDepth }: LayerB
         <button
           key={level}
           onClick={() => onToggleDepth(level)}
-          aria-pressed={depth[level]}
+          aria-pressed={depthDisabled ? undefined : depth[level]}
           disabled={depthDisabled}
           title={depthDisabled ? 'Turn on the Muscles layer to peel depth' : `Toggle ${DEPTH_LABELS[level]} muscles`}
           className={`rounded-md px-2 py-1 text-[10px] transition-colors
