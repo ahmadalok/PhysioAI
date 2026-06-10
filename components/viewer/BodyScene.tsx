@@ -2,69 +2,89 @@
 'use client'
 
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls, Environment } from '@react-three/drei'
-import { Suspense, useState } from 'react'
-import { BodyModel } from './BodyModel'
+import { OrbitControls } from '@react-three/drei'
+import { Suspense, useEffect, useRef, useState } from 'react'
+import { RealisticBody } from './RealisticBody'
 import { HoverTooltip } from './HoverTooltip'
-import type { LayerState, LayerFilter, BodyRegion } from '@/types'
-
-const MESH_DISPLAY_NAMES: Record<string, { name: string; region: string }> = {
-  trapezius: { name: 'Trapezius', region: 'Upper back / neck' },
-  deltoid_l: { name: 'Deltoid (L)', region: 'Shoulder' },
-  deltoid_r: { name: 'Deltoid (R)', region: 'Shoulder' },
-  pectorals: { name: 'Pectoralis Major', region: 'Chest' },
-  rectus_abdominis: { name: 'Rectus Abdominis', region: 'Core / Anterior trunk' },
-  gluteus_maximus: { name: 'Gluteus Maximus', region: 'Glutes / Lower back' },
-  multifidus: { name: 'Multifidus', region: 'Deep lower back' },
-  psoas_l: { name: 'Psoas (L)', region: 'Hip flexor / lumbar' },
-  psoas_r: { name: 'Psoas (R)', region: 'Hip flexor / lumbar' },
-  sciatic_nerve_l: { name: 'Sciatic Nerve (L)', region: 'Lumbar → leg' },
-  sciatic_nerve_r: { name: 'Sciatic Nerve (R)', region: 'Lumbar → leg' },
-  brachial_plexus: { name: 'Brachial Plexus', region: 'Neck / shoulder nerve' },
-  spine: { name: 'Vertebral Column', region: 'Spine' },
-  femur_l: { name: 'Femur (L)', region: 'Thigh bone' },
-  femur_r: { name: 'Femur (R)', region: 'Thigh bone' },
-  infraspinatus_l: { name: 'Infraspinatus (L)', region: 'Rotator cuff' },
-  infraspinatus_r: { name: 'Infraspinatus (R)', region: 'Rotator cuff' },
-}
+import { LayerBar } from './LayerBar'
+import { getMuscle } from '@/lib/anatomy/db'
+import type { LayerState, LayerName } from '@/types'
 
 interface BodySceneProps {
   layers: LayerState
-  filter: LayerFilter
-  onSelectRegion: (region: BodyRegion) => void
+  selectedId: string | null
+  onSelectMuscle: (id: string) => void
+  onToggleLayer: (name: LayerName) => void
 }
 
-export function BodyScene({ layers, filter, onSelectRegion }: BodySceneProps) {
-  const [hoveredMesh, setHoveredMesh] = useState<string | null>(null)
-  const tooltip = hoveredMesh ? MESH_DISPLAY_NAMES[hoveredMesh] : null
+export function BodyScene({ layers, selectedId, onSelectMuscle, onToggleLayer }: BodySceneProps) {
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  const hovered = hoveredId ? getMuscle(hoveredId) : null
+
+  // R3F measures its container on mount via ResizeObserver. Because this scene
+  // is dynamically imported (ssr:false) into a flex column, that first
+  // measurement can land before layout settles, leaving the canvas stuck at the
+  // 300x150 HTML default. Nudge R3F to re-measure after the first paints (when
+  // the column has its real size and R3F's resize listener is attached), and
+  // keep observing for genuine later resizes.
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const nudge = () => window.dispatchEvent(new Event('resize'))
+    const t1 = setTimeout(nudge, 80)
+    const t2 = setTimeout(nudge, 250)
+    const ro = new ResizeObserver(nudge)
+    ro.observe(el)
+    return () => { clearTimeout(t1); clearTimeout(t2); ro.disconnect() }
+  }, [])
 
   return (
-    <div className="relative flex-1 h-full">
-      <HoverTooltip name={tooltip?.name ?? null} region={tooltip?.region ?? null} />
+    <div ref={containerRef} className="relative flex-1 min-w-0 h-full w-full">
+      <LayerBar layers={layers} onToggleLayer={onToggleLayer} />
+      <HoverTooltip name={hovered?.name ?? null} region={hovered?.group ?? null} />
 
       <Canvas
-        camera={{ position: [0, 0, 3.5], fov: 45 }}
-        style={{ cursor: hoveredMesh ? 'pointer' : 'grab' }}
+        dpr={[1, 2]}
+        camera={{ position: [0, 0, 3.6], fov: 45, near: 0.01, far: 100 }}
+        style={{ cursor: hoveredId ? 'pointer' : 'grab' }}
       >
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[2, 4, 2]} intensity={1} />
-        <directionalLight position={[-2, -2, -2]} intensity={0.3} />
-        <Environment preset="city" />
+        <color attach="background" args={['#fbfaf7']} />
+        <ambientLight intensity={0.9} />
+        <directionalLight position={[2, 4, 2]} intensity={1.2} />
+        <directionalLight position={[-2, -2, -2]} intensity={0.4} />
+        <directionalLight position={[0, 0, 5]} intensity={0.6} />
         <Suspense fallback={null}>
-          <BodyModel
+          <RealisticBody
             layers={layers}
-            filter={filter}
-            hoveredMesh={hoveredMesh}
-            onHover={setHoveredMesh}
-            onSelect={onSelectRegion}
+            hoveredId={hoveredId}
+            selectedId={selectedId}
+            onHover={setHoveredId}
+            onSelect={onSelectMuscle}
           />
         </Suspense>
         <OrbitControls
+          target={[0, 0, 0]}
           enablePan={false}
-          minDistance={1.5}
+          enableDamping
+          dampingFactor={0.1}
+          rotateSpeed={0.6}
+          minDistance={1.0}
           maxDistance={6}
         />
       </Canvas>
+
+      {/* CC-BY-SA 3.0 attribution required by the Z-Anatomy source models. */}
+      <a
+        href="https://www.z-anatomy.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute bottom-1 left-2 text-[9px] leading-none
+          dark:text-emd-accent/30 text-clinical-muted/50 hover:underline"
+      >
+        Anatomy: Z-Anatomy (CC BY-SA 3.0)
+      </a>
     </div>
   )
 }
