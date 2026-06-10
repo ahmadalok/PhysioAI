@@ -47,6 +47,13 @@ describe('data integrity', () => {
       expect(valid.has((m as { depth?: string }).depth ?? ''), `${m.id} -> bad depth ${(m as { depth?: string }).depth}`).toBe(true)
     }
   })
+
+  it('the catalog has 54 muscles including chest', () => {
+    expect(catalog.length).toBe(54)
+    expect(muscleIds.has('pectoralis_major')).toBe(true)
+    expect(muscleIds.has('pectoralis_minor')).toBe(true)
+    expect(muscleIds.has('serratus_anterior')).toBe(true)
+  })
 })
 
 describe('lookups', () => {

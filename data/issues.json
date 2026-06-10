@@ -386,4 +386,104 @@
     "relatedIssues": ["shin_splints"],
     "relatedMuscles": ["tibialis_anterior"]
   }
+  ,
+  {
+    "id": "pec_strain",
+    "name": "Pectoralis major strain",
+    "summary": "Overload or tearing of the pectoralis major, often felt at the front of the shoulder or chest during heavy pressing or a sudden eccentric stretch.",
+    "commonCauses": ["heavy bench-press loading", "sudden eccentric stretch under load", "inadequate warm-up before pressing"],
+    "redFlags": ["visible bruising with a palpable gap near the armpit", "sudden pop with immediate weakness in pushing"],
+    "relatedIssues": ["thoracic_outlet_syndrome", "scapular_dyskinesis"],
+    "relatedMuscles": ["pectoralis_major", "pectoralis_minor", "serratus_anterior"]
+  },
+  {
+    "id": "thoracic_outlet_syndrome",
+    "name": "Thoracic outlet syndrome",
+    "summary": "Compression of the nerves or vessels between the scalenes, first rib, and pectoralis minor, producing arm heaviness, tingling, or fatigue with overhead use.",
+    "commonCauses": ["pectoralis minor tightness", "scalene hypertrophy or spasm", "sustained overhead or forward-head postures"],
+    "redFlags": ["persistent hand discoloration or coldness", "progressive grip weakness or muscle wasting"],
+    "relatedIssues": ["pec_strain", "neck_strain"],
+    "relatedMuscles": ["pectoralis_minor", "scalenes", "sternocleidomastoid"]
+  },
+  {
+    "id": "scapular_winging",
+    "name": "Scapular winging",
+    "summary": "Loss of scapular control where the medial border lifts off the ribcage, commonly from serratus anterior weakness, impairing overhead reach.",
+    "commonCauses": ["serratus anterior weakness or inhibition", "long thoracic nerve irritation", "poor scapulothoracic control"],
+    "redFlags": ["sudden winging after a traumatic stretch injury", "associated diffuse shoulder-girdle weakness"],
+    "relatedIssues": ["scapular_dyskinesis"],
+    "relatedMuscles": ["serratus_anterior", "lower_trapezius", "rhomboids"]
+  },
+  {
+    "id": "biceps_tendinopathy",
+    "name": "Biceps tendinopathy",
+    "summary": "Irritation of the long head of biceps in the bicipital groove, producing anterior shoulder pain with lifting, curling, or overhead reaching.",
+    "commonCauses": ["repetitive lifting or curling", "co-existing rotator-cuff dysfunction", "rapid increase in pulling volume"],
+    "redFlags": ["sudden pop with a bulging 'Popeye' deformity", "marked weakness in elbow flexion or supination"],
+    "relatedIssues": ["subacromial_impingement", "triceps_tendinopathy"],
+    "relatedMuscles": ["biceps_brachii", "brachialis"]
+  },
+  {
+    "id": "triceps_tendinopathy",
+    "name": "Triceps tendinopathy",
+    "summary": "Overload of the triceps tendon at the back of the elbow, painful with pressing, dips, or repeated extension under load.",
+    "commonCauses": ["repetitive pressing or dips", "rapid load progression", "insufficient elbow-extensor capacity"],
+    "redFlags": ["sudden pain with inability to actively straighten the elbow", "palpable gap above the olecranon"],
+    "relatedIssues": ["biceps_tendinopathy"],
+    "relatedMuscles": ["triceps_brachii"]
+  },
+  {
+    "id": "lateral_epicondylalgia",
+    "name": "Lateral epicondylalgia (tennis elbow)",
+    "summary": "Degenerative overload of the common wrist-extensor origin at the outer elbow, painful with gripping and resisted wrist extension.",
+    "commonCauses": ["repetitive gripping and wrist extension", "sudden increase in manual or racquet load", "wrist-extensor weakness"],
+    "redFlags": ["pain with night rest and progressive grip loss", "numbness suggesting nerve entrapment"],
+    "relatedIssues": ["medial_epicondylalgia"],
+    "relatedMuscles": ["wrist_extensors", "brachioradialis"]
+  },
+  {
+    "id": "medial_epicondylalgia",
+    "name": "Medial epicondylalgia (golfer's elbow)",
+    "summary": "Overload of the common wrist-flexor origin at the inner elbow, painful with gripping and resisted wrist flexion or pronation.",
+    "commonCauses": ["repetitive gripping and wrist flexion", "throwing or swinging load spikes", "wrist-flexor overload"],
+    "redFlags": ["tingling into the ring and little fingers", "progressive grip weakness"],
+    "relatedIssues": ["lateral_epicondylalgia"],
+    "relatedMuscles": ["wrist_flexors"]
+  },
+  {
+    "id": "it_band_syndrome",
+    "name": "Iliotibial band syndrome",
+    "summary": "Lateral knee or hip pain from overload of the iliotibial band and its tensor fasciae latae and gluteal anchors, typically aggravated by running and descending stairs.",
+    "commonCauses": ["rapid increase in running volume", "hip abductor weakness", "downhill or cambered-surface running"],
+    "redFlags": ["lateral knee swelling with locking", "pain unremitting at rest"],
+    "relatedIssues": ["glute_med_tendinopathy", "patellofemoral_pain"],
+    "relatedMuscles": ["tensor_fasciae_latae", "gluteus_maximus", "vastus_lateralis"]
+  },
+  {
+    "id": "pes_anserine_bursitis",
+    "name": "Pes anserine bursitis",
+    "summary": "Irritation of the bursa under the conjoined sartorius, gracilis, and semitendinosus tendons on the inner shin, painful with stairs and resisted knee flexion.",
+    "commonCauses": ["medial knee overload", "valgus knee alignment", "tight medial hamstring and adductor group"],
+    "redFlags": ["marked warmth and swelling suggesting infection", "fever with localized redness"],
+    "relatedIssues": ["patellofemoral_pain"],
+    "relatedMuscles": ["sartorius", "gracilis", "semitendinosus"]
+  },
+  {
+    "id": "tibialis_posterior_dysfunction",
+    "name": "Tibialis posterior dysfunction",
+    "summary": "Overload or degeneration of the tibialis posterior tendon behind the inner ankle, leading to medial pain and a progressively flattening arch.",
+    "commonCauses": ["repetitive loading with foot pronation", "sudden increase in walking or running", "obesity or chronic overload"],
+    "redFlags": ["inability to perform a single-leg heel raise", "rapidly collapsing arch with deformity"],
+    "relatedIssues": ["shin_splints"],
+    "relatedMuscles": ["tibialis_posterior", "soleus"]
+  },
+  {
+    "id": "peroneal_tendinopathy",
+    "name": "Peroneal tendinopathy",
+    "summary": "Overload of the fibularis (peroneal) tendons along the outer ankle, painful with weight-bearing eversion and after ankle sprains.",
+    "commonCauses": ["recurrent ankle sprains", "lateral ankle overload", "rapid change in training surface or volume"],
+    "redFlags": ["snapping sensation with tendon subluxation", "sudden loss of eversion strength"],
+    "relatedIssues": ["achilles_tendinopathy"],
+    "relatedMuscles": ["fibularis_longus"]
+  }
 ]
