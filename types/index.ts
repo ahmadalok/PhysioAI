@@ -70,6 +70,19 @@ export interface Program {
   program_weeks: ProgramWeek[]
 }
 
+export interface IssueCause {
+  condition: string
+  region: BodyRegion
+  explanation: string
+}
+
+export interface IssueAnalysis {
+  region: BodyRegion | null
+  seek_medical_attention: boolean
+  advice: string
+  causes: IssueCause[]
+}
+
 export interface GenerateProgramInput {
   region: BodyRegion
   condition: string | null
@@ -79,20 +92,42 @@ export interface GenerateProgramInput {
   guest_token?: string
 }
 
-export type LayerName = 'skin' | 'superficial_muscle' | 'deep_muscle' | 'tendons' | 'nerves' | 'skeleton'
-
-export type LayerFilter = 'All' | 'Muscles' | 'Nerves' | 'Bones' | 'Tendons'
+// Anatomical systems, mapped 1:1 to the Z-Anatomy layer .glb files in
+// /public/models/anatomy. Toggled independently (like Zygote Body), not
+// onion-peeled — you can show muscles over the skeleton with skin hidden.
+export type LayerName = 'skin' | 'muscles' | 'skeleton' | 'nerves'
 
 export interface LayerState {
   skin: boolean
-  superficial_muscle: boolean
-  deep_muscle: boolean
-  tendons: boolean
-  nerves: boolean
+  muscles: boolean
   skeleton: boolean
+  nerves: boolean
 }
 
-// Onion-peel order — index = depth (0 = outermost)
-export const LAYER_ORDER: LayerName[] = [
-  'skin', 'superficial_muscle', 'deep_muscle', 'tendons', 'nerves', 'skeleton'
-]
+// Render order, outermost first (used only for stable list ordering in the UI).
+export const LAYER_ORDER: LayerName[] = ['skin', 'muscles', 'skeleton', 'nerves']
+
+// --- Per-muscle anatomy + local issue database (data/muscle-catalog.json,
+// data/issues.json). These power the click-a-muscle -> see-issues flow. They are
+// hand-authored, frozen, and read with zero runtime AI. ---
+
+export type MuscleSide = 'left' | 'right' | 'bilateral'
+
+export interface Muscle {
+  id: string              // stable key; equals the mesh node name in muscles.glb
+  name: string            // friendly display name
+  group: string           // clinical grouping (e.g. "Rotator cuff")
+  region: BodyRegion      // coarse region tag, reused by the program generator
+  side: MuscleSide
+  issues: string[]        // Issue.id references (resolved against issues.json)
+}
+
+export interface Issue {
+  id: string
+  name: string
+  summary: string
+  commonCauses: string[]
+  redFlags: string[]
+  relatedIssues: string[]   // other Issue.id values
+  relatedMuscles: string[]  // Muscle.id values
+}
