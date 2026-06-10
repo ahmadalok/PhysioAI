@@ -91,5 +91,119 @@
   "Soleus muscle.r": "soleus__r",
 
   "Tibialis anterior muscle.l": "tibialis_anterior__l",
-  "Tibialis anterior muscle.r": "tibialis_anterior__r"
+  "Tibialis anterior muscle.r": "tibialis_anterior__r",
+
+  "Clavicular head of pectoralis major muscle.l": "pectoralis_major__l",
+  "Sternocostal head of pectoralis major muscle.l": "pectoralis_major__l",
+  "(Abdominal part of pectoralis major muscle).l": "pectoralis_major__l",
+  "Clavicular head of pectoralis major muscle.r": "pectoralis_major__r",
+  "Sternocostal head of pectoralis major muscle.r": "pectoralis_major__r",
+  "(Abdominal part of pectoralis major muscle).r": "pectoralis_major__r",
+
+  "Pectoralis minor muscle.l": "pectoralis_minor__l",
+  "Pectoralis minor muscle.r": "pectoralis_minor__r",
+
+  "Serratus anterior muscle.l": "serratus_anterior__l",
+  "Serratus anterior muscle.r": "serratus_anterior__r",
+
+  "Teres major muscle.l": "teres_major__l",
+  "Teres major muscle.r": "teres_major__r",
+
+  "Long head of biceps brachii.l": "biceps_brachii__l",
+  "Short head of biceps brachii.l": "biceps_brachii__l",
+  "Long head of biceps brachii.r": "biceps_brachii__r",
+  "Short head of biceps brachii.r": "biceps_brachii__r",
+
+  "Long head of triceps brachii.l": "triceps_brachii__l",
+  "Lateral head of triceps brachii.l": "triceps_brachii__l",
+  "Medial head of triceps brachii.l": "triceps_brachii__l",
+  "Long head of triceps brachii.r": "triceps_brachii__r",
+  "Lateral head of triceps brachii.r": "triceps_brachii__r",
+  "Medial head of triceps brachii.r": "triceps_brachii__r",
+
+  "Brachialis muscle.l": "brachialis__l",
+  "Brachialis muscle.r": "brachialis__r",
+
+  "Brachioradialis muscle.l": "brachioradialis__l",
+  "Brachioradialis muscle.r": "brachioradialis__r",
+
+  "Flexor carpi radialis.l": "wrist_flexors__l",
+  "Palmaris longus muscle.l": "wrist_flexors__l",
+  "Humeral head of flexor carpi ulnaris.l": "wrist_flexors__l",
+  "Ulnar head of flexor carpi ulnaris.l": "wrist_flexors__l",
+  "Flexor carpi radialis.r": "wrist_flexors__r",
+  "Palmaris longus muscle.r": "wrist_flexors__r",
+  "Humeral head of flexor carpi ulnaris.r": "wrist_flexors__r",
+  "Ulnar head of flexor carpi ulnaris.r": "wrist_flexors__r",
+
+  "Extensor carpi radialis longus.l": "wrist_extensors__l",
+  "Extensor carpi radialis brevis.l": "wrist_extensors__l",
+  "Extensor digitorum.l": "wrist_extensors__l",
+  "Humeral head of extensor carpi ulnaris.l": "wrist_extensors__l",
+  "Ulnar head of extensor carpi ulnaris.l": "wrist_extensors__l",
+  "Extensor carpi radialis longus.r": "wrist_extensors__r",
+  "Extensor carpi radialis brevis.r": "wrist_extensors__r",
+  "Extensor digitorum.r": "wrist_extensors__r",
+  "Humeral head of extensor carpi ulnaris.r": "wrist_extensors__r",
+  "Ulnar head of extensor carpi ulnaris.r": "wrist_extensors__r",
+
+  "Transverse part of trapezius muscle.l": "middle_trapezius__l",
+  "Transverse part of trapezius muscle.r": "middle_trapezius__r",
+
+  "Ascending part of trapezius muscle.l": "lower_trapezius__l",
+  "Ascending part of trapezius muscle.r": "lower_trapezius__r",
+
+  "Splenius capitis muscle.l": "splenius__l",
+  "Splenius colli muscle.l": "splenius__l",
+  "Splenius capitis muscle.r": "splenius__r",
+  "Splenius colli muscle.r": "splenius__r",
+
+  "Scalenus anterior muscle.l": "scalenes__l",
+  "Scalenus medius muscle.l": "scalenes__l",
+  "Scalenus posterior muscle.l": "scalenes__l",
+  "Scalenus anterior muscle.r": "scalenes__r",
+  "Scalenus medius muscle.r": "scalenes__r",
+  "Scalenus posterior muscle.r": "scalenes__r",
+
+  "Internal abdominal oblique muscle.l": "internal_oblique__l",
+  "Internal abdominal oblique muscle.r": "internal_oblique__r",
+
+  "Transversus abdominis muscle.l": "transversus_abdominis__l",
+  "Transversus abdominis muscle.r": "transversus_abdominis__r",
+
+  "Gluteus minimus muscle.l": "gluteus_minimus__l",
+  "Gluteus minimus muscle.r": "gluteus_minimus__r",
+
+  "Tensor fasciae latae.l": "tensor_fasciae_latae__l",
+  "Tensor fasciae latae.r": "tensor_fasciae_latae__r",
+
+  "Iliacus muscle.l": "iliacus__l",
+  "Iliacus muscle.r": "iliacus__r",
+
+  "Sartorius muscle.l": "sartorius__l",
+  "Sartorius muscle.r": "sartorius__r",
+
+  "Gracilis muscle.l": "gracilis__l",
+  "Gracilis muscle.r": "gracilis__r",
+
+  "Adductor magnus.l": "adductor_magnus__l",
+  "Adductor magnus.r": "adductor_magnus__r",
+
+  "Pectineus muscle.l": "pectineus__l",
+  "Pectineus muscle.r": "pectineus__r",
+
+  "Vastus lateralis muscle.l": "vastus_lateralis__l",
+  "Vastus lateralis muscle.r": "vastus_lateralis__r",
+
+  "Vastus intermedius muscle.l": "vastus_intermedius__l",
+  "Vastus intermedius muscle.r": "vastus_intermedius__r",
+
+  "Semimembranosus muscle.l": "semimembranosus__l",
+  "Semimembranosus muscle.r": "semimembranosus__r",
+
+  "Tibialis posterior muscle.l": "tibialis_posterior__l",
+  "Tibialis posterior muscle.r": "tibialis_posterior__r",
+
+  "Fibularis longus muscle.l": "fibularis_longus__l",
+  "Fibularis longus muscle.r": "fibularis_longus__r"
 }
