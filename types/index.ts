@@ -112,12 +112,23 @@ export const LAYER_ORDER: LayerName[] = ['muscles', 'skeleton', 'nerves']
 
 export type MuscleSide = 'left' | 'right' | 'bilateral'
 
+// Anatomical layering used by the body-wide depth toggles. A superficial muscle
+// sits nearest the skin; deep muscles are hidden beneath others until peeled.
+export type MuscleDepth = 'superficial' | 'intermediate' | 'deep'
+
+// On/off state for each depth band (all true = show everything).
+export type DepthState = Record<MuscleDepth, boolean>
+
+// Stable render/UI order for the three depth bands.
+export const DEPTH_ORDER: MuscleDepth[] = ['superficial', 'intermediate', 'deep']
+
 export interface Muscle {
   id: string              // stable key; equals the mesh node name in muscles.glb
   name: string            // friendly display name
   group: string           // clinical grouping (e.g. "Rotator cuff")
   region: BodyRegion      // coarse region tag, reused by the program generator
   side: MuscleSide
+  depth: MuscleDepth      // anatomical layer for the depth-toggle peel control
   issues: string[]        // Issue.id references (resolved against issues.json)
 }
 

@@ -40,6 +40,13 @@ describe('data integrity', () => {
       }
     }
   })
+
+  it('every muscle has a valid depth', () => {
+    const valid = new Set(['superficial', 'intermediate', 'deep'])
+    for (const m of catalog) {
+      expect(valid.has((m as { depth?: string }).depth ?? ''), `${m.id} -> bad depth ${(m as { depth?: string }).depth}`).toBe(true)
+    }
+  })
 })
 
 describe('lookups', () => {
