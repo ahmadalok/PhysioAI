@@ -5,8 +5,8 @@ import { useRef, useCallback, useMemo, useState, useEffect, Suspense } from 'rea
 import { useGLTF } from '@react-three/drei'
 import { type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
-import type { LayerState, LayerName } from '@/types'
-import { muscleIdFromMeshName } from '@/lib/anatomy/db'
+import type { LayerState, LayerName, DepthState } from '@/types'
+import { muscleIdFromMeshName, getMuscle } from '@/lib/anatomy/db'
 
 const TARGET_HEIGHT = 2.3 // world units tall
 const FLOOR_Y = -1.15     // world Y where the feet rest
@@ -89,8 +89,27 @@ function paintHighlight(
   }
 }
 
+// Show/hide each muscle mesh by its anatomical depth. Like paintHighlight, this
+// mutates the Three.js scene graph (mesh.visible), so it lives at module scope to
+// satisfy the React Compiler's immutability rule. A muscle is visible only when the
+// Muscles layer is on AND its depth band is toggled on. Hidden meshes are skipped by
+// R3F's raycaster, so picking the deep layer "through" a hidden superficial muscle
+// works automatically.
+function applyDepthVisibility(
+  byId: Map<string, THREE.Mesh[]>,
+  depth: DepthState,
+  musclesVisible: boolean,
+) {
+  for (const [id, meshes] of byId) {
+    const d = getMuscle(id)?.depth
+    const show = musclesVisible && (d ? depth[d] : true)
+    for (const mesh of meshes) mesh.visible = show
+  }
+}
+
 interface RealisticBodyProps {
   layers: LayerState
+  depth: DepthState
   hoveredId: string | null
   selectedId: string | null
   onHover: (id: string | null) => void
@@ -103,7 +122,7 @@ function Layer({ file, visible }: { file: string; visible: boolean }) {
   return <primitive object={obj} visible={visible} />
 }
 
-export function RealisticBody({ layers, hoveredId, selectedId, onHover, onSelect }: RealisticBodyProps) {
+export function RealisticBody({ layers, depth, hoveredId, selectedId, onHover, onSelect }: RealisticBodyProps) {
   const skeleton = useGLTF(LAYER_FILES.skeleton)
   const muscles = useGLTF(LAYER_FILES.muscles)
   const hoverRef = useRef<string | null>(null)
@@ -153,6 +172,12 @@ export function RealisticBody({ layers, hoveredId, selectedId, onHover, onSelect
   useEffect(() => {
     paintHighlight(byId, hoveredId, selectedId)
   }, [byId, hoveredId, selectedId])
+
+  // Show/hide muscle meshes by depth band whenever the toggles change or the
+  // Muscles layer flips. Keyed on byId so it also runs once after mount.
+  useEffect(() => {
+    applyDepthVisibility(byId, depth, layers.muscles)
+  }, [byId, depth, layers.muscles])
 
   const handleMove = useCallback((e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
