@@ -1,7 +1,9 @@
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { createClient as createServiceClient } from '@supabase/supabase-js'
 import { PerspectivesStrip } from '@/components/program/PerspectivesStrip'
 import { WeeklyCalendarClient } from '@/components/program/WeeklyCalendarClient'
+import type { ProgramWeek } from '@/types'
 
 interface Props { params: Promise<{ id: string }> }
 
@@ -10,13 +12,24 @@ export default async function ProgramPage({ params }: Props) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  const { data: program } = await supabase
+  // Guest programs are stored with user_id null and read via the service role,
+  // since RLS (anon) can't see them. The unguessable UUID id is the access token.
+  const serviceClient = createServiceClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!
+  )
+
+  const { data: program } = await serviceClient
     .from('programs')
     .select(`*, program_weeks(*, program_sessions(*, program_exercises(*, exercise:exercises(*))))`)
     .eq('id', id)
     .single()
 
   if (!program) notFound()
+
+  // A program owned by a user is private to that user; guest (null) programs are
+  // reachable by anyone holding the UUID.
+  if (program.user_id && program.user_id !== user?.id) notFound()
 
   if (program.seek_medical_attention) {
     return (
@@ -30,9 +43,10 @@ export default async function ProgramPage({ params }: Props) {
     )
   }
 
-  const allSessions = (program.program_weeks as any[])
-    .sort((a: any, b: any) => a.week_number - b.week_number)
-    .flatMap((w: any) => (w.program_sessions as any[]).sort((a: any, b: any) => a.day_number - b.day_number))
+  const allSessions = (program.program_weeks as ProgramWeek[])
+    .slice()
+    .sort((a, b) => a.week_number - b.week_number)
+    .flatMap(w => w.program_sessions.slice().sort((a, b) => a.day_number - b.day_number))
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-8">

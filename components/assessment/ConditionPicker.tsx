@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { GoalSelector } from './GoalSelector'
 import type { BodyRegion, Goal } from '@/types'
@@ -24,23 +24,37 @@ const REGION_LABELS: Record<string, string> = {
   elbow: 'Elbow', wrist: 'Wrist', chest: 'Chest', core: 'Core',
 }
 
+const POPULAR: { label: string; region: BodyRegion }[] = [
+  { label: 'Lower Back', region: 'lower_back' },
+  { label: 'Knee', region: 'knee' },
+  { label: 'Shoulder', region: 'shoulder' },
+  { label: 'Neck', region: 'neck' },
+]
+
 interface ConditionPickerProps {
   region: BodyRegion | null
+  seedDescription?: string
   onClose: () => void
 }
 
-export function ConditionPicker({ region, onClose }: ConditionPickerProps) {
+export function ConditionPicker({ region, seedDescription, onClose }: ConditionPickerProps) {
   const router = useRouter()
   const [selectedCondition, setSelectedCondition] = useState<string | null>(null)
   const [freeText, setFreeText] = useState('')
   const [goal, setGoal] = useState<Goal | null>(null)
   const [isPending, setIsPending] = useState(false)
 
-  useEffect(() => {
+  // Reset the form whenever the selected region or the Gemini seed changes.
+  // React's render-phase "store the previous value" pattern (no effect): when the
+  // inputs differ from the last render, adjust state directly during render.
+  const syncKey = `${region ?? ''}|${seedDescription ?? ''}`
+  const [prevSyncKey, setPrevSyncKey] = useState(syncKey)
+  if (prevSyncKey !== syncKey) {
+    setPrevSyncKey(syncKey)
     setSelectedCondition(null)
-    setFreeText('')
+    setFreeText(seedDescription ?? '')
     setGoal(null)
-  }, [region])
+  }
 
   const conditions = region ? (REGION_CONDITIONS[region] ?? []) : []
   const canGenerate = goal !== null && (selectedCondition !== null || freeText.trim().length > 0)
@@ -72,17 +86,66 @@ export function ConditionPicker({ region, onClose }: ConditionPickerProps) {
   }
 
   if (!region) {
+    const steps = [
+      { n: '1', t: 'Pick an area', d: 'Click anywhere on the 3D body, or describe your issue below.' },
+      { n: '2', t: 'Choose a goal', d: 'Tell us if you want to recover, strengthen, or return to sport.' },
+      { n: '3', t: 'Get your plan', d: 'We generate an evidence-based 4-week program in seconds.' },
+    ]
     return (
-      <div className="w-52 h-full p-5 flex items-center justify-center dark:bg-emd-bg dark:border-l dark:border-emd-accent/10 bg-clinical-bg border-l border-clinical-border">
-        <p className="text-xs text-center dark:text-emd-muted/50 text-clinical-muted/50">
-          Click any area on the body to begin
+      <div className="w-52 h-full p-4 flex flex-col gap-5 overflow-y-auto dark:bg-emd-bg dark:border-r dark:border-emd-accent/10 bg-clinical-bg border-r border-clinical-border">
+        <div>
+          <p className="text-[11px] font-semibold dark:text-emd-accent text-clinical-accent">
+            Personalised physiotherapy
+          </p>
+          <p className="text-[10px] mt-1 leading-relaxed dark:text-emd-muted/70 text-clinical-muted/70">
+            Find the source of your pain and get a guided rehab program built around it.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-[9px] tracking-widest font-semibold dark:text-emd-muted/50 text-clinical-muted/50">
+            HOW IT WORKS
+          </p>
+          {steps.map(s => (
+            <div key={s.n} className="flex gap-2.5">
+              <div className="shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold
+                dark:bg-emd-accent/15 dark:text-emd-accent bg-clinical-surface text-clinical-accent">
+                {s.n}
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold dark:text-emd-muted text-clinical-muted">{s.t}</p>
+                <p className="text-[9px] leading-snug dark:text-emd-muted/55 text-clinical-muted/55">{s.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <p className="text-[9px] tracking-widest font-semibold dark:text-emd-muted/50 text-clinical-muted/50">
+            POPULAR AREAS
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {POPULAR.map(p => (
+              <span
+                key={p.region}
+                className="px-2.5 py-1 rounded-md text-[9px] border
+                  dark:bg-emd-surface dark:border-emd-accent/15 dark:text-emd-muted/70
+                  bg-clinical-surface border-clinical-border text-clinical-muted/70">
+                {p.label}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-auto text-[9px] text-center leading-snug dark:text-emd-muted/40 text-clinical-muted/40">
+          Rotate the body by dragging · scroll to zoom · click an area to start
         </p>
       </div>
     )
   }
 
   return (
-    <div className="w-52 h-full p-4 flex flex-col gap-4 overflow-y-auto dark:bg-emd-bg dark:border-l dark:border-emd-accent/10 bg-clinical-bg border-l border-clinical-border">
+    <div className="w-52 h-full p-4 flex flex-col gap-4 overflow-y-auto dark:bg-emd-bg dark:border-r dark:border-emd-accent/10 bg-clinical-bg border-r border-clinical-border">
       <div className="flex items-center justify-between">
         <p className="text-[10px] tracking-widest font-semibold dark:text-emd-accent text-clinical-accent">
           {REGION_LABELS[region] ?? region.toUpperCase()}

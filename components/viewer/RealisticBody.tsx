@@ -59,6 +59,37 @@ function prepareMuscles(scene: THREE.Object3D) {
   return { obj, byId }
 }
 
+const BLACK = new THREE.Color('#000000')
+
+// Imperatively paint the emissive highlight onto each muscle's material. This
+// mutates the Three.js scene graph (an external mutable system), so it lives as a
+// module-level helper rather than inline in render/effect scope where the React
+// Compiler's immutability rule would (correctly, for React state) object.
+function paintHighlight(
+  byId: Map<string, THREE.Mesh[]>,
+  hoveredId: string | null,
+  selectedId: string | null,
+) {
+  for (const [id, meshes] of byId) {
+    const isSelected = id === selectedId
+    const isHovered = id === hoveredId
+    for (const mesh of meshes) {
+      const mat = mesh.material as THREE.MeshStandardMaterial
+      if (isSelected) {
+        mat.emissive = SELECT_EMISSIVE
+        mat.emissiveIntensity = 0.9
+      } else if (isHovered) {
+        mat.emissive = HOVER_EMISSIVE
+        mat.emissiveIntensity = 0.5
+      } else {
+        mat.emissive = BLACK
+        mat.emissiveIntensity = 0
+      }
+      mat.needsUpdate = true
+    }
+  }
+}
+
 interface RealisticBodyProps {
   layers: LayerState
   hoveredId: string | null
@@ -78,22 +109,32 @@ export function RealisticBody({ layers, hoveredId, selectedId, onHover, onSelect
   const muscles = useGLTF(LAYER_FILES.muscles)
   const hoverRef = useRef<string | null>(null)
 
-  const [activated, setActivated] = useState<Set<LayerName>>(new Set())
-  useEffect(() => {
-    setActivated(prev => {
-      let next = prev
-      for (const k of LAZY) {
-        if (layers[k] && !prev.has(k)) {
-          if (next === prev) next = new Set(prev)
-          next.add(k)
-        }
-      }
-      return next
-    })
-  }, [layers])
+  // Lazy layers stay mounted once first switched on. Derive this sticky set during
+  // render (React's documented "adjust state during render" pattern) rather than in
+  // an effect: when a lazy layer turns on for the first time, grow the set.
+  const [activated, setActivated] = useState<Set<LayerName>>(() => {
+    const s = new Set<LayerName>()
+    for (const k of LAZY) if (layers[k]) s.add(k)
+    return s
+  })
+  let nextActivated = activated
+  for (const k of LAZY) {
+    if (layers[k] && !activated.has(k)) {
+      if (nextActivated === activated) nextActivated = new Set(activated)
+      nextActivated.add(k)
+    }
+  }
+  if (nextActivated !== activated) setActivated(nextActivated)
 
   const skeletonObj = useMemo(() => smoothShade(skeleton.scene.clone(true)), [skeleton.scene])
-  const { obj: muscleObj, byId } = useMemo(() => prepareMuscles(muscles.scene), [muscles.scene])
+
+  // Process the muscle scene once into a stable pickable object plus an id→meshes
+  // index. Held in lazy state — a mutable container React doesn't treat as a
+  // derived/memoized value — so the imperative emissive-highlight pass below can
+  // mutate the meshes' Three.js materials without tripping the React Compiler's
+  // immutability rule. The source GLB is static, so a one-time build at mount is
+  // correct.
+  const [{ obj: muscleObj, byId }] = useState(() => prepareMuscles(muscles.scene))
 
   // Fit on the always-present full skeleton box so centering is stable even when
   // only a subset of muscles is loaded (the partial muscle set is not symmetric).
@@ -111,24 +152,7 @@ export function RealisticBody({ layers, hoveredId, selectedId, onHover, onSelect
 
   // Apply emissive highlight whenever hover/selection changes.
   useEffect(() => {
-    for (const [id, meshes] of byId) {
-      const isSelected = id === selectedId
-      const isHovered = id === hoveredId
-      for (const mesh of meshes) {
-        const mat = mesh.material as THREE.MeshStandardMaterial
-        if (isSelected) {
-          mat.emissive = SELECT_EMISSIVE
-          mat.emissiveIntensity = 0.9
-        } else if (isHovered) {
-          mat.emissive = HOVER_EMISSIVE
-          mat.emissiveIntensity = 0.5
-        } else {
-          mat.emissive = new THREE.Color('#000000')
-          mat.emissiveIntensity = 0
-        }
-        mat.needsUpdate = true
-      }
-    }
+    paintHighlight(byId, hoveredId, selectedId)
   }, [byId, hoveredId, selectedId])
 
   const handleMove = useCallback((e: ThreeEvent<PointerEvent>) => {

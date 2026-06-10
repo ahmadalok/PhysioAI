@@ -10,7 +10,12 @@ export function SessionDetail({ session, userId }: SessionDetailProps) {
   const [completed, setCompleted] = useState<Set<string>>(new Set())
   const [sessionMarked, setSessionMarked] = useState(false)
   const toggleComplete = (exerciseId: string) => {
-    setCompleted(prev => { const n = new Set(prev); n.has(exerciseId) ? n.delete(exerciseId) : n.add(exerciseId); return n })
+    setCompleted(prev => {
+      const n = new Set(prev)
+      if (n.has(exerciseId)) n.delete(exerciseId)
+      else n.add(exerciseId)
+      return n
+    })
   }
   const allDone = session.program_exercises.length > 0 && session.program_exercises.every(e => completed.has(e.exercise_id))
   const markSessionComplete = async () => {
