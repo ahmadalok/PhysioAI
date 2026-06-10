@@ -1,0 +1,210 @@
+[
+  {
+    "id": "supraspinatus",
+    "name": "Supraspinatus",
+    "group": "Rotator cuff",
+    "region": "shoulder",
+    "side": "bilateral",
+    "issues": ["supraspinatus_tendinopathy", "subacromial_impingement", "rotator_cuff_tear"]
+  },
+  {
+    "id": "infraspinatus",
+    "name": "Infraspinatus",
+    "group": "Rotator cuff",
+    "region": "shoulder",
+    "side": "bilateral",
+    "issues": ["rotator_cuff_tear", "subacromial_impingement", "posterior_shoulder_tightness"]
+  },
+  {
+    "id": "subscapularis",
+    "name": "Subscapularis",
+    "group": "Rotator cuff",
+    "region": "shoulder",
+    "side": "bilateral",
+    "issues": ["rotator_cuff_tear", "internal_impingement"]
+  },
+  {
+    "id": "teres_minor",
+    "name": "Teres minor",
+    "group": "Rotator cuff",
+    "region": "shoulder",
+    "side": "bilateral",
+    "issues": ["rotator_cuff_tear", "posterior_shoulder_tightness"]
+  },
+  {
+    "id": "deltoid",
+    "name": "Deltoid",
+    "group": "Shoulder",
+    "region": "shoulder",
+    "side": "bilateral",
+    "issues": ["deltoid_strain", "subacromial_impingement"]
+  },
+  {
+    "id": "upper_trapezius",
+    "name": "Upper trapezius",
+    "group": "Trapezius",
+    "region": "neck",
+    "side": "bilateral",
+    "issues": ["upper_trap_tension", "cervicogenic_headache", "neck_strain"]
+  },
+  {
+    "id": "levator_scapulae",
+    "name": "Levator scapulae",
+    "group": "Neck",
+    "region": "neck",
+    "side": "bilateral",
+    "issues": ["levator_scapulae_syndrome", "neck_strain"]
+  },
+  {
+    "id": "sternocleidomastoid",
+    "name": "Sternocleidomastoid",
+    "group": "Neck",
+    "region": "neck",
+    "side": "bilateral",
+    "issues": ["torticollis", "neck_strain"]
+  },
+  {
+    "id": "rhomboids",
+    "name": "Rhomboids",
+    "group": "Scapular",
+    "region": "upper_back",
+    "side": "bilateral",
+    "issues": ["rhomboid_strain", "scapular_dyskinesis"]
+  },
+  {
+    "id": "latissimus_dorsi",
+    "name": "Latissimus dorsi",
+    "group": "Back",
+    "region": "upper_back",
+    "side": "bilateral",
+    "issues": ["lat_strain", "scapular_dyskinesis"]
+  },
+  {
+    "id": "rectus_abdominis",
+    "name": "Rectus abdominis",
+    "group": "Abdominals",
+    "region": "core",
+    "side": "bilateral",
+    "issues": ["abdominal_strain", "diastasis_recti"]
+  },
+  {
+    "id": "external_oblique",
+    "name": "External oblique",
+    "group": "Abdominals",
+    "region": "core",
+    "side": "bilateral",
+    "issues": ["oblique_strain", "abdominal_strain"]
+  },
+  {
+    "id": "erector_spinae",
+    "name": "Erector spinae",
+    "group": "Spinal erectors",
+    "region": "lower_back",
+    "side": "bilateral",
+    "issues": ["lumbar_strain", "facet_joint_syndrome", "muscle_spasm"]
+  },
+  {
+    "id": "quadratus_lumborum",
+    "name": "Quadratus lumborum",
+    "group": "Deep back",
+    "region": "lower_back",
+    "side": "bilateral",
+    "issues": ["ql_strain", "lumbar_strain"]
+  },
+  {
+    "id": "psoas_major",
+    "name": "Psoas major",
+    "group": "Hip flexor",
+    "region": "hip",
+    "side": "bilateral",
+    "issues": ["hip_flexor_strain", "psoas_tightness", "snapping_hip"]
+  },
+  {
+    "id": "gluteus_maximus",
+    "name": "Gluteus maximus",
+    "group": "Glutes",
+    "region": "hip",
+    "side": "bilateral",
+    "issues": ["glute_weakness", "hamstring_overload"]
+  },
+  {
+    "id": "gluteus_medius",
+    "name": "Gluteus medius",
+    "group": "Glutes",
+    "region": "hip",
+    "side": "bilateral",
+    "issues": ["glute_med_tendinopathy", "trochanteric_bursitis", "trendelenburg_gait"]
+  },
+  {
+    "id": "piriformis",
+    "name": "Piriformis",
+    "group": "Deep hip",
+    "region": "hip",
+    "side": "bilateral",
+    "issues": ["piriformis_syndrome", "sciatica_referral"]
+  },
+  {
+    "id": "rectus_femoris",
+    "name": "Rectus femoris",
+    "group": "Quadriceps",
+    "region": "knee",
+    "side": "bilateral",
+    "issues": ["quadriceps_strain", "patellofemoral_pain"]
+  },
+  {
+    "id": "vastus_medialis",
+    "name": "Vastus medialis",
+    "group": "Quadriceps",
+    "region": "knee",
+    "side": "bilateral",
+    "issues": ["patellofemoral_pain", "vmo_weakness"]
+  },
+  {
+    "id": "biceps_femoris",
+    "name": "Biceps femoris",
+    "group": "Hamstrings",
+    "region": "knee",
+    "side": "bilateral",
+    "issues": ["hamstring_strain", "hamstring_tendinopathy"]
+  },
+  {
+    "id": "semitendinosus",
+    "name": "Semitendinosus",
+    "group": "Hamstrings",
+    "region": "knee",
+    "side": "bilateral",
+    "issues": ["hamstring_strain"]
+  },
+  {
+    "id": "adductor_longus",
+    "name": "Adductor longus",
+    "group": "Adductors",
+    "region": "hip",
+    "side": "bilateral",
+    "issues": ["adductor_strain", "groin_pain"]
+  },
+  {
+    "id": "gastrocnemius",
+    "name": "Gastrocnemius",
+    "group": "Calf",
+    "region": "ankle",
+    "side": "bilateral",
+    "issues": ["calf_strain", "achilles_tendinopathy"]
+  },
+  {
+    "id": "soleus",
+    "name": "Soleus",
+    "group": "Calf",
+    "region": "ankle",
+    "side": "bilateral",
+    "issues": ["soleus_strain", "achilles_tendinopathy"]
+  },
+  {
+    "id": "tibialis_anterior",
+    "name": "Tibialis anterior",
+    "group": "Shin",
+    "region": "ankle",
+    "side": "bilateral",
+    "issues": ["shin_splints", "anterior_compartment_syndrome"]
+  }
+]

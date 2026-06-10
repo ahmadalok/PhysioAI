@@ -1,0 +1,389 @@
+[
+  {
+    "id": "supraspinatus_tendinopathy",
+    "name": "Supraspinatus tendinopathy",
+    "summary": "Degeneration and irritation of the supraspinatus tendon, the most commonly affected rotator-cuff tendon, often producing pain with overhead reaching.",
+    "commonCauses": ["repetitive overhead load", "sudden increase in training volume", "glenohumeral instability"],
+    "redFlags": ["night pain unrelieved by position change", "true weakness rather than pain-limited weakness"],
+    "relatedIssues": ["subacromial_impingement", "rotator_cuff_tear"],
+    "relatedMuscles": ["supraspinatus", "infraspinatus", "deltoid"]
+  },
+  {
+    "id": "subacromial_impingement",
+    "name": "Subacromial impingement",
+    "summary": "Compression of the rotator-cuff tendons and subacromial bursa in the subacromial space, typically painful through a mid-range arc of abduction.",
+    "commonCauses": ["scapular dyskinesis", "repetitive overhead activity", "rotator-cuff weakness"],
+    "redFlags": ["progressive weakness", "pain unresponsive to load management over 6+ weeks"],
+    "relatedIssues": ["supraspinatus_tendinopathy", "rotator_cuff_tear", "scapular_dyskinesis"],
+    "relatedMuscles": ["supraspinatus", "infraspinatus", "subscapularis", "deltoid"]
+  },
+  {
+    "id": "rotator_cuff_tear",
+    "name": "Rotator cuff tear",
+    "summary": "Partial- or full-thickness tearing of one or more rotator-cuff tendons, ranging from degenerative to traumatic, affecting strength and overhead function.",
+    "commonCauses": ["age-related degeneration", "acute traumatic load", "chronic impingement"],
+    "redFlags": ["sudden loss of active elevation after trauma", "marked weakness with positive drop-arm"],
+    "relatedIssues": ["supraspinatus_tendinopathy", "subacromial_impingement"],
+    "relatedMuscles": ["supraspinatus", "infraspinatus", "subscapularis", "teres_minor"]
+  },
+  {
+    "id": "internal_impingement",
+    "name": "Internal impingement",
+    "summary": "Contact of the rotator cuff against the postero-superior glenoid in the late-cocking position, common in overhead athletes.",
+    "commonCauses": ["repetitive overhead throwing", "posterior capsule tightness", "scapular dysfunction"],
+    "redFlags": ["deep posterior shoulder pain with progressive loss of throwing velocity"],
+    "relatedIssues": ["subacromial_impingement", "posterior_shoulder_tightness"],
+    "relatedMuscles": ["subscapularis", "infraspinatus"]
+  },
+  {
+    "id": "posterior_shoulder_tightness",
+    "name": "Posterior shoulder tightness",
+    "summary": "Reduced posterior capsule and external-rotator length producing a glenohumeral internal-rotation deficit (GIRD).",
+    "commonCauses": ["repetitive throwing", "posterior cuff overload"],
+    "redFlags": ["sudden onset with neurological symptoms"],
+    "relatedIssues": ["internal_impingement", "rotator_cuff_tear"],
+    "relatedMuscles": ["infraspinatus", "teres_minor"]
+  },
+  {
+    "id": "deltoid_strain",
+    "name": "Deltoid strain",
+    "summary": "Overload injury of the deltoid muscle fibres, usually from acute heavy lifting or rapid loading, producing localized pain on resisted abduction.",
+    "commonCauses": ["acute heavy lifting", "rapid loading without warm-up"],
+    "redFlags": ["visible defect or marked bruising suggesting rupture"],
+    "relatedIssues": ["subacromial_impingement"],
+    "relatedMuscles": ["deltoid", "supraspinatus"]
+  },
+  {
+    "id": "upper_trap_tension",
+    "name": "Upper trapezius tension",
+    "summary": "Chronic muscular tension and trigger points in the upper trapezius, commonly presenting as a dull ache or tightness across the neck and upper shoulder region.",
+    "commonCauses": ["prolonged desk posture", "psychological stress", "repetitive shoulder elevation"],
+    "redFlags": ["radiating arm pain or numbness suggesting cervical nerve root involvement"],
+    "relatedIssues": ["neck_strain", "cervicogenic_headache", "levator_scapulae_syndrome"],
+    "relatedMuscles": ["upper_trapezius", "levator_scapulae", "sternocleidomastoid"]
+  },
+  {
+    "id": "cervicogenic_headache",
+    "name": "Cervicogenic headache",
+    "summary": "Headache referred from musculoskeletal structures of the cervical spine, typically unilateral, originating from the upper cervical joints and musculature.",
+    "commonCauses": ["sustained cervical flexion posture", "upper trapezius and suboccipital muscle tension", "cervical joint dysfunction"],
+    "redFlags": ["thunderclap onset", "headache with fever and neck stiffness", "progressive neurological signs"],
+    "relatedIssues": ["upper_trap_tension", "neck_strain"],
+    "relatedMuscles": ["upper_trapezius", "sternocleidomastoid", "levator_scapulae"]
+  },
+  {
+    "id": "neck_strain",
+    "name": "Neck strain",
+    "summary": "Overstretching or micro-tearing of cervical musculoligamentous structures, often following sudden acceleration-deceleration or sustained poor posture.",
+    "commonCauses": ["whiplash mechanism", "sustained poor posture", "sudden unguarded movement"],
+    "redFlags": ["upper-limb weakness or sensory loss", "bilateral or lower-limb symptoms suggesting cord involvement"],
+    "relatedIssues": ["upper_trap_tension", "cervicogenic_headache", "levator_scapulae_syndrome"],
+    "relatedMuscles": ["upper_trapezius", "levator_scapulae", "sternocleidomastoid"]
+  },
+  {
+    "id": "levator_scapulae_syndrome",
+    "name": "Levator scapulae syndrome",
+    "summary": "Chronic irritation and trigger-point formation in the levator scapulae, producing pain at the superomedial scapular angle and restricted neck rotation.",
+    "commonCauses": ["prolonged forward-head posture", "repetitive unilateral shoulder elevation", "psychological tension"],
+    "redFlags": ["pain with upper-limb neurological symptoms", "unremitting pain at rest"],
+    "relatedIssues": ["neck_strain", "upper_trap_tension", "scapular_dyskinesis"],
+    "relatedMuscles": ["levator_scapulae", "upper_trapezius", "rhomboids"]
+  },
+  {
+    "id": "torticollis",
+    "name": "Torticollis",
+    "summary": "Involuntary contraction or shortening of cervical muscles, especially the sternocleidomastoid, causing the head to tilt and rotate to one side.",
+    "commonCauses": ["acute muscle spasm after awkward sleeping position", "cervical facet joint irritation", "congenital muscle fibrosis"],
+    "redFlags": ["acute onset with severe neurological signs", "history of neck trauma with bony tenderness"],
+    "relatedIssues": ["neck_strain", "muscle_spasm"],
+    "relatedMuscles": ["sternocleidomastoid", "upper_trapezius", "levator_scapulae"]
+  },
+  {
+    "id": "rhomboid_strain",
+    "name": "Rhomboid strain",
+    "summary": "Muscle overload or tearing of the rhomboid major or minor, typically producing medial scapular border pain that worsens with scapular retraction.",
+    "commonCauses": ["sudden heavy pulling or rowing movement", "prolonged protracted scapular posture", "repetitive overhead activity"],
+    "redFlags": ["sharp interscapular pain with respiratory change suggesting aortic or pulmonary pathology"],
+    "relatedIssues": ["scapular_dyskinesis", "lat_strain"],
+    "relatedMuscles": ["rhomboids", "latissimus_dorsi", "upper_trapezius"]
+  },
+  {
+    "id": "scapular_dyskinesis",
+    "name": "Scapular dyskinesis",
+    "summary": "Altered scapular motion and position that disrupts normal scapulohumeral rhythm, frequently contributing to shoulder impingement and rotator-cuff overload.",
+    "commonCauses": ["rotator-cuff weakness", "serratus anterior inhibition", "poor thoracic mobility"],
+    "redFlags": ["visible winging associated with neurological deficit suggesting long thoracic nerve palsy"],
+    "relatedIssues": ["subacromial_impingement", "rhomboid_strain", "levator_scapulae_syndrome"],
+    "relatedMuscles": ["rhomboids", "latissimus_dorsi", "upper_trapezius"]
+  },
+  {
+    "id": "lat_strain",
+    "name": "Latissimus dorsi strain",
+    "summary": "Overload injury to the latissimus dorsi muscle or its tendon, producing pain in the mid-to-lower back and posterior axilla with resisted extension or adduction.",
+    "commonCauses": ["heavy pulling or rowing", "sudden eccentric load during gymnastics or climbing", "rapid acceleration in throwing sports"],
+    "redFlags": ["palpable gap in the muscle belly suggesting complete tear"],
+    "relatedIssues": ["rhomboid_strain", "scapular_dyskinesis", "lumbar_strain"],
+    "relatedMuscles": ["latissimus_dorsi", "rhomboids", "erector_spinae"]
+  },
+  {
+    "id": "abdominal_strain",
+    "name": "Abdominal strain",
+    "summary": "Tearing of abdominal wall muscle fibres, causing localised pain that is reproduced by trunk flexion or resisted contraction.",
+    "commonCauses": ["explosive trunk flexion", "sudden twisting movement", "forceful coughing or sneezing"],
+    "redFlags": ["abdominal rigidity or guarding suggesting intra-abdominal pathology", "bulge suggesting hernia"],
+    "relatedIssues": ["oblique_strain", "diastasis_recti"],
+    "relatedMuscles": ["rectus_abdominis", "external_oblique"]
+  },
+  {
+    "id": "diastasis_recti",
+    "name": "Diastasis recti",
+    "summary": "Abnormal widening of the linea alba causing separation of the two rectus abdominis bellies, common postpartum or following rapid weight gain.",
+    "commonCauses": ["pregnancy and postpartum changes", "excessive intra-abdominal pressure during heavy loading", "rapid weight gain"],
+    "redFlags": ["persistent doming or bulge with bowel or bladder dysfunction"],
+    "relatedIssues": ["abdominal_strain", "lumbar_strain"],
+    "relatedMuscles": ["rectus_abdominis", "external_oblique"]
+  },
+  {
+    "id": "oblique_strain",
+    "name": "Oblique strain",
+    "summary": "Muscle fibre injury of the external or internal oblique, presenting with pain during trunk rotation or lateral flexion, particularly during throwing or twisting.",
+    "commonCauses": ["explosive rotational sport movement", "sudden unguarded twist", "repetitive asymmetric loading"],
+    "redFlags": ["inguinal or lower abdominal bulge suggesting sports hernia"],
+    "relatedIssues": ["abdominal_strain", "groin_pain"],
+    "relatedMuscles": ["external_oblique", "rectus_abdominis"]
+  },
+  {
+    "id": "lumbar_strain",
+    "name": "Lumbar strain",
+    "summary": "Overstretching or micro-tearing of lumbar musculoligamentous structures, the most common cause of acute low-back pain.",
+    "commonCauses": ["lifting with poor mechanics", "sudden trunk rotation under load", "prolonged static posture"],
+    "redFlags": ["saddle anaesthesia or bowel/bladder dysfunction suggesting cauda equina syndrome", "unexplained weight loss"],
+    "relatedIssues": ["ql_strain", "facet_joint_syndrome", "muscle_spasm"],
+    "relatedMuscles": ["erector_spinae", "quadratus_lumborum", "psoas_major"]
+  },
+  {
+    "id": "facet_joint_syndrome",
+    "name": "Facet joint syndrome",
+    "summary": "Pain arising from the lumbar zygapophyseal joints, typically presenting as unilateral low-back pain worsened by extension and rotation.",
+    "commonCauses": ["degenerative joint changes", "acute compression from heavy loading in extension", "prolonged lumbar lordosis"],
+    "redFlags": ["lower-limb neurological signs suggesting disc or nerve root involvement"],
+    "relatedIssues": ["lumbar_strain", "muscle_spasm"],
+    "relatedMuscles": ["erector_spinae", "quadratus_lumborum"]
+  },
+  {
+    "id": "muscle_spasm",
+    "name": "Paraspinal muscle spasm",
+    "summary": "Involuntary sustained contraction of paraspinal muscles, often accompanying acute lumbar injury and producing marked stiffness and restricted range of motion.",
+    "commonCauses": ["acute lumbar strain", "protective guarding after disc injury", "facet joint irritation"],
+    "redFlags": ["neurological signs accompanying spasm", "spasm following minor mechanism in an older adult"],
+    "relatedIssues": ["lumbar_strain", "facet_joint_syndrome", "ql_strain"],
+    "relatedMuscles": ["erector_spinae", "quadratus_lumborum"]
+  },
+  {
+    "id": "ql_strain",
+    "name": "Quadratus lumborum strain",
+    "summary": "Overload or tearing of the quadratus lumborum, producing unilateral deep loin pain that may radiate to the hip and is exacerbated by lateral trunk flexion.",
+    "commonCauses": ["sudden lateral bending under load", "leg-length discrepancy with chronic compensation", "repetitive asymmetric lifting"],
+    "redFlags": ["flank pain with haematuria or fever suggesting renal pathology"],
+    "relatedIssues": ["lumbar_strain", "muscle_spasm", "hip_flexor_strain"],
+    "relatedMuscles": ["quadratus_lumborum", "erector_spinae", "psoas_major"]
+  },
+  {
+    "id": "hip_flexor_strain",
+    "name": "Hip flexor strain",
+    "summary": "Muscle fibre injury to the iliopsoas or rectus femoris at the myotendinous junction, causing anterior hip or groin pain aggravated by active hip flexion.",
+    "commonCauses": ["explosive sprinting or kicking", "sudden deceleration", "excessive hip extension stretch"],
+    "redFlags": ["ecchymosis spreading to thigh with inability to flex hip against gravity suggesting complete rupture"],
+    "relatedIssues": ["psoas_tightness", "snapping_hip", "groin_pain"],
+    "relatedMuscles": ["psoas_major", "rectus_femoris"]
+  },
+  {
+    "id": "psoas_tightness",
+    "name": "Psoas tightness",
+    "summary": "Adaptive shortening of the iliopsoas muscle-tendon unit, often contributing to anterior pelvic tilt, limited hip extension, and low-back pain.",
+    "commonCauses": ["prolonged sitting", "hip flexor dominance pattern", "post-surgical or post-injury immobilisation"],
+    "redFlags": ["anterior hip pain with associated neurological symptoms in the femoral nerve distribution"],
+    "relatedIssues": ["hip_flexor_strain", "lumbar_strain", "snapping_hip"],
+    "relatedMuscles": ["psoas_major", "rectus_femoris"]
+  },
+  {
+    "id": "snapping_hip",
+    "name": "Snapping hip syndrome",
+    "summary": "An audible or palpable snap around the hip during movement, most commonly caused by the iliopsoas tendon catching over the iliopectineal eminence or the iliotibial band over the greater trochanter.",
+    "commonCauses": ["tight iliopsoas tendon", "repetitive hip flexion in dancers or runners", "rapid increase in training volume"],
+    "redFlags": ["pain with snapping persisting at rest", "swelling suggesting intra-articular pathology or bursitis"],
+    "relatedIssues": ["hip_flexor_strain", "psoas_tightness", "trochanteric_bursitis"],
+    "relatedMuscles": ["psoas_major", "gluteus_medius"]
+  },
+  {
+    "id": "glute_weakness",
+    "name": "Gluteal weakness",
+    "summary": "Reduced strength and activation of the gluteus maximus leading to compensatory patterns at the hip, knee, and lumbar spine during functional movement.",
+    "commonCauses": ["prolonged sitting and deconditioning", "post-surgical inhibition", "neuromotor inhibition from lumbar pain"],
+    "redFlags": ["sudden onset weakness after trauma suggesting gluteal tendon avulsion"],
+    "relatedIssues": ["hamstring_overload", "trendelenburg_gait", "lumbar_strain"],
+    "relatedMuscles": ["gluteus_maximus", "gluteus_medius", "biceps_femoris"]
+  },
+  {
+    "id": "hamstring_overload",
+    "name": "Hamstring overload",
+    "summary": "Excessive demand placed on the hamstring complex as a compensatory strategy for gluteal weakness or anterior pelvic tilt, predisposing to strain.",
+    "commonCauses": ["gluteal inhibition", "anterior pelvic tilt with shortened hip flexors", "rapid increase in sprint volume"],
+    "redFlags": ["acute posterior thigh pain during sprinting suggesting high-grade strain"],
+    "relatedIssues": ["glute_weakness", "hamstring_strain", "hamstring_tendinopathy"],
+    "relatedMuscles": ["gluteus_maximus", "biceps_femoris", "semitendinosus"]
+  },
+  {
+    "id": "glute_med_tendinopathy",
+    "name": "Gluteus medius tendinopathy",
+    "summary": "Degenerative or reactive overload of the gluteus medius tendon at its insertion on the greater trochanter, presenting as lateral hip pain aggravated by single-leg loading.",
+    "commonCauses": ["compressive loading in hip adduction positions", "rapid increase in running volume", "leg-length discrepancy"],
+    "redFlags": ["persistent lateral hip pain at rest with no response to conservative management over 3 months"],
+    "relatedIssues": ["trochanteric_bursitis", "trendelenburg_gait", "glute_weakness"],
+    "relatedMuscles": ["gluteus_medius", "gluteus_maximus", "piriformis"]
+  },
+  {
+    "id": "trochanteric_bursitis",
+    "name": "Trochanteric bursitis",
+    "summary": "Inflammation of the bursa overlying the greater trochanter, now understood to be frequently associated with gluteal tendinopathy rather than isolated bursal pathology.",
+    "commonCauses": ["direct trauma to the lateral hip", "compressive loading in hip adduction", "iliotibial band tightness"],
+    "redFlags": ["fever or warmth suggesting septic bursitis"],
+    "relatedIssues": ["glute_med_tendinopathy", "snapping_hip"],
+    "relatedMuscles": ["gluteus_medius", "piriformis"]
+  },
+  {
+    "id": "trendelenburg_gait",
+    "name": "Trendelenburg gait",
+    "summary": "Contralateral pelvic drop during single-leg stance due to insufficient gluteus medius strength, indicating hip abductor weakness.",
+    "commonCauses": ["gluteus medius weakness", "superior gluteal nerve palsy", "hip osteoarthritis"],
+    "redFlags": ["sudden onset Trendelenburg after a fall suggesting superior gluteal nerve injury or hip fracture"],
+    "relatedIssues": ["glute_med_tendinopathy", "glute_weakness"],
+    "relatedMuscles": ["gluteus_medius", "gluteus_maximus"]
+  },
+  {
+    "id": "piriformis_syndrome",
+    "name": "Piriformis syndrome",
+    "summary": "Compression or irritation of the sciatic nerve by an overactive or hypertrophied piriformis muscle, causing buttock pain that may radiate down the posterior thigh.",
+    "commonCauses": ["prolonged sitting", "direct trauma to the buttock", "piriformis hypertrophy from overuse"],
+    "redFlags": ["progressive motor weakness in the lower limb", "bilateral symptoms suggesting central cause"],
+    "relatedIssues": ["sciatica_referral", "glute_med_tendinopathy"],
+    "relatedMuscles": ["piriformis", "gluteus_maximus", "gluteus_medius"]
+  },
+  {
+    "id": "sciatica_referral",
+    "name": "Sciatic nerve referral",
+    "summary": "Pain, numbness, or paraesthesia radiating along the sciatic nerve distribution, from the buttock down the posterior or lateral leg, arising from either nerve root compression or peripheral entrapment.",
+    "commonCauses": ["lumbar disc herniation at L4-S1", "piriformis compression", "sacroiliac joint dysfunction"],
+    "redFlags": ["bilateral leg symptoms", "bowel or bladder dysfunction", "saddle anaesthesia"],
+    "relatedIssues": ["piriformis_syndrome", "lumbar_strain"],
+    "relatedMuscles": ["piriformis", "gluteus_maximus"]
+  },
+  {
+    "id": "adductor_strain",
+    "name": "Adductor strain",
+    "summary": "Muscle fibre injury to the adductor group, most often the adductor longus, presenting with acute groin pain during explosive change of direction or kicking.",
+    "commonCauses": ["explosive change of direction", "kicking against resistance", "inadequate warm-up in cold conditions"],
+    "redFlags": ["bony tenderness at the pubic symphysis suggesting avulsion fracture"],
+    "relatedIssues": ["groin_pain", "hip_flexor_strain"],
+    "relatedMuscles": ["adductor_longus", "psoas_major", "rectus_femoris"]
+  },
+  {
+    "id": "groin_pain",
+    "name": "Groin pain",
+    "summary": "Catch-all term for pain in the inguinal and adductor region encompassing adductor, pubic, iliopsoas, and inguinal pathologies that frequently co-exist in athletes.",
+    "commonCauses": ["repetitive kicking or change of direction", "adductor or hip-flexor overload", "pubic symphysis overload"],
+    "redFlags": ["testicular pain or swelling", "inguinal hernia bulge", "night pain with constitutional symptoms"],
+    "relatedIssues": ["adductor_strain", "hip_flexor_strain", "oblique_strain"],
+    "relatedMuscles": ["adductor_longus", "psoas_major", "external_oblique"]
+  },
+  {
+    "id": "quadriceps_strain",
+    "name": "Quadriceps strain",
+    "summary": "Muscle fibre tearing of the quadriceps, most often the rectus femoris, typically occurring during explosive sprinting or kicking and presenting with anterior thigh pain.",
+    "commonCauses": ["explosive sprinting or kicking", "insufficient warm-up", "eccentric quadriceps overload on deceleration"],
+    "redFlags": ["palpable defect in the quadriceps belly or at the patellar tendon insertion suggesting complete rupture"],
+    "relatedIssues": ["patellofemoral_pain", "hip_flexor_strain"],
+    "relatedMuscles": ["rectus_femoris", "vastus_medialis"]
+  },
+  {
+    "id": "patellofemoral_pain",
+    "name": "Patellofemoral pain syndrome",
+    "summary": "Diffuse anterior knee pain arising from abnormal stress at the patellofemoral joint, aggravated by squatting, stairs, or prolonged sitting.",
+    "commonCauses": ["VMO weakness relative to vastus lateralis", "hip abductor weakness causing dynamic valgus", "excessive training load increase"],
+    "redFlags": ["acute onset with joint effusion and mechanical locking suggesting intra-articular pathology"],
+    "relatedIssues": ["vmo_weakness", "quadriceps_strain"],
+    "relatedMuscles": ["rectus_femoris", "vastus_medialis"]
+  },
+  {
+    "id": "vmo_weakness",
+    "name": "VMO weakness",
+    "summary": "Relative underactivity of the vastus medialis oblique portion of the quadriceps, contributing to lateral patellar maltracking and patellofemoral pain.",
+    "commonCauses": ["post-surgical quadriceps inhibition", "knee effusion inhibiting VMO recruitment", "training asymmetry"],
+    "redFlags": ["patellar apprehension or dislocation history suggesting lateral retinacular laxity"],
+    "relatedIssues": ["patellofemoral_pain", "quadriceps_strain"],
+    "relatedMuscles": ["vastus_medialis", "rectus_femoris"]
+  },
+  {
+    "id": "hamstring_strain",
+    "name": "Hamstring strain",
+    "summary": "Acute muscle fibre tearing in the hamstring complex, most often at the biceps femoris myotendinous junction, occurring during high-speed running or explosive hip flexion.",
+    "commonCauses": ["high-speed sprinting", "sudden eccentric stretch in late swing phase", "inadequate warm-up or fatigue"],
+    "redFlags": ["proximal ecchymosis with inability to sit or walk suggesting proximal tendon avulsion"],
+    "relatedIssues": ["hamstring_tendinopathy", "hamstring_overload"],
+    "relatedMuscles": ["biceps_femoris", "semitendinosus", "gluteus_maximus"]
+  },
+  {
+    "id": "hamstring_tendinopathy",
+    "name": "Hamstring tendinopathy",
+    "summary": "Degenerative or reactive overload of the proximal hamstring tendons at their ischial tuberosity insertion, presenting as deep buttock pain with sitting and sprinting.",
+    "commonCauses": ["rapid increase in running volume or speed work", "prolonged sitting compressing the proximal tendon", "repeated hamstring strains"],
+    "redFlags": ["severe sudden onset proximal pain during sprinting suggesting proximal tendon avulsion"],
+    "relatedIssues": ["hamstring_strain", "hamstring_overload", "sciatica_referral"],
+    "relatedMuscles": ["biceps_femoris", "semitendinosus", "gluteus_maximus"]
+  },
+  {
+    "id": "calf_strain",
+    "name": "Calf strain",
+    "summary": "Muscle fibre injury to the gastrocnemius or soleus, commonly at the medial gastrocnemius myotendinous junction, producing sudden posterior calf pain during push-off.",
+    "commonCauses": ["explosive push-off during running or jumping", "sudden ankle dorsiflexion with knee extended", "inadequate warm-up"],
+    "redFlags": ["palpable gap with severe bruising suggesting complete muscle tear", "inability to perform a single-leg calf raise"],
+    "relatedIssues": ["achilles_tendinopathy", "soleus_strain"],
+    "relatedMuscles": ["gastrocnemius", "soleus"]
+  },
+  {
+    "id": "achilles_tendinopathy",
+    "name": "Achilles tendinopathy",
+    "summary": "Degenerative or reactive overload of the Achilles tendon, presenting with morning stiffness and pain at the mid-tendon or insertion exacerbated by loading.",
+    "commonCauses": ["sudden increase in running volume or speed", "calf muscle tightness or weakness", "change in footwear or surface"],
+    "redFlags": ["sudden sharp pain with palpable gap suggesting Achilles tendon rupture", "failure to perform a single-leg heel rise"],
+    "relatedIssues": ["calf_strain", "soleus_strain"],
+    "relatedMuscles": ["gastrocnemius", "soleus"]
+  },
+  {
+    "id": "soleus_strain",
+    "name": "Soleus strain",
+    "summary": "Injury to the soleus muscle, often producing a deep, aching posterior calf pain that is worse with prolonged walking and standing compared to the sharper onset of gastrocnemius strain.",
+    "commonCauses": ["prolonged running especially uphill", "sudden increase in walking or standing duration", "fatigue-related overload"],
+    "redFlags": ["significant swelling with compartment tightness suggesting compartment syndrome"],
+    "relatedIssues": ["calf_strain", "achilles_tendinopathy"],
+    "relatedMuscles": ["soleus", "gastrocnemius"]
+  },
+  {
+    "id": "shin_splints",
+    "name": "Shin splints (medial tibial stress syndrome)",
+    "summary": "Exercise-induced pain along the posteromedial tibial border, representing periosteal stress from tibialis anterior and posterior overload, common in runners and military recruits.",
+    "commonCauses": ["rapid increase in running volume", "running on hard surfaces", "overpronation and poor footwear support"],
+    "redFlags": ["localised bony tenderness at a single point suggesting stress fracture", "pain persisting at rest"],
+    "relatedIssues": ["anterior_compartment_syndrome"],
+    "relatedMuscles": ["tibialis_anterior", "soleus"]
+  },
+  {
+    "id": "anterior_compartment_syndrome",
+    "name": "Anterior compartment syndrome",
+    "summary": "Elevated intracompartmental pressure within the anterior leg compartment causing pain, tightness, and weakness of the tibialis anterior during or after exertion.",
+    "commonCauses": ["repetitive running or marching causing compartment swelling", "acute trauma causing haematoma", "tight fascial compartment"],
+    "redFlags": ["acute severe pain with paraesthesia and pallor suggesting acute compartment syndrome requiring emergency fasciotomy", "pain at rest that does not resolve within 30 minutes of stopping exercise"],
+    "relatedIssues": ["shin_splints"],
+    "relatedMuscles": ["tibialis_anterior"]
+  }
+]
