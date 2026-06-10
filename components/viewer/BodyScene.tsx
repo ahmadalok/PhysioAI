@@ -8,16 +8,18 @@ import { RealisticBody } from './RealisticBody'
 import { HoverTooltip } from './HoverTooltip'
 import { LayerBar } from './LayerBar'
 import { getMuscle } from '@/lib/anatomy/db'
-import type { LayerState, LayerName } from '@/types'
+import type { LayerState, LayerName, DepthState, MuscleDepth } from '@/types'
 
 interface BodySceneProps {
   layers: LayerState
+  depth: DepthState
   selectedId: string | null
   onSelectMuscle: (id: string) => void
   onToggleLayer: (name: LayerName) => void
+  onToggleDepth: (level: MuscleDepth) => void
 }
 
-export function BodyScene({ layers, selectedId, onSelectMuscle, onToggleLayer }: BodySceneProps) {
+export function BodyScene({ layers, depth, selectedId, onSelectMuscle, onToggleLayer, onToggleDepth }: BodySceneProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -42,7 +44,7 @@ export function BodyScene({ layers, selectedId, onSelectMuscle, onToggleLayer }:
 
   return (
     <div ref={containerRef} className="relative flex-1 min-w-0 h-full w-full">
-      <LayerBar layers={layers} onToggleLayer={onToggleLayer} />
+      <LayerBar layers={layers} onToggleLayer={onToggleLayer} depth={depth} onToggleDepth={onToggleDepth} />
       <HoverTooltip name={hovered?.name ?? null} region={hovered?.group ?? null} />
 
       <Canvas
@@ -58,6 +60,7 @@ export function BodyScene({ layers, selectedId, onSelectMuscle, onToggleLayer }:
         <Suspense fallback={null}>
           <RealisticBody
             layers={layers}
+            depth={depth}
             hoveredId={hoveredId}
             selectedId={selectedId}
             onHover={setHoveredId}

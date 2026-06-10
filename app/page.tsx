@@ -9,7 +9,7 @@ import { useBodyViewer } from '@/hooks/useBodyViewer'
 import { getMuscle } from '@/lib/anatomy/db'
 
 export default function HomePage() {
-  const { layers, toggleLayer } = useBodyViewer()
+  const { layers, toggleLayer, depth, toggleDepth } = useBodyViewer()
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null)
   const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null)
   const [geminiSeed, setGeminiSeed] = useState('')
@@ -39,9 +39,11 @@ export default function HomePage() {
         <div className="flex-1 min-h-0 min-w-0 flex">
           <BodyViewer
             layers={layers}
+            depth={depth}
             selectedId={selectedMuscleId}
             onSelectMuscle={handleSelectMuscle}
             onToggleLayer={toggleLayer}
+            onToggleDepth={toggleDepth}
           />
         </div>
         <div className="shrink-0 max-h-[40%] overflow-y-auto py-4 border-t dark:border-emd-accent/10 border-clinical-border

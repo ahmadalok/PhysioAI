@@ -2,7 +2,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import type { LayerState, LayerName } from '@/types'
+import type { LayerState, LayerName, DepthState, MuscleDepth } from '@/types'
 
 const BodyScene = dynamic(
   () => import('./BodyScene').then(m => m.BodyScene),
@@ -18,18 +18,22 @@ const BodyScene = dynamic(
 
 interface BodyViewerProps {
   layers: LayerState
+  depth: DepthState
   selectedId: string | null
   onSelectMuscle: (id: string) => void
   onToggleLayer: (name: LayerName) => void
+  onToggleDepth: (level: MuscleDepth) => void
 }
 
-export function BodyViewer({ layers, selectedId, onSelectMuscle, onToggleLayer }: BodyViewerProps) {
+export function BodyViewer({ layers, depth, selectedId, onSelectMuscle, onToggleLayer, onToggleDepth }: BodyViewerProps) {
   return (
     <BodyScene
       layers={layers}
+      depth={depth}
       selectedId={selectedId}
       onSelectMuscle={onSelectMuscle}
       onToggleLayer={onToggleLayer}
+      onToggleDepth={onToggleDepth}
     />
   )
 }
