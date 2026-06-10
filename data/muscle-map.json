@@ -1,0 +1,95 @@
+{
+  "Supraspinatus muscle.l": "supraspinatus__l",
+  "Supraspinatus muscle.r": "supraspinatus__r",
+
+  "Infraspinatus muscle.l": "infraspinatus__l",
+  "Infraspinatus muscle.r": "infraspinatus__r",
+
+  "Subscapularis muscle.l": "subscapularis__l",
+  "Subscapularis muscle.r": "subscapularis__r",
+
+  "Teres minor muscle.l": "teres_minor__l",
+  "Teres minor muscle.r": "teres_minor__r",
+
+  "Acromial part of deltoid muscle.l": "deltoid__l",
+  "Clavicular part of deltoid muscle.l": "deltoid__l",
+  "Scapular spinal part of deltoid muscle.l": "deltoid__l",
+  "Acromial part of deltoid muscle.r": "deltoid__r",
+  "Clavicular part of deltoid muscle.r": "deltoid__r",
+  "Scapular spinal part of deltoid muscle.r": "deltoid__r",
+
+  "Descending part of trapezius muscle.l": "upper_trapezius__l",
+  "Descending part of trapezius muscle.r": "upper_trapezius__r",
+
+  "Levator scapulae.l": "levator_scapulae__l",
+  "Levator scapulae.r": "levator_scapulae__r",
+
+  "Sternocleidomastoid muscle.l": "sternocleidomastoid__l",
+  "Sternocleidomastoid muscle.r": "sternocleidomastoid__r",
+
+  "Rhomboid major muscle.l": "rhomboids__l",
+  "Rhomboid minor muscle.l": "rhomboids__l",
+  "Rhomboid major muscle.r": "rhomboids__r",
+  "Rhomboid minor muscle.r": "rhomboids__r",
+
+  "Latissimus dorsi muscle.l": "latissimus_dorsi__l",
+  "Latissimus dorsi muscle.r": "latissimus_dorsi__r",
+
+  "Rectus abdominis muscle.l": "rectus_abdominis__l",
+  "Rectus abdominis muscle.r": "rectus_abdominis__r",
+
+  "External abdominal oblique muscle.l": "external_oblique__l",
+  "External abdominal oblique muscle.r": "external_oblique__r",
+
+  "Iliocostalis lumborum muscle.l": "erector_spinae__l",
+  "Iliocostalis thoracis muscle.l": "erector_spinae__l",
+  "Longissimus thoracis muscle.l": "erector_spinae__l",
+  "Spinalis thoracis muscle.l": "erector_spinae__l",
+  "Iliocostalis lumborum muscle.r": "erector_spinae__r",
+  "Iliocostalis thoracis muscle.r": "erector_spinae__r",
+  "Longissimus thoracis muscle.r": "erector_spinae__r",
+  "Spinalis thoracis muscle.r": "erector_spinae__r",
+
+  "Quadratus lumborum muscle.l": "quadratus_lumborum__l",
+  "Quadratus lumborum muscle.r": "quadratus_lumborum__r",
+
+  "Psoas major.l": "psoas_major__l",
+  "Psoas major.r": "psoas_major__r",
+
+  "Gluteus maximus muscle.l": "gluteus_maximus__l",
+  "Gluteus maximus muscle.r": "gluteus_maximus__r",
+
+  "Gluteus medius muscle.l": "gluteus_medius__l",
+  "Gluteus medius muscle.r": "gluteus_medius__r",
+
+  "Piriformis muscle.l": "piriformis__l",
+  "Piriformis muscle.r": "piriformis__r",
+
+  "Rectus femoris muscle.l": "rectus_femoris__l",
+  "Rectus femoris muscle.r": "rectus_femoris__r",
+
+  "Vastus medialis muscle.l": "vastus_medialis__l",
+  "Vastus medialis muscle.r": "vastus_medialis__r",
+
+  "Long head of biceps femoris.l": "biceps_femoris__l",
+  "Short head of biceps femoris.l": "biceps_femoris__l",
+  "Long head of biceps femoris.r": "biceps_femoris__r",
+  "Short head of biceps femoris.r": "biceps_femoris__r",
+
+  "Semitendinosus muscle.l": "semitendinosus__l",
+  "Semitendinosus muscle.r": "semitendinosus__r",
+
+  "Adductor longus.l": "adductor_longus__l",
+  "Adductor longus.r": "adductor_longus__r",
+
+  "Lateral head of gastrocnemius.l": "gastrocnemius__l",
+  "Medial head of gastrocnemius.l": "gastrocnemius__l",
+  "Lateral head of gastrocnemius.r": "gastrocnemius__r",
+  "Medial head of gastrocnemius.r": "gastrocnemius__r",
+
+  "Soleus muscle.l": "soleus__l",
+  "Soleus muscle.r": "soleus__r",
+
+  "Tibialis anterior muscle.l": "tibialis_anterior__l",
+  "Tibialis anterior muscle.r": "tibialis_anterior__r"
+}
