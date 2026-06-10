@@ -94,18 +94,17 @@ export interface GenerateProgramInput {
 
 // Anatomical systems, mapped 1:1 to the Z-Anatomy layer .glb files in
 // /public/models/anatomy. Toggled independently (like Zygote Body), not
-// onion-peeled — you can show muscles over the skeleton with skin hidden.
-export type LayerName = 'skin' | 'muscles' | 'skeleton' | 'nerves'
+// onion-peeled — you can show muscles over the skeleton, or reveal nerves.
+export type LayerName = 'muscles' | 'skeleton' | 'nerves'
 
 export interface LayerState {
-  skin: boolean
   muscles: boolean
   skeleton: boolean
   nerves: boolean
 }
 
 // Render order, outermost first (used only for stable list ordering in the UI).
-export const LAYER_ORDER: LayerName[] = ['skin', 'muscles', 'skeleton', 'nerves']
+export const LAYER_ORDER: LayerName[] = ['muscles', 'skeleton', 'nerves']
 
 // --- Per-muscle anatomy + local issue database (data/muscle-catalog.json,
 // data/issues.json). These power the click-a-muscle -> see-issues flow. They are

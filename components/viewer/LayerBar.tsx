@@ -5,10 +5,10 @@ import type { LayerState, LayerName } from '@/types'
 import { LAYER_ORDER } from '@/types'
 
 const LAYER_LABELS: Record<LayerName, string> = {
-  skin: 'Skin', muscles: 'Muscles', skeleton: 'Skeleton', nerves: 'Nerves',
+  muscles: 'Muscles', skeleton: 'Skeleton', nerves: 'Nerves',
 }
 const LAYER_SWATCH: Record<LayerName, string> = {
-  skin: '#e8c49e', muscles: '#b82926', skeleton: '#eee6d2', nerves: '#f2d140',
+  muscles: '#b82926', skeleton: '#eee6d2', nerves: '#f2d140',
 }
 
 interface LayerBarProps {

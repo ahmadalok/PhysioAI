@@ -12,13 +12,12 @@ const TARGET_HEIGHT = 2.3 // world units tall
 const FLOOR_Y = -1.15     // world Y where the feet rest
 
 const LAYER_FILES: Record<LayerName, string> = {
-  skin: '/models/anatomy/skin.glb',
   muscles: '/models/anatomy/muscles.glb',
   skeleton: '/models/anatomy/skeleton.glb',
   nerves: '/models/anatomy/nerves.glb',
 }
 // Loaded only once their toggle is first switched on (keeps first paint light).
-const LAZY: LayerName[] = ['skin', 'nerves']
+const LAZY: LayerName[] = ['nerves']
 
 const HOVER_EMISSIVE = new THREE.Color('#22d3ee')
 const SELECT_EMISSIVE = new THREE.Color('#06b6d4')
