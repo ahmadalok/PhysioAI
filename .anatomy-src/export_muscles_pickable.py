@@ -21,7 +21,7 @@ DECIMATE_RATIO = 0.25  # per-muscle default; lower if the file is too large
 # Muscles whose surface definition carries the read of the figure (the six-pack
 # grooves of the rectus abdominis, the oblique/flank shape). Decimate these far
 # less so the tendinous intersections and contours survive.
-HIGH_DETAIL_RATIO = 0.6
+HIGH_DETAIL_RATIO = 0.9  # near-full detail so the six-pack grooves survive
 HIGH_DETAIL = {
     "rectus_abdominis", "external_oblique", "internal_oblique",
     "pyramidalis", "linea_alba", "serratus_anterior",
@@ -118,9 +118,12 @@ for node_name, src_names in groups.items():
     target.data.name = node_name
 
     # Decimate this muscle only. Detail-critical muscles keep more geometry.
+    # Node names carry an __l/__r side suffix; strip it before matching the
+    # (side-less) HIGH_DETAIL ids, or every muscle silently gets the default.
+    base_id = node_name[:-3] if node_name.endswith("__l") or node_name.endswith("__r") else node_name
     bpy.context.view_layer.objects.active = target
     dec = target.modifiers.new(name="dec", type='DECIMATE')
-    dec.ratio = HIGH_DETAIL_RATIO if node_name in HIGH_DETAIL else DECIMATE_RATIO
+    dec.ratio = HIGH_DETAIL_RATIO if base_id in HIGH_DETAIL else DECIMATE_RATIO
     bpy.ops.object.modifier_apply(modifier=dec.name)
 
     # One shared material for a consistent muscle colour.
