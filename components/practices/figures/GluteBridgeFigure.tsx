@@ -14,7 +14,7 @@ export function GluteBridgeFigure(props: FigureProps) {
         }
         .gb-target { animation: gb-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .gb-target { animation-play-state: running; }
-        @keyframes gb-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes gb-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .gb-second { animation: gb-arms 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .gb-second { animation-play-state: running; }
         @keyframes gb-arms {
@@ -31,27 +31,27 @@ export function GluteBridgeFigure(props: FigureProps) {
       {/* ground shadow */}
       <ellipse cx="90" cy="161" rx="50" ry="4" fill="currentColor" opacity={0.08} />
       {/* head */}
-      <circle cx="36" cy="150" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+      <circle cx="36" cy="150" r="9" fill="currentColor" opacity={0.3} />
       {/* short neck line */}
-      <line x1="36" y1="141" x2="40" y2="135" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="36" y1="141" x2="40" y2="135" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* arms lying flat (counter-shift subtly during bridge) */}
       <g className="gb-second" style={{ transformOrigin: '46px 152px' }}>
-        <line x1="20" y1="155" x2="46" y2="152" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="20" y1="155" x2="46" y2="152" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* hands */}
-        <circle cx="20" cy="155" r="3" fill="currentColor" />
+        <circle cx="20" cy="155" r="3" fill="currentColor" opacity={0.3} />
       </g>
       <g className="gb-hips" style={{ transformOrigin: '46px 152px' }}>
-        <polyline points="46,152 104,150" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <polyline points="46,152 104,150" stroke="currentColor" strokeWidth={11} opacity={0.3} fill="none" strokeLinecap="round" />
         {/* glute glow rides the lifting hip segment */}
         <g className="gb-target">
-          <ellipse cx="75" cy="152" rx="22" ry="10" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="75" cy="152" rx="26" ry="11" fill="#e11d48" opacity={0.8} stroke="none" />
         </g>
       </g>
       {/* lower leg stays planted — de-emphasise */}
-      <g opacity={0.45}>
-        <polyline points="104,150 132,118 142,158" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <polyline points="104,150 132,118 142,158" stroke="currentColor" strokeWidth={11} fill="none" strokeLinecap="round" />
         {/* foot lines */}
-        <line x1="142" y1="158" x2="154" y2="160" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="142" y1="158" x2="154" y2="160" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
       </g>
       {/* direction arc — upward arc near hips */}
       <path

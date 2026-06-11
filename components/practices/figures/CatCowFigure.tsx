@@ -14,7 +14,7 @@ export function CatCowFigure(props: FigureProps) {
         }
         .cc-target { animation: cc-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .cc-target { animation-play-state: running; }
-        @keyframes cc-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes cc-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .cc-second { animation: cc-head 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .cc-second { animation-play-state: running; }
         @keyframes cc-head {
@@ -31,24 +31,24 @@ export function CatCowFigure(props: FigureProps) {
       {/* ground shadow */}
       <ellipse cx="100" cy="173" rx="58" ry="4" fill="currentColor" opacity={0.08} />
       {/* front arms (fixed) */}
-      <line x1="54" y1="130" x2="54" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="54" y1="130" x2="54" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* hand */}
-      <circle cx="54" cy="172" r="3" fill="currentColor" />
+      <circle cx="54" cy="172" r="3" fill="currentColor" opacity={0.3} />
       {/* back legs (fixed) */}
-      <line x1="146" y1="130" x2="146" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="146" y1="130" x2="146" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* foot */}
-      <line x1="146" y1="172" x2="158" y2="172" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+      <line x1="146" y1="172" x2="158" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* neck + head (tilts with spine arch — cat curls head down, cow lifts) */}
       <g className="cc-second" style={{ transformOrigin: '54px 130px' }}>
-        <line x1="54" y1="130" x2="40" y2="114" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="32" cy="106" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+        <line x1="54" y1="130" x2="40" y2="114" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <circle cx="32" cy="106" r="9" fill="currentColor" opacity={0.3} />
       </g>
       {/* animated spine group — whole spine works, so no de-emphasis */}
       <g className="cc-spine" style={{ transformOrigin: '100px 130px' }}>
-        <polyline points="54,130 100,126 146,130" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <polyline points="54,130 100,126 146,130" stroke="currentColor" strokeWidth={11} opacity={0.3} fill="none" strokeLinecap="round" />
         {/* spine glow rides the moving spine */}
         <g className="cc-target">
-          <ellipse cx="100" cy="127" rx="40" ry="9" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="100" cy="127" rx="48" ry="11" fill="#e11d48" opacity={0.8} stroke="none" />
         </g>
       </g>
       {/* direction arc — upward arc above mid-spine */}

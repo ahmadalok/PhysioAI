@@ -21,7 +21,7 @@ export function DeadBugFigure(props: FigureProps) {
         }
         .db-target { animation: db-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .db-target { animation-play-state: running; }
-        @keyframes db-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes db-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .db-second { animation: db-breath 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .db-second { animation-play-state: running; }
         @keyframes db-breath {
@@ -39,41 +39,41 @@ export function DeadBugFigure(props: FigureProps) {
       <ellipse cx="96" cy="163" rx="52" ry="4" fill="currentColor" opacity={0.08} />
       {/* torso lying flat — with breathing rise */}
       <g className="db-second" style={{ transformOrigin: '96px 148px' }}>
-        <line x1="54" y1="148" x2="138" y2="148" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="54" y1="148" x2="138" y2="148" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       </g>
       {/* deep core / belly glow — anchored to static torso */}
       <g className="db-target">
-        <ellipse cx="96" cy="148" rx="26" ry="10" fill="currentColor" opacity={0.18} stroke="none" />
+        <ellipse cx="96" cy="148" rx="31" ry="12" fill="#e11d48" opacity={0.8} stroke="none" />
       </g>
       {/* head + neck */}
-      <line x1="138" y1="148" x2="148" y2="140" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-      <circle cx="154" cy="132" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+      <line x1="138" y1="148" x2="148" y2="140" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+      <circle cx="154" cy="132" r="9" fill="currentColor" opacity={0.3} />
       {/* stationary left arm (up) — non-working this cycle, de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="124" y1="148" x2="124" y2="116" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="124" y1="148" x2="124" y2="116" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* hand */}
         <circle cx="124" cy="116" r="3" fill="currentColor" />
       </g>
       {/* stationary right leg (bent 90: thigh up, shin horizontal) — non-working this cycle, de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="76" y1="148" x2="76" y2="120" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <line x1="76" y1="120" x2="54" y2="120" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="76" y1="148" x2="76" y2="120" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+        <line x1="76" y1="120" x2="54" y2="120" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* foot */}
-        <line x1="54" y1="120" x2="46" y2="118" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="54" y1="120" x2="46" y2="118" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
       </g>
       {/* lowering right arm rotates around right shoulder */}
       <g className="db-arm" style={{ transformOrigin: '96px 148px' }}>
-        <line x1="96" y1="148" x2="96" y2="116" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="96" y1="148" x2="96" y2="116" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* hand */}
-        <circle cx="96" cy="116" r="3" fill="currentColor" />
+        <circle cx="96" cy="116" r="3" fill="currentColor" opacity={0.3} />
       </g>
       {/* lowering left leg rotates around left hip */}
       <g className="db-leg" style={{ transformOrigin: '54px 148px' }}>
         {/* thigh + shin */}
-        <line x1="54" y1="148" x2="54" y2="120" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <line x1="54" y1="120" x2="32" y2="120" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="54" y1="148" x2="54" y2="120" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <line x1="54" y1="120" x2="32" y2="120" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* foot */}
-        <line x1="32" y1="120" x2="24" y2="118" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="32" y1="120" x2="24" y2="118" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       </g>
       {/* direction arc — arm lowering arc */}
       <path

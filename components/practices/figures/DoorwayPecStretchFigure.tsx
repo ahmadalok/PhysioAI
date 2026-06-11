@@ -14,7 +14,7 @@ export function DoorwayPecStretchFigure(props: FigureProps) {
         }
         .dps-target { animation: dps-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .dps-target { animation-play-state: running; }
-        @keyframes dps-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes dps-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .dps-second { animation: dps-breath 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .dps-second { animation-play-state: running; }
         @keyframes dps-breath {
@@ -37,30 +37,30 @@ export function DoorwayPecStretchFigure(props: FigureProps) {
       <g className="dps-torso" style={{ transformOrigin: '100px 130px' }}>
         {/* torso — with chest rise animation */}
         <g className="dps-second" style={{ transformOrigin: '100px 130px' }}>
-          <line x1="100" y1="120" x2="100" y2="162" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+          <line x1="100" y1="120" x2="100" y2="162" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         </g>
         {/* legs — non-working, de-emphasise */}
-        <g opacity={0.45}>
-          <line x1="100" y1="162" x2="86" y2="190" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <g opacity={0.18}>
+          <line x1="100" y1="162" x2="86" y2="190" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
           {/* feet */}
-          <line x1="86" y1="190" x2="78" y2="192" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-          <line x1="100" y1="162" x2="114" y2="190" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-          <line x1="114" y1="190" x2="122" y2="192" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+          <line x1="86" y1="190" x2="78" y2="192" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+          <line x1="100" y1="162" x2="114" y2="190" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+          <line x1="114" y1="190" x2="122" y2="192" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         </g>
         {/* neck + head */}
-        <line x1="100" y1="116" x2="100" y2="106" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="100" cy="95" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+        <line x1="100" y1="116" x2="100" y2="106" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <circle cx="100" cy="95" r="9" fill="currentColor" opacity={0.3} />
         {/* left arm bent, hand on frame */}
-        <polyline points="76,124 52,124 52,108" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <polyline points="76,124 52,124 52,108" stroke="currentColor" strokeWidth={11} opacity={0.3} fill="none" strokeLinecap="round" />
         {/* hand on left frame */}
-        <circle cx="52" cy="108" r="3" fill="currentColor" />
+        <circle cx="52" cy="108" r="3" fill="currentColor" opacity={0.3} />
         {/* right arm bent, hand on frame */}
-        <polyline points="124,124 148,124 148,108" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <polyline points="124,124 148,124 148,108" stroke="currentColor" strokeWidth={11} opacity={0.3} fill="none" strokeLinecap="round" />
         {/* hand on right frame */}
-        <circle cx="148" cy="108" r="3" fill="currentColor" />
+        <circle cx="148" cy="108" r="3" fill="currentColor" opacity={0.3} />
         {/* pec / front chest glow rides the leaning torso */}
         <g className="dps-target">
-          <ellipse cx="100" cy="124" rx="20" ry="10" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="100" cy="124" rx="24" ry="12" fill="#e11d48" opacity={0.8} stroke="none" />
         </g>
       </g>
       {/* direction arc — forward lean arc above the figure */}

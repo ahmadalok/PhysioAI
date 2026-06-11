@@ -14,7 +14,7 @@ export function ScapularPushUpFigure(props: FigureProps) {
         }
         .spu-target { animation: spu-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .spu-target { animation-play-state: running; }
-        @keyframes spu-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes spu-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .spu-second { animation: spu-head 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .spu-second { animation-play-state: running; }
         @keyframes spu-head {
@@ -31,32 +31,32 @@ export function ScapularPushUpFigure(props: FigureProps) {
       {/* ground shadow */}
       <ellipse cx="90" cy="159" rx="64" ry="4" fill="currentColor" opacity={0.08} />
       {/* arms stay fixed */}
-      <line x1="48" y1="130" x2="48" y2="158" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="48" y1="130" x2="48" y2="158" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* hand */}
-      <circle cx="48" cy="158" r="3" fill="currentColor" />
-      <line x1="152" y1="116" x2="152" y2="158" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="48" cy="158" r="3" fill="currentColor" opacity={0.3} />
+      <line x1="152" y1="116" x2="152" y2="158" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* hand */}
-      <circle cx="152" cy="158" r="3" fill="currentColor" />
+      <circle cx="152" cy="158" r="3" fill="currentColor" opacity={0.3} />
       {/* torso + main body dips */}
       <g className="spu-torso" style={{ transformOrigin: '100px 130px' }}>
         {/* torso line */}
-        <line x1="48" y1="130" x2="152" y2="116" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="48" y1="130" x2="152" y2="116" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* legs — non-working, de-emphasise */}
-        <g opacity={0.45}>
-          <line x1="48" y1="130" x2="28" y2="158" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <g opacity={0.18}>
+          <line x1="48" y1="130" x2="28" y2="158" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
           {/* foot */}
-          <line x1="28" y1="158" x2="14" y2="158" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+          <line x1="28" y1="158" x2="14" y2="158" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         </g>
         {/* shoulder blade / upper back glow rides the dipping torso */}
         <g className="spu-target">
-          <ellipse cx="80" cy="126" rx="22" ry="9" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="80" cy="126" rx="26" ry="11" fill="#e11d48" opacity={0.8} stroke="none" />
         </g>
       </g>
       {/* head tilts slightly with dip */}
       <g className="spu-second" style={{ transformOrigin: '162px 108px' }}>
         {/* head + neck (animates separately so head follows torso dip) */}
-        <line x1="152" y1="116" x2="162" y2="108" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="168" cy="100" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+        <line x1="152" y1="116" x2="162" y2="108" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <circle cx="168" cy="100" r="9" fill="currentColor" opacity={0.3} />
       </g>
       {/* direction arc — downward arc above the upper back mid-point */}
       <path
