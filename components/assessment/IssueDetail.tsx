@@ -33,6 +33,34 @@ export function IssueDetail({ issueId, onSelectIssue, onSelectMuscle, onInvestig
 
       <p className="text-[11px] leading-relaxed dark:text-emd-muted/80 text-clinical-muted/80">{issue.summary}</p>
 
+      <div>
+        <p className="text-[9px] tracking-widest font-semibold dark:text-emd-muted/50 text-clinical-muted/50">HOW IT DEVELOPS</p>
+        <p className="text-[11px] leading-relaxed dark:text-emd-muted/80 text-clinical-muted/80">{issue.mechanism}</p>
+      </div>
+
+      {issue.aggravators.length > 0 && (
+        <div>
+          <p className="text-[9px] tracking-widest font-semibold dark:text-emd-muted/50 text-clinical-muted/50">WHAT MAKES IT WORSE</p>
+          <ul className="list-disc list-inside text-[10px] dark:text-emd-muted/70 text-clinical-muted/70">
+            {issue.aggravators.map(a => <li key={a}>{a}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {issue.whatHelps.length > 0 && (
+        <div>
+          <p className="text-[9px] tracking-widest font-semibold dark:text-emd-muted/50 text-clinical-muted/50">WHAT TYPICALLY HELPS</p>
+          <ul className="list-disc list-inside text-[10px] dark:text-emd-muted/70 text-clinical-muted/70">
+            {issue.whatHelps.map(h => <li key={h}>{h}</li>)}
+          </ul>
+        </div>
+      )}
+
+      <div>
+        <p className="text-[9px] tracking-widest font-semibold dark:text-emd-muted/50 text-clinical-muted/50">RECOVERY OUTLOOK</p>
+        <p className="text-[11px] leading-relaxed dark:text-emd-muted/80 text-clinical-muted/80">{issue.recoveryOutlook}</p>
+      </div>
+
       {issue.commonCauses.length > 0 && (
         <div>
           <p className="text-[9px] tracking-widest font-semibold dark:text-emd-muted/50 text-clinical-muted/50">COMMON CAUSES</p>
