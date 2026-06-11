@@ -191,3 +191,17 @@ export interface Nerve {
   whenIrritated: string   // 2-3 plain-language sentences
   relatedIssues: string[] // Issue.id[] it can drive
 }
+
+// --- Did-You-Know fact library (data/facts.json). Short, medically-reviewed
+// educational facts shown in a rotating widget. ---
+
+export type FactCategory =
+  | 'muscle_science' | 'exercise_physiology' | 'strength_hypertrophy'
+  | 'cardio_endurance' | 'mobility_recovery' | 'nutrition'
+  | 'hydration_metabolism' | 'anatomy_trivia'
+
+export interface Fact {
+  id: string
+  category: FactCategory
+  text: string
+}
