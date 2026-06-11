@@ -4,7 +4,6 @@ import { BodyViewer } from '@/components/viewer/BodyViewer'
 import { ConditionPicker } from '@/components/assessment/ConditionPicker'
 import { MuscleIssuesPanel } from '@/components/assessment/MuscleIssuesPanel'
 import { LocalIssueSearch } from '@/components/assessment/LocalIssueSearch'
-import { AiIssueSearch } from '@/components/assessment/AiIssueSearch'
 import { IssueDetail } from '@/components/assessment/IssueDetail'
 import { useBodyViewer } from '@/hooks/useBodyViewer'
 import { getMuscle, getIssue, primaryMusclesForIssue } from '@/lib/anatomy/db'
@@ -52,12 +51,13 @@ export default function HomePage() {
 
   return (
     <div className="flex overflow-hidden min-h-0" style={{ height: 'calc(100vh - 3.5rem)' }}>
-      {/* LEFT: Gemini search + program generator (pre-filled, never auto-run) */}
+      {/* LEFT: Gemini ask-AI search + program generator (pre-filled, never auto-run) */}
       <ConditionPicker
         region={selectedRegion}
         seedDescription={geminiSeed}
         onClose={() => { setSelectedMuscleId(null); setSelectedIssueId(null); setRegionOverride(null) }}
         onPickRegion={handlePickRegion}
+        onSeedDescription={setGeminiSeed}
       />
 
       {/* CENTER: 3D figure, local-DB search, then issue detail */}
@@ -76,7 +76,6 @@ export default function HomePage() {
         <div className="shrink-0 max-h-[40%] overflow-y-auto py-4 border-t dark:border-emd-accent/10 border-clinical-border
           dark:bg-emd-bg bg-clinical-bg">
           <LocalIssueSearch onSelectIssue={handleSelectIssue} />
-          <AiIssueSearch onPickRegion={handlePickRegion} onSeedDescription={setGeminiSeed} />
           <IssueDetail
             issueId={selectedIssueId}
             onSelectIssue={handleSelectIssue}
