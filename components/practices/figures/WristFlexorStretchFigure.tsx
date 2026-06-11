@@ -8,12 +8,17 @@ export function WristFlexorStretchFigure(props: FigureProps) {
         .wfs-hand { animation: wfs-bend 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .wfs-hand { animation-play-state: running; }
         @keyframes wfs-bend { from { transform: rotate(0deg); } to { transform: rotate(-40deg); } }
+        .wfs-target { animation: wfs-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
+        .playing .wfs-target { animation-play-state: running; }
+        @keyframes wfs-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
       `}</style>
       {/* torso */}
       <line x1="80" y1="130" x2="80" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-      {/* legs */}
-      <line x1="80" y1="172" x2="66" y2="196" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-      <line x1="80" y1="172" x2="94" y2="196" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      {/* legs — non-working, de-emphasise */}
+      <g opacity={0.45}>
+        <line x1="80" y1="172" x2="66" y2="196" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="80" y1="172" x2="94" y2="196" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      </g>
       {/* neck + head */}
       <line x1="80" y1="126" x2="80" y2="116" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
       <circle cx="80" cy="105" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
@@ -21,6 +26,10 @@ export function WristFlexorStretchFigure(props: FigureProps) {
       <line x1="56" y1="134" x2="104" y2="134" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
       {/* left arm reaching out straight to the right */}
       <line x1="104" y1="134" x2="152" y2="134" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      {/* underside-of-forearm flexor glow — rides on the static forearm */}
+      <g className="wfs-target">
+        <ellipse cx="128" cy="137" rx="18" ry="6" fill="currentColor" opacity={0.18} stroke="none" />
+      </g>
       {/* hand group bends up at wrist (wrist at x=152) */}
       <g className="wfs-hand" style={{ transformOrigin: '152px 134px' }}>
         <line x1="152" y1="134" x2="168" y2="134" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
