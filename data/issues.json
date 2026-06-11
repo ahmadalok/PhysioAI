@@ -1176,6 +1176,94 @@
     ]
   },
   {
+    "id": "intercostal_strain",
+    "name": "Intercostal strain",
+    "summary": "Tearing or overload of the intercostal muscles between adjacent ribs, producing sharp, localised chest or side-wall pain that worsens with deep breathing, coughing, or trunk rotation.",
+    "sourceType": "muscular",
+    "mechanism": "The three layers of intercostal muscle—external, internal, and innermost—fill the spaces between adjacent ribs, controlling rib elevation and depression during breathing and providing rigidity against internal thoracic pressure. A forceful cough, sudden trunk rotation under load, or a direct blow to the chest wall can exceed the tensile capacity of these fibres, producing a partial or complete tear. Because every breath re-tensions the injured site, pain is constant and worsening with any ventilatory effort. Restricted breathing that follows the injury drives compensatory accessory-muscle recruitment, loading the scalenes and serratus posterior, which perpetuates a secondary pattern of neck and upper-back tension. The strain heals slowly due to the continuous mechanical demand on the rib cage.",
+    "commonCauses": [
+      "violent or prolonged coughing episode",
+      "forceful trunk rotation under load such as throwing or golf",
+      "direct blow to the chest wall"
+    ],
+    "aggravators": [
+      "deep breathing",
+      "coughing and sneezing",
+      "trunk rotation and side-bending",
+      "lying on the affected side"
+    ],
+    "whatHelps": [
+      "diaphragmatic breathing to maintain ventilation without excessive accessory-muscle use",
+      "thoracic extension over a roller to maintain thoracic mobility during recovery",
+      "gentle cat-cow for segmental spinal mobility",
+      "analgesic support in the acute phase to enable comfortable breathing"
+    ],
+    "recoveryOutlook": "Mild intercostal strains typically resolve within 2-4 weeks with pain management and breathing-pattern protection. More significant tears can take 4-6 weeks. Return to rotational sport is guided by pain-free trunk rotation under load.",
+    "redFlags": [
+      "sharp unilateral chest pain with breathlessness suggesting pneumothorax",
+      "rib pain after significant trauma suggesting rib fracture"
+    ],
+    "relatedIssues": [
+      "breathing_pattern_dysfunction",
+      "oblique_strain"
+    ],
+    "relatedMuscles": [
+      "external_oblique",
+      "serratus_anterior",
+      "diaphragm"
+    ],
+    "nerves": [],
+    "practices": [
+      "diaphragmatic_breathing",
+      "thoracic_roller_extension",
+      "cat_cow"
+    ]
+  },
+  {
+    "id": "foot_intrinsic_weakness",
+    "name": "Foot intrinsic weakness",
+    "summary": "Insufficient strength in the small muscles of the foot that support the arch and control toe alignment, contributing to plantar fascia overload, forefoot pain, and altered gait mechanics.",
+    "sourceType": "muscular",
+    "mechanism": "The intrinsic foot muscles—including the quadratus plantae, flexor digitorum brevis, extensor digitorum brevis, dorsal interossei, and abductor hallucis—form a dynamic arch-support system that works alongside the plantar fascia and extrinsic tendons during the stance phase of walking and running. When these muscles are weak or poorly coordinated, the medial longitudinal arch collapses further under load, transferring excess tensile stress to the plantar fascia and compressive stress to the metatarsophalangeal joints. The tibialis posterior works to invert and supinate the foot; when intrinsic weakness allows excess pronation, the tibialis posterior is overloaded in compensation. Over time, intrinsic weakness alters forefoot pressure distribution, predisposing to plantar fasciitis, metatarsalgia, and first MTP joint dysfunction. Short-foot exercise recruits the intrinsics without toe-flexor substitution and is the cornerstone of rehabilitation.",
+    "commonCauses": [
+      "prolonged use of supportive footwear that reduces intrinsic muscle recruitment",
+      "sedentary lifestyle with reduced barefoot loading",
+      "neurological or systemic conditions reducing motor control of the foot"
+    ],
+    "aggravators": [
+      "prolonged standing or walking",
+      "running with excessive pronation",
+      "footwear with rigid arch support that removes intrinsic demand",
+      "barefoot walking on hard surfaces before conditioning"
+    ],
+    "whatHelps": [
+      "short-foot and toe-yoga exercises to selectively activate foot intrinsics",
+      "plantar fascia ball rolling to desensitise the plantar surface",
+      "eccentric heel drops to load the extrinsic calf-arch chain",
+      "progressive barefoot or minimalist-footwear exposure"
+    ],
+    "recoveryOutlook": "Foot intrinsic weakness responds well to a structured 8-12 week programme of progressive loading. Improvements in arch height and reduction of plantar symptoms are typically measurable by 6 weeks, with full functional strength taking 3-4 months of consistent training.",
+    "redFlags": [
+      "rapidly progressive intrinsic weakness or wasting suggesting peripheral neuropathy or motor neurone disease",
+      "bilateral symmetric foot weakness with sensory loss"
+    ],
+    "relatedIssues": [
+      "plantar_fasciitis",
+      "hallux_limitus"
+    ],
+    "relatedMuscles": [
+      "tibialis_posterior",
+      "abductor_hallucis",
+      "flexor_hallucis_longus"
+    ],
+    "nerves": ["tibial"],
+    "practices": [
+      "short_foot_toe_yoga",
+      "plantar_ball_roll",
+      "eccentric_heel_drop"
+    ]
+  },
+  {
     "id": "hallux_limitus",
     "name": "Hallux limitus",
     "summary": "Restricted dorsiflexion of the first metatarsophalangeal joint, causing altered gait mechanics and pain at the base of the big toe during push-off.",

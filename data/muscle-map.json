@@ -128,13 +128,14 @@
   "Brachioradialis muscle.r": "brachioradialis__r",
 
   "Flexor carpi radialis.l": "wrist_flexors__l",
-  "Palmaris longus muscle.l": "wrist_flexors__l",
   "Humeral head of flexor carpi ulnaris.l": "wrist_flexors__l",
   "Ulnar head of flexor carpi ulnaris.l": "wrist_flexors__l",
   "Flexor carpi radialis.r": "wrist_flexors__r",
-  "Palmaris longus muscle.r": "wrist_flexors__r",
   "Humeral head of flexor carpi ulnaris.r": "wrist_flexors__r",
   "Ulnar head of flexor carpi ulnaris.r": "wrist_flexors__r",
+
+  "Palmaris longus muscle.l": "palmaris_longus__l",
+  "Palmaris longus muscle.r": "palmaris_longus__r",
 
   "Extensor carpi radialis longus.l": "wrist_extensors__l",
   "Extensor carpi radialis brevis.l": "wrist_extensors__l",
@@ -274,5 +275,48 @@
   "Abductor hallucis.l": "abductor_hallucis__l",
   "Abductor hallucis.r": "abductor_hallucis__r",
 
-  "Diaphragm": "diaphragm"
+  "Diaphragm": "diaphragm",
+
+  "Multifidus colli muscle.l": "multifidus__l",
+  "Multifidus lumborum muscle.l": "multifidus__l",
+  "Multifidus thoracis muscle.l": "multifidus__l",
+  "Multifidus colli muscle.r": "multifidus__r",
+  "Multifidus lumborum muscle.r": "multifidus__r",
+  "Multifidus thoracis muscle.r": "multifidus__r",
+
+  "Semispinalis colli muscle.l": "semispinalis__l",
+  "Semispinalis thoracis muscle.l": "semispinalis__l",
+  "Semispinalis colli muscle.r": "semispinalis__r",
+  "Semispinalis thoracis muscle.r": "semispinalis__r",
+
+  "Serratus posterior superior muscle.l": "serratus_posterior_superior__l",
+  "Serratus posterior superior muscle.r": "serratus_posterior_superior__r",
+
+  "Serratus posterior inferior muscle.l": "serratus_posterior_inferior__l",
+  "Serratus posterior inferior muscle.r": "serratus_posterior_inferior__r",
+
+  "External intercostal muscles.l": "intercostals__l",
+  "Internal intercostal muscles.l": "intercostals__l",
+  "Innermost intercostal muscles.l": "intercostals__l",
+  "External intercostal muscles.r": "intercostals__r",
+  "Internal intercostal muscles.r": "intercostals__r",
+  "Innermost intercostal muscles.r": "intercostals__r",
+
+  "Subclavius muscle.l": "subclavius__l",
+  "Subclavius muscle.r": "subclavius__r",
+
+  "Pronator quadratus.l": "pronator_quadratus__l",
+  "Pronator quadratus.r": "pronator_quadratus__r",
+
+  "Quadratus plantae muscle.l": "quadratus_plantae__l",
+  "Quadratus plantae muscle.r": "quadratus_plantae__r",
+
+  "Flexor digitorum brevis.l": "flexor_digitorum_brevis__l",
+  "Flexor digitorum brevis.r": "flexor_digitorum_brevis__r",
+
+  "Extensor digitorum brevis.l": "extensor_digitorum_brevis__l",
+  "Extensor digitorum brevis.r": "extensor_digitorum_brevis__r",
+
+  "Dorsal interossei muscles of foot.l": "dorsal_interossei_foot__l",
+  "Dorsal interossei muscles of foot.r": "dorsal_interossei_foot__r"
 }

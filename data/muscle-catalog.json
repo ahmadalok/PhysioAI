@@ -283,5 +283,18 @@
   { "id": "flexor_hallucis_longus", "name": "Flexor hallucis longus", "group": "Calf", "region": "ankle", "side": "bilateral", "depth": "deep", "issues": ["plantar_fasciitis", "hallux_limitus"] },
   { "id": "fibularis_brevis", "name": "Fibularis brevis", "group": "Lateral leg", "region": "ankle", "side": "bilateral", "depth": "intermediate", "issues": ["peroneal_tendinopathy"] },
   { "id": "abductor_hallucis", "name": "Abductor hallucis", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "superficial", "issues": ["plantar_fasciitis", "hallux_limitus"] },
-  { "id": "diaphragm", "name": "Diaphragm", "group": "Breathing", "region": "core", "side": "bilateral", "depth": "deep", "issues": ["breathing_pattern_dysfunction"] }
+  { "id": "diaphragm", "name": "Diaphragm", "group": "Breathing", "region": "core", "side": "bilateral", "depth": "deep", "issues": ["breathing_pattern_dysfunction"] },
+
+  { "id": "multifidus", "name": "Multifidus", "group": "Deep spine", "region": "lower_back", "side": "bilateral", "depth": "deep", "issues": ["lumbar_strain", "facet_joint_syndrome"] },
+  { "id": "semispinalis", "name": "Semispinalis", "group": "Deep spine", "region": "neck", "side": "bilateral", "depth": "deep", "issues": ["tension_headache", "neck_strain"] },
+  { "id": "serratus_posterior_superior", "name": "Serratus posterior superior", "group": "Deep back", "region": "upper_back", "side": "bilateral", "depth": "deep", "issues": ["breathing_pattern_dysfunction", "rhomboid_strain"] },
+  { "id": "serratus_posterior_inferior", "name": "Serratus posterior inferior", "group": "Deep back", "region": "lower_back", "side": "bilateral", "depth": "deep", "issues": ["breathing_pattern_dysfunction", "lumbar_strain"] },
+  { "id": "intercostals", "name": "Intercostal muscles", "group": "Breathing", "region": "chest", "side": "bilateral", "depth": "deep", "issues": ["intercostal_strain", "breathing_pattern_dysfunction"] },
+  { "id": "subclavius", "name": "Subclavius", "group": "Chest wall", "region": "chest", "side": "bilateral", "depth": "deep", "issues": ["thoracic_outlet_syndrome"] },
+  { "id": "pronator_quadratus", "name": "Pronator quadratus", "group": "Forearm", "region": "wrist", "side": "bilateral", "depth": "deep", "issues": ["pronator_teres_syndrome"] },
+  { "id": "palmaris_longus", "name": "Palmaris longus", "group": "Forearm", "region": "wrist", "side": "bilateral", "depth": "superficial", "issues": ["medial_epicondylalgia"] },
+  { "id": "quadratus_plantae", "name": "Quadratus plantae", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "deep", "issues": ["plantar_fasciitis", "foot_intrinsic_weakness"] },
+  { "id": "flexor_digitorum_brevis", "name": "Flexor digitorum brevis", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "intermediate", "issues": ["plantar_fasciitis", "foot_intrinsic_weakness"] },
+  { "id": "extensor_digitorum_brevis", "name": "Extensor digitorum brevis", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "intermediate", "issues": ["foot_intrinsic_weakness"] },
+  { "id": "dorsal_interossei_foot", "name": "Dorsal interossei (foot)", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "deep", "issues": ["foot_intrinsic_weakness", "hallux_limitus"] }
 ]
