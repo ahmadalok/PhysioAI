@@ -7,6 +7,7 @@ import {
   getMuscle, getIssue, issuesForMuscle, searchIssues, muscleIdFromMeshName, getPractice,
   issuesInvolvingMuscle, primaryMusclesForIssue, coOccurringMuscles, practicesForIssue,
 } from '@/lib/anatomy/db'
+import { FIGURE_IDS } from '@/components/practices/figures'
 
 describe('data integrity', () => {
   const muscleIds = new Set(catalog.map(m => m.id))
@@ -130,6 +131,12 @@ describe('issues integrity', () => {
       expect(issue.relatedMuscles.length).toBeGreaterThanOrEqual(2)
       for (const id of issue.relatedMuscles) expect(getMuscle(id)).not.toBeNull()
     }
+  })
+})
+
+describe('figures integrity', () => {
+  it('every figure maps to a real practice', () => {
+    for (const id of FIGURE_IDS) expect(getPractice(id)).not.toBeNull()
   })
 })
 
