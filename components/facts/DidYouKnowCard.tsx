@@ -3,7 +3,9 @@ import { useState, useEffect } from 'react'
 import { factAt, factCount } from '@/lib/anatomy/facts'
 import type { FactCategory } from '@/types'
 
-const STRIDE = 7 // co-prime with 525 — walks the full set without immediate repeats
+// Stride must be coprime with the fact count (525 = 3 x 5^2 x 7) so the walk
+// visits every fact before repeating; 16 shares no factor with 525.
+const STRIDE = 16
 
 const CATEGORY_LABELS: Record<FactCategory, string> = {
   muscle_science: 'Muscle science',
