@@ -17,15 +17,7 @@ from collections import OrderedDict
 ROOT = r"C:\Users\ahmad\Desktop\physioai"
 OUT_DIR = os.path.join(ROOT, "public", "models", "anatomy")
 MAP_PATH = os.path.join(ROOT, "data", "muscle-map.json")
-DECIMATE_RATIO = 0.25  # per-muscle default; lower if the file is too large
-# Muscles whose surface definition carries the read of the figure (the six-pack
-# grooves of the rectus abdominis, the oblique/flank shape). Decimate these far
-# less so the tendinous intersections and contours survive.
-HIGH_DETAIL_RATIO = 0.9  # near-full detail so the six-pack grooves survive
-HIGH_DETAIL = {
-    "rectus_abdominis", "external_oblique", "internal_oblique",
-    "pyramidalis", "linea_alba", "serratus_anterior",
-}
+DECIMATE_RATIO = 0.25  # per-muscle; lower if the file is too large
 MUSCLE_RGBA = (0.72, 0.16, 0.15, 1.0)
 
 def log(*a):
@@ -117,13 +109,10 @@ for node_name, src_names in groups.items():
     target.name = node_name
     target.data.name = node_name
 
-    # Decimate this muscle only. Detail-critical muscles keep more geometry.
-    # Node names carry an __l/__r side suffix; strip it before matching the
-    # (side-less) HIGH_DETAIL ids, or every muscle silently gets the default.
-    base_id = node_name[:-3] if node_name.endswith("__l") or node_name.endswith("__r") else node_name
+    # Decimate this muscle only.
     bpy.context.view_layer.objects.active = target
     dec = target.modifiers.new(name="dec", type='DECIMATE')
-    dec.ratio = HIGH_DETAIL_RATIO if base_id in HIGH_DETAIL else DECIMATE_RATIO
+    dec.ratio = DECIMATE_RATIO
     bpy.ops.object.modifier_apply(modifier=dec.name)
 
     # One shared material for a consistent muscle colour.
