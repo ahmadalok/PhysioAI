@@ -1,8 +1,8 @@
 // components/viewer/LayerBar.tsx
 'use client'
 
-import type { LayerState, LayerName, DepthState, MuscleDepth } from '@/types'
-import { LAYER_ORDER, DEPTH_ORDER } from '@/types'
+import type { LayerState, LayerName, DepthState, MuscleDepth, HeadAccessory } from '@/types'
+import { LAYER_ORDER, DEPTH_ORDER, HEAD_ACCESSORY_LABELS } from '@/types'
 
 const LAYER_LABELS: Record<LayerName, string> = {
   muscles: 'Muscles', skeleton: 'Skeleton', nerves: 'Nerves',
@@ -19,12 +19,15 @@ interface LayerBarProps {
   onToggleLayer: (name: LayerName) => void
   depth: DepthState
   onToggleDepth: (level: MuscleDepth) => void
+  showAccessory: boolean
+  headAccessory: HeadAccessory
+  onCycleHeadAccessory: () => void
 }
 
 // A compact horizontal toggle bar pinned over the top-left of the viewport.
 // Left cluster toggles anatomical systems; the right cluster peels muscle depth
 // bands and is disabled when the Muscles layer is off (depth is meaningless then).
-export function LayerBar({ layers, onToggleLayer, depth, onToggleDepth }: LayerBarProps) {
+export function LayerBar({ layers, onToggleLayer, depth, onToggleDepth, showAccessory, headAccessory, onCycleHeadAccessory }: LayerBarProps) {
   const depthDisabled = !layers.muscles
   return (
     <div className="absolute top-2 left-2 z-10 flex items-center gap-1 rounded-lg px-1.5 py-1
@@ -65,6 +68,25 @@ export function LayerBar({ layers, onToggleLayer, depth, onToggleDepth }: LayerB
           {DEPTH_LABELS[level]}
         </button>
       ))}
+
+      {showAccessory && (
+        <>
+          {/* Separator before the fun head-accessory cycle button. */}
+          <span className="mx-0.5 h-4 w-px dark:bg-emd-accent/20 bg-clinical-border" aria-hidden="true" />
+          <button
+            onClick={onCycleHeadAccessory}
+            title="Change the figure's head accessory"
+            className="flex items-center gap-1 rounded-md px-2 py-1 text-[10px] transition-colors
+              dark:bg-emd-accent/10 dark:text-emd-accent/90 bg-clinical-surface text-clinical-accent
+              hover:dark:bg-emd-accent/20 hover:bg-clinical-surface/80"
+          >
+            <svg viewBox="0 0 12 12" className="w-2.5 h-2.5" aria-hidden="true">
+              <path d="M2 8 Q6 2 10 8 Z" fill="currentColor" />
+            </svg>
+            {HEAD_ACCESSORY_LABELS[headAccessory]}
+          </button>
+        </>
+      )}
     </div>
   )
 }

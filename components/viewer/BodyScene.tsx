@@ -10,7 +10,9 @@ import { RealisticBody } from './RealisticBody'
 import { HoverTooltip } from './HoverTooltip'
 import { LayerBar } from './LayerBar'
 import { getMuscle } from '@/lib/anatomy/db'
-import type { LayerState, LayerName, DepthState, MuscleDepth, IssueHighlight } from '@/types'
+import { FUZZ_HAT_ENABLED } from '@/lib/featureFlags'
+import type { LayerState, LayerName, DepthState, MuscleDepth, IssueHighlight, HeadAccessory } from '@/types'
+import { HEAD_ACCESSORY_ORDER } from '@/types'
 
 // Flip the left-drag/one-finger gesture between rotating (grabbed the figure)
 // and panning (grabbed empty space). OrbitControls is an external mutable
@@ -33,8 +35,14 @@ interface BodySceneProps {
 
 export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectMuscle, onToggleLayer, onToggleDepth }: BodySceneProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [headAccessory, setHeadAccessory] = useState<HeadAccessory>('fez')
   const containerRef = useRef<HTMLDivElement>(null)
   const controlsRef = useRef<OrbitControlsImpl>(null)
+
+  const cycleHeadAccessory = () => setHeadAccessory(prev => {
+    const i = HEAD_ACCESSORY_ORDER.indexOf(prev)
+    return HEAD_ACCESSORY_ORDER[(i + 1) % HEAD_ACCESSORY_ORDER.length]
+  })
   // Mirror of hoveredId readable inside the capture-phase pointerdown listener
   // below without re-subscribing it on every hover change.
   const hoveredIdRef = useRef<string | null>(null)
@@ -90,7 +98,10 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
 
   return (
     <div ref={containerRef} className="relative flex-1 min-w-0 h-full w-full">
-      <LayerBar layers={layers} onToggleLayer={onToggleLayer} depth={depth} onToggleDepth={onToggleDepth} />
+      <LayerBar
+        layers={layers} onToggleLayer={onToggleLayer} depth={depth} onToggleDepth={onToggleDepth}
+        showAccessory={FUZZ_HAT_ENABLED} headAccessory={headAccessory} onCycleHeadAccessory={cycleHeadAccessory}
+      />
       <HoverTooltip name={hovered?.name ?? null} region={hovered?.group ?? null} />
 
       <Canvas
@@ -113,6 +124,7 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
             onHover={handleHover}
             onSelect={onSelectMuscle}
             onBodyPointerDown={() => setDragMode(controlsRef.current, 'rotate')}
+            headAccessory={FUZZ_HAT_ENABLED ? headAccessory : 'none'}
           />
         </Suspense>
         <OrbitControls

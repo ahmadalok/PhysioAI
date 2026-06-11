@@ -6,10 +6,10 @@ import { useGLTF } from '@react-three/drei'
 import { type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeVertices } from 'three-stdlib'
-import type { LayerState, LayerName, DepthState, IssueHighlight } from '@/types'
+import type { LayerState, LayerName, DepthState, IssueHighlight, HeadAccessory } from '@/types'
 import { muscleIdFromMeshName, getMuscle } from '@/lib/anatomy/db'
 import { FuzzHat } from './FuzzHat'
-import { FUZZ_HAT_ENABLED } from '@/lib/featureFlags'
+import { Pigtails } from './Pigtails'
 
 const TARGET_HEIGHT = 2.3 // world units tall
 const FLOOR_Y = -1.15     // world Y where the feet rest
@@ -211,6 +211,7 @@ interface RealisticBodyProps {
   onHover: (id: string | null) => void
   onSelect: (id: string) => void
   onBodyPointerDown?: () => void
+  headAccessory: HeadAccessory
 }
 
 function Layer({ file, visible }: { file: string; visible: boolean }) {
@@ -219,7 +220,7 @@ function Layer({ file, visible }: { file: string; visible: boolean }) {
   return <primitive object={obj} visible={visible} />
 }
 
-export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighlight, onHover, onSelect, onBodyPointerDown }: RealisticBodyProps) {
+export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighlight, onHover, onSelect, onBodyPointerDown, headAccessory }: RealisticBodyProps) {
   const skeleton = useGLTF(LAYER_FILES.skeleton)
   const muscles = useGLTF(LAYER_FILES.muscles)
   const hoverRef = useRef<string | null>(null)
@@ -350,9 +351,10 @@ export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighl
         </Suspense>
       ))}
 
-      {/* A bit of personality: a fuzzy hat on the head with a swinging tail.
-          Real 3D geometry parented here, so it moves with the figure. */}
-      {FUZZ_HAT_ENABLED && <FuzzHat position={fit.crown} unit={fit.unit} />}
+      {/* A bit of personality worn on the head — real 3D geometry parented here,
+          so it moves with the figure. Cycled by the layer-bar button. */}
+      {headAccessory === 'fez' && <FuzzHat position={fit.crown} unit={fit.unit} />}
+      {headAccessory === 'pigtails' && <Pigtails position={fit.crown} unit={fit.unit} />}
     </group>
   )
 }

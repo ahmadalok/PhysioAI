@@ -106,6 +106,14 @@ export interface LayerState {
 // Render order, outermost first (used only for stable list ordering in the UI).
 export const LAYER_ORDER: LayerName[] = ['muscles', 'skeleton', 'nerves']
 
+// A bit of personality worn on the figure's head; cycled by a button in the
+// layer bar. 'none' wears nothing.
+export type HeadAccessory = 'fez' | 'pigtails' | 'none'
+export const HEAD_ACCESSORY_ORDER: HeadAccessory[] = ['fez', 'pigtails', 'none']
+export const HEAD_ACCESSORY_LABELS: Record<HeadAccessory, string> = {
+  fez: 'Fez', pigtails: 'Pigtails', none: 'Bare',
+}
+
 // --- Per-muscle anatomy + local issue database (data/muscle-catalog.json,
 // data/issues.json). These power the click-a-muscle -> see-issues flow. They are
 // hand-authored, frozen, and read with zero runtime AI. ---

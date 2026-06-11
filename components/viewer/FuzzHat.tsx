@@ -31,11 +31,11 @@ export function FuzzHat({ position, unit }: FuzzHatProps) {
   const prevAz = useRef<number | null>(null)
   const prevEl = useRef<number | null>(null)
 
-  // Sized to the head (the skull is roughly this fraction of body height).
-  const baseR = unit * 0.034
-  const topR = unit * 0.028
-  const fezH = unit * 0.058
-  const fezCenterY = fezH * 0.12       // sit mostly above the crown, a little sunk
+  // Sized to fit the head fully (the skull is roughly this fraction of height).
+  const baseR = unit * 0.042
+  const topR = unit * 0.035
+  const fezH = unit * 0.07
+  const fezCenterY = -fezH * 0.18      // sunk down so it caps the whole crown
   const topY = fezCenterY + fezH * 0.5 // flat top of the fez
 
   useFrame(({ camera, clock }, dtRaw) => {
