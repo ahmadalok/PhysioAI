@@ -71,7 +71,9 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
         </Suspense>
         <OrbitControls
           target={[0, 0, 0]}
-          enablePan={false}
+          enablePan
+          screenSpacePanning
+          zoomToCursor
           enableDamping
           dampingFactor={0.1}
           rotateSpeed={0.6}
