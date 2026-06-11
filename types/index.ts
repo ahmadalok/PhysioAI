@@ -141,3 +141,19 @@ export interface Issue {
   relatedIssues: string[]   // other Issue.id values
   relatedMuscles: string[]  // Muscle.id values
 }
+
+// --- Visual practice library (data/practices.json). Practices are reusable
+// across issues; Issue.practices references these by id. Distinct from the
+// program generator's Exercise type above. ---
+
+export type PracticeKind = 'stretch' | 'strengthen' | 'mobility' | 'release'
+
+export interface Practice {
+  id: string            // stable key; equals the figure id in the SVG registry
+  name: string
+  kind: PracticeKind
+  tools: string[]       // [] = no equipment, e.g. ["resistance band"]
+  steps: string[]       // 3-5 short instruction steps
+  dosage: string        // e.g. "3 x 30 s each side"
+  cautions: string[]    // may be empty
+}

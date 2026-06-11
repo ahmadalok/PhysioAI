@@ -1,8 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import catalog from '@/data/muscle-catalog.json'
 import issues from '@/data/issues.json'
+import practicesJson from '@/data/practices.json'
+import type { Practice } from '@/types'
 import {
-  getMuscle, getIssue, issuesForMuscle, searchIssues, muscleIdFromMeshName,
+  getMuscle, getIssue, issuesForMuscle, searchIssues, muscleIdFromMeshName, getPractice,
 } from '@/lib/anatomy/db'
 
 describe('data integrity', () => {
@@ -104,5 +106,30 @@ describe('muscleIdFromMeshName', () => {
 
   it('returns null when the normalized id is not in the catalog', () => {
     expect(muscleIdFromMeshName('Scene')).toBeNull()
+  })
+})
+
+describe('practices integrity', () => {
+  const practices = practicesJson as Practice[]
+  const KINDS = ['stretch', 'strengthen', 'mobility', 'release']
+
+  it('has at least 30 practices with unique ids', () => {
+    expect(practices.length).toBeGreaterThanOrEqual(30)
+    expect(new Set(practices.map(p => p.id)).size).toBe(practices.length)
+  })
+  it('every practice is fully authored', () => {
+    for (const p of practices) {
+      expect(KINDS).toContain(p.kind)
+      expect(p.name.length).toBeGreaterThan(2)
+      expect(p.steps.length).toBeGreaterThanOrEqual(3)
+      for (const s of p.steps) expect(s.length).toBeGreaterThan(8)
+      expect(p.dosage.length).toBeGreaterThan(3)
+      expect(Array.isArray(p.tools)).toBe(true)
+      expect(Array.isArray(p.cautions)).toBe(true)
+    }
+  })
+  it('getPractice resolves every id and rejects unknowns', () => {
+    for (const p of practices) expect(getPractice(p.id)?.name).toBe(p.name)
+    expect(getPractice('nope')).toBeNull()
   })
 })

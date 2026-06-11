@@ -1,0 +1,537 @@
+[
+  {
+    "id": "chin_tuck",
+    "name": "Chin tuck",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Sit or stand tall with your shoulders relaxed and your gaze level.",
+      "Gently draw your chin straight back, as if making a small double chin.",
+      "Hold the end position for three seconds while keeping the rest of your neck relaxed.",
+      "Release slowly and return to the starting position."
+    ],
+    "dosage": "3 x 10, daily",
+    "cautions": ["Stop if you feel sharp pain or dizziness."]
+  },
+  {
+    "id": "upper_trap_stretch",
+    "name": "Upper trapezius stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Sit tall on a chair and anchor one hand under your thigh to keep the shoulder down.",
+      "With your free hand, gently guide your ear toward the opposite shoulder until you feel a pull along the side of your neck.",
+      "Hold still and breathe slowly; do not rotate or tilt your head forward.",
+      "Return to centre and repeat on the other side."
+    ],
+    "dosage": "3 x 30 s each side",
+    "cautions": ["Use only gentle hand pressure; stop if you feel any sharp or radiating pain."]
+  },
+  {
+    "id": "levator_scapulae_stretch",
+    "name": "Levator scapulae stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Sit tall and anchor one hand under your thigh to depress the shoulder.",
+      "Turn your nose about 45 degrees toward the opposite armpit.",
+      "With your free hand on the back of your head, gently guide the head forward and down until you feel a stretch in the back corner of the neck.",
+      "Hold and breathe; keep the anchored shoulder down throughout."
+    ],
+    "dosage": "3 x 30 s each side",
+    "cautions": ["Stop if pain radiates down the arm."]
+  },
+  {
+    "id": "jaw_release_massage",
+    "name": "Jaw self-massage",
+    "kind": "release",
+    "tools": [],
+    "steps": [
+      "Place two or three fingertips on the masseter muscle just in front of your ear and below your cheekbone.",
+      "Apply gentle circular pressure and slowly open and close your mouth a few times.",
+      "Move the fingers slightly forward and repeat the circular motion along the jaw line.",
+      "Finish by placing the tongue on the roof of the mouth and letting the jaw hang heavy for 30 seconds."
+    ],
+    "dosage": "2 x 60 s each side",
+    "cautions": []
+  },
+  {
+    "id": "neck_isometrics",
+    "name": "Neck isometric holds",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Sit tall and place one hand flat against the side of your head without moving your head.",
+      "Push your head gently into your hand while your hand resists, creating a steady tension.",
+      "Hold for five seconds, then fully relax.",
+      "Repeat in each direction: sideways, forward, and backward."
+    ],
+    "dosage": "3 x 5 holds per direction, daily",
+    "cautions": ["Keep the effort light; stop if you feel sharp pain or dizziness."]
+  },
+  {
+    "id": "band_pull_apart",
+    "name": "Band pull-apart",
+    "kind": "strengthen",
+    "tools": ["resistance band"],
+    "steps": [
+      "Stand tall holding a light band in front of you at shoulder height, hands shoulder-width apart.",
+      "Keeping elbows straight, pull the band apart until your hands are in line with your shoulders.",
+      "Squeeze the shoulder blades together at the end position for one second.",
+      "Return slowly to the start with control."
+    ],
+    "dosage": "3 x 12-15, daily",
+    "cautions": ["Keep shoulders away from the ears; stop if you feel sharp pain."]
+  },
+  {
+    "id": "wall_slides",
+    "name": "Wall slides",
+    "kind": "mobility",
+    "tools": [],
+    "steps": [
+      "Stand with your back against a wall, feet a few inches from the baseboard, and press your lower back, upper back, and head lightly against the wall.",
+      "Place both arms against the wall in a goalpost position with elbows at 90 degrees.",
+      "Slowly slide your arms overhead, keeping the backs of your hands and elbows in contact with the wall the entire time.",
+      "Slide back down with control and repeat."
+    ],
+    "dosage": "3 x 10, daily",
+    "cautions": ["Only go as high as you can while keeping contact with the wall."]
+  },
+  {
+    "id": "scapular_push_up",
+    "name": "Scapular push-up",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Start in a standard push-up position with arms fully extended and hands under your shoulders.",
+      "Keeping your elbows locked straight, let your shoulder blades pinch together as your chest sinks slightly.",
+      "Push the floor away to spread your shoulder blades apart and round the upper back slightly.",
+      "Alternate between these two positions slowly and with control."
+    ],
+    "dosage": "3 x 12, daily",
+    "cautions": []
+  },
+  {
+    "id": "band_external_rotation",
+    "name": "Band external rotation",
+    "kind": "strengthen",
+    "tools": ["resistance band"],
+    "steps": [
+      "Stand sideways to an anchored band and hold the end with the hand furthest from the anchor, elbow bent to 90 degrees and tucked at your side.",
+      "Keeping your elbow against your side, rotate your forearm away from your body as far as comfortable.",
+      "Slowly return to the starting position with control.",
+      "Keep your shoulder away from your ear throughout the movement."
+    ],
+    "dosage": "3 x 15 each side",
+    "cautions": ["Stop if you feel pain deep in the shoulder joint."]
+  },
+  {
+    "id": "doorway_pec_stretch",
+    "name": "Doorway pec stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Stand in a doorway and place both forearms on the door frame with elbows at 90 degrees.",
+      "Step one foot forward and gently lean your body through the doorway until you feel a stretch across the front of your chest.",
+      "Hold the position and breathe; keep your chin tucked so your neck is not straining.",
+      "Return to start and repeat."
+    ],
+    "dosage": "3 x 30 s",
+    "cautions": ["Avoid if you have shoulder instability; stop if you feel pain in the front of the shoulder."]
+  },
+  {
+    "id": "pendulum_swing",
+    "name": "Pendulum swing",
+    "kind": "mobility",
+    "tools": [],
+    "steps": [
+      "Stand beside a table, lean forward, and support yourself with your non-affected hand on the surface.",
+      "Let the affected arm hang freely and relaxed, like a pendulum.",
+      "Use a slight sway of your body to start the arm swinging gently in small circles.",
+      "Keep the shoulder muscles as relaxed as possible and gradually increase the circle size only if pain-free."
+    ],
+    "dosage": "2 x 60 s each direction",
+    "cautions": ["Stop if you feel sharp or worsening pain."]
+  },
+  {
+    "id": "sleeper_stretch",
+    "name": "Sleeper stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Lie on your side with the affected shoulder underneath you, elbow bent to 90 degrees and pointing forward.",
+      "Use your top hand to gently push your bottom forearm down toward the bed until you feel a stretch in the back of the shoulder.",
+      "Hold the stretch and breathe; keep the pressure gentle.",
+      "Release and repeat."
+    ],
+    "dosage": "3 x 30 s each side",
+    "cautions": ["Stop if you feel sharp pain or pinching; this stretch may not suit everyone."]
+  },
+  {
+    "id": "wrist_extensor_stretch",
+    "name": "Wrist extensor stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Extend one arm in front of you with the elbow straight and palm facing down.",
+      "With your other hand, gently bend the wrist downward until you feel a stretch along the top of the forearm.",
+      "Hold the stretch and keep your elbow fully straight to maximise the effect.",
+      "Release slowly and repeat on the other side."
+    ],
+    "dosage": "3 x 30 s each side",
+    "cautions": ["Apply gentle pressure only; stop if you feel sharp pain or numbness."]
+  },
+  {
+    "id": "wrist_flexor_stretch",
+    "name": "Wrist flexor stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Extend one arm in front of you with the elbow straight and palm facing up.",
+      "With your other hand, gently bend the wrist backward until you feel a stretch along the underside of the forearm.",
+      "Hold the stretch with the elbow fully straight.",
+      "Release slowly and repeat on the other side."
+    ],
+    "dosage": "3 x 30 s each side",
+    "cautions": ["Stop if you feel tingling or sharp pain."]
+  },
+  {
+    "id": "eccentric_wrist_curl",
+    "name": "Eccentric wrist curl",
+    "kind": "strengthen",
+    "tools": ["light dumbbell"],
+    "steps": [
+      "Sit with your forearm resting on your thigh or a table, palm facing up, holding a light dumbbell.",
+      "Use your other hand to help curl the wrist up fully.",
+      "Slowly lower the dumbbell back down over four seconds, resisting gravity all the way.",
+      "The lowering phase is the key part; the upward phase is assisted."
+    ],
+    "dosage": "3 x 10-15, daily",
+    "cautions": ["Start with a very light weight; stop if you feel sharp pain at the elbow or wrist."]
+  },
+  {
+    "id": "forearm_ball_release",
+    "name": "Forearm ball release",
+    "kind": "release",
+    "tools": ["massage ball"],
+    "steps": [
+      "Place a massage ball on a table and rest your forearm on top of it, palm facing down.",
+      "Apply gentle downward pressure through the forearm and slowly roll the ball along the muscle belly from the elbow toward the wrist.",
+      "Pause on any tender spots for 20-30 seconds until the tension eases.",
+      "Flip the forearm over and repeat on the underside."
+    ],
+    "dosage": "2 x 90 s each side",
+    "cautions": []
+  },
+  {
+    "id": "cat_cow",
+    "name": "Cat-cow",
+    "kind": "mobility",
+    "tools": [],
+    "steps": [
+      "Start on all fours with your hands under your shoulders and knees under your hips.",
+      "Inhale as you drop your belly toward the floor, lift your tailbone, and gently lift your gaze (cow position).",
+      "Exhale as you round your spine toward the ceiling, tuck your tailbone, and drop your head (cat position).",
+      "Move slowly between the two positions, letting your breath guide the rhythm."
+    ],
+    "dosage": "2 x 10 cycles, daily",
+    "cautions": []
+  },
+  {
+    "id": "childs_pose",
+    "name": "Child's pose",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Kneel on the floor and sit your hips back toward your heels.",
+      "Walk your hands forward until your arms are extended and your forehead rests comfortably on the floor.",
+      "Allow your lower back to release and your chest to soften toward the ground.",
+      "Hold and breathe deeply, letting tension release with each exhale."
+    ],
+    "dosage": "2 x 60 s",
+    "cautions": ["Use a folded blanket under the knees if needed; skip if you have knee pain."]
+  },
+  {
+    "id": "bird_dog",
+    "name": "Bird dog",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Start on all fours with a neutral spine, hands under shoulders and knees under hips.",
+      "Brace your core lightly, then slowly extend your right arm and left leg at the same time until both are level with your spine.",
+      "Hold for three seconds, keeping your hips level and avoiding any rotation.",
+      "Return with control and repeat on the opposite side."
+    ],
+    "dosage": "3 x 10 each side, daily",
+    "cautions": ["Keep movements slow and controlled; stop if you feel sharp lower back pain."]
+  },
+  {
+    "id": "dead_bug",
+    "name": "Dead bug",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Lie on your back with your arms pointing straight to the ceiling and your knees bent at 90 degrees directly above your hips.",
+      "Press your lower back firmly into the floor and maintain that contact throughout.",
+      "Slowly lower your right arm overhead and straighten your left leg toward the floor at the same time, stopping just before either touches the surface.",
+      "Return to start and repeat on the opposite side."
+    ],
+    "dosage": "3 x 8 each side, daily",
+    "cautions": ["If your lower back lifts off the floor, reduce the range of movement."]
+  },
+  {
+    "id": "glute_bridge",
+    "name": "Glute bridge",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Lie on your back with your knees bent and feet flat on the floor, hip-width apart.",
+      "Press through your heels and squeeze your glutes to lift your hips until your body forms a straight line from shoulders to knees.",
+      "Hold at the top for two seconds, keeping your core braced and glutes contracted.",
+      "Lower slowly back to the floor and repeat."
+    ],
+    "dosage": "3 x 12-15, daily",
+    "cautions": []
+  },
+  {
+    "id": "mcgill_curl_up",
+    "name": "McGill curl-up",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Lie on your back with one knee bent and that foot flat, and the other leg straight on the floor.",
+      "Place your hands under your lower back to maintain its natural curve.",
+      "Tuck your chin slightly and lift only your head and shoulders an inch or two off the floor.",
+      "Hold for 8-10 seconds, breathing normally, then lower slowly."
+    ],
+    "dosage": "3 x 6, daily",
+    "cautions": ["Do not pull your neck with your hands; keep the lower back supported throughout."]
+  },
+  {
+    "id": "thoracic_roller_extension",
+    "name": "Thoracic extension over roller",
+    "kind": "mobility",
+    "tools": ["foam roller"],
+    "steps": [
+      "Place a foam roller horizontally on the floor and sit in front of it with your knees bent.",
+      "Lean back so the roller sits across your mid-back, just below the shoulder blades, and support your head with your hands.",
+      "Gently extend over the roller, letting your upper back open up, and hold for 5 seconds.",
+      "Shift the roller one segment up the spine and repeat, working from the mid-back toward the upper back."
+    ],
+    "dosage": "2 x 5 extensions per segment",
+    "cautions": ["Do not roll over the lower back or neck; stop if you feel sharp pain."]
+  },
+  {
+    "id": "diaphragmatic_breathing",
+    "name": "Diaphragmatic breathing",
+    "kind": "release",
+    "tools": [],
+    "steps": [
+      "Lie on your back with your knees bent and one hand on your chest, the other on your belly.",
+      "Inhale slowly through your nose for four counts, directing the breath into your belly so the lower hand rises while the chest stays relatively still.",
+      "Exhale slowly through pursed lips for six counts, feeling the belly fall.",
+      "Repeat the cycle, focusing on the gentle rise and fall of the abdomen."
+    ],
+    "dosage": "2 x 10 breaths, daily",
+    "cautions": []
+  },
+  {
+    "id": "hip_flexor_stretch",
+    "name": "Half-kneeling hip flexor stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Kneel on one knee with the other foot planted in front, both knees at right angles.",
+      "Tuck your tailbone slightly and squeeze the glute of the kneeling side.",
+      "Shift your weight gently forward until you feel a stretch at the front of the kneeling hip.",
+      "Hold and breathe; avoid arching the lower back."
+    ],
+    "dosage": "3 x 30 s each side",
+    "cautions": [
+      "Pad the kneeling knee.",
+      "Stop if you feel pinching in the front of the hip."
+    ]
+  },
+  {
+    "id": "figure_four_stretch",
+    "name": "Figure-four stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Lie on your back with both knees bent and feet flat on the floor.",
+      "Cross one ankle over the opposite knee, flexing that foot to protect the knee.",
+      "Reach through and pull the uncrossed thigh toward your chest until you feel a stretch deep in the crossed-side buttock.",
+      "Hold the stretch and breathe; keep your head and shoulders relaxed on the floor."
+    ],
+    "dosage": "3 x 30 s each side",
+    "cautions": ["Stop if you feel sharp pain in the hip or knee."]
+  },
+  {
+    "id": "clamshell",
+    "name": "Clamshell",
+    "kind": "strengthen",
+    "tools": ["resistance band"],
+    "steps": [
+      "Lie on your side with hips and knees bent to about 45 degrees and a resistance band just above your knees.",
+      "Keep your feet stacked together and your pelvis stable.",
+      "Raise your top knee toward the ceiling as far as you can without letting your pelvis rock back.",
+      "Lower slowly with control and repeat."
+    ],
+    "dosage": "3 x 15 each side",
+    "cautions": []
+  },
+  {
+    "id": "side_lying_abduction",
+    "name": "Side-lying hip abduction",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Lie on your side with your body in a straight line, lower arm extended under your head for support.",
+      "Keeping your top leg straight and your toes pointing slightly down, lift the leg toward the ceiling.",
+      "Raise to about 30-40 degrees, hold for one second at the top.",
+      "Lower slowly with control and repeat."
+    ],
+    "dosage": "3 x 15 each side",
+    "cautions": []
+  },
+  {
+    "id": "adductor_rock_back",
+    "name": "Adductor rock-back",
+    "kind": "mobility",
+    "tools": [],
+    "steps": [
+      "Start on all fours, then shift one leg out to the side so your foot is flat and your knee points outward.",
+      "Keep your hands shoulder-width apart and your spine neutral.",
+      "Slowly rock your hips back toward your heels, feeling a stretch in the inner thigh of the extended leg.",
+      "Rock forward and repeat the movement in a slow, controlled rhythm."
+    ],
+    "dosage": "2 x 10 each side",
+    "cautions": ["Stop if you feel sharp pain in the groin or hip."]
+  },
+  {
+    "id": "glute_foam_roll",
+    "name": "Glute foam roll",
+    "kind": "release",
+    "tools": ["foam roller"],
+    "steps": [
+      "Sit on a foam roller and cross one ankle over the opposite knee to target the piriformis and deep glutes.",
+      "Shift your weight toward the crossed-side buttock and lean slightly back.",
+      "Slowly roll back and forth over the fleshy part of the buttock, avoiding the bony prominences.",
+      "Pause on any tender spots for 20-30 seconds until the sensitivity decreases."
+    ],
+    "dosage": "2 x 90 s each side",
+    "cautions": []
+  },
+  {
+    "id": "standing_quad_stretch",
+    "name": "Standing quad stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Stand tall near a wall for balance and bend one knee, bringing your foot toward your buttock.",
+      "Hold the ankle with the same-side hand and bring the knees together.",
+      "Tuck your tailbone slightly and stand tall; you should feel a stretch in the front of the thigh.",
+      "Hold and breathe; switch sides after the hold."
+    ],
+    "dosage": "3 x 30 s each side",
+    "cautions": ["Use a wall or chair for balance if needed; avoid pulling on the foot if you have knee pain."]
+  },
+  {
+    "id": "strap_hamstring_stretch",
+    "name": "Strap hamstring stretch",
+    "kind": "stretch",
+    "tools": ["strap"],
+    "steps": [
+      "Lie on your back and loop a strap around the arch of one foot, holding both ends in your hands.",
+      "Straighten the strapped leg toward the ceiling as far as your hamstring allows without bending the knee.",
+      "Keep the other leg flat on the floor and your lower back relaxed.",
+      "Hold the position and breathe; use the strap to maintain the position rather than to pull forcefully."
+    ],
+    "dosage": "3 x 30 s each side",
+    "cautions": ["Stop if you feel sharp pain or tingling down the leg."]
+  },
+  {
+    "id": "terminal_knee_extension",
+    "name": "Terminal knee extension",
+    "kind": "strengthen",
+    "tools": ["resistance band"],
+    "steps": [
+      "Attach a resistance band to a fixed point at knee height and loop it around the back of one knee.",
+      "Step back slightly to create tension in the band and start with the knee slightly bent.",
+      "Fully straighten the knee against the band resistance, squeezing the quadriceps at the end.",
+      "Allow the knee to bend back slowly with control and repeat."
+    ],
+    "dosage": "3 x 15 each side",
+    "cautions": ["Stop if you feel sharp pain inside the knee joint."]
+  },
+  {
+    "id": "wall_sit",
+    "name": "Wall sit",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Stand with your back against a wall and walk your feet out until your knees are at roughly 90 degrees.",
+      "Keep your feet flat on the floor, hip-width apart, and your back pressed against the wall.",
+      "Hold the position, keeping the quadriceps engaged and breathing steadily.",
+      "Slide back up the wall when the hold is complete."
+    ],
+    "dosage": "3 x 30-45 s",
+    "cautions": ["Do not allow the knees to cave inward; stop if you feel sharp knee pain."]
+  },
+  {
+    "id": "wall_calf_stretch",
+    "name": "Wall calf stretch",
+    "kind": "stretch",
+    "tools": [],
+    "steps": [
+      "Stand facing a wall with both hands on the surface for support.",
+      "Step one foot back about two feet, keeping the heel on the floor and the toes pointing straight ahead.",
+      "Lean your hips slightly forward until you feel a stretch in the calf of the back leg.",
+      "For the soleus, slightly bend the back knee while keeping the heel down, and hold that position."
+    ],
+    "dosage": "3 x 30 s each position each side",
+    "cautions": []
+  },
+  {
+    "id": "eccentric_heel_drop",
+    "name": "Eccentric heel drop",
+    "kind": "strengthen",
+    "tools": ["step"],
+    "steps": [
+      "Stand with the balls of both feet on the edge of a step and hold a wall or rail for safety.",
+      "Rise onto both toes, then shift your weight onto the single leg you are training.",
+      "Slowly lower the heel of the working leg below the level of the step over four seconds.",
+      "Use both feet to rise back to the starting position and repeat."
+    ],
+    "dosage": "3 x 12-15 each side",
+    "cautions": ["Begin with the straight-knee version before progressing to a bent-knee variant; stop if sharp Achilles pain develops."]
+  },
+  {
+    "id": "plantar_ball_roll",
+    "name": "Plantar fascia ball roll",
+    "kind": "release",
+    "tools": ["massage ball"],
+    "steps": [
+      "Stand or sit and place a massage ball under the arch of one foot.",
+      "Apply comfortable downward pressure through the foot and slowly roll the ball from the heel to the ball of the foot.",
+      "Pause on any particularly tender spots for 20-30 seconds.",
+      "Continue rolling for the full duration, then switch feet."
+    ],
+    "dosage": "2 x 90 s each foot",
+    "cautions": []
+  },
+  {
+    "id": "short_foot_toe_yoga",
+    "name": "Short foot + toe yoga",
+    "kind": "strengthen",
+    "tools": [],
+    "steps": [
+      "Sit or stand with your foot flat on the floor and try to shorten the foot by drawing the ball of the foot toward the heel without curling your toes.",
+      "Hold the short foot contraction for five seconds, then fully relax.",
+      "Next, lift only the big toe while keeping the four smaller toes down, then reverse.",
+      "Finally, spread all five toes apart as wide as possible, hold, and release."
+    ],
+    "dosage": "2 x 10 each exercise, daily",
+    "cautions": []
+  }
+]

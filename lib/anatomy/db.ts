@@ -3,13 +3,16 @@
 // AI, no network: clicking a muscle is a pure lookup against these frozen JSONs.
 import catalogJson from '@/data/muscle-catalog.json'
 import issuesJson from '@/data/issues.json'
-import type { Muscle, Issue } from '@/types'
+import practicesJson from '@/data/practices.json'
+import type { Muscle, Issue, Practice } from '@/types'
 
 const catalog = catalogJson as Muscle[]
 const issues = issuesJson as Issue[]
+const practices = practicesJson as Practice[]
 
 const muscleById = new Map(catalog.map(m => [m.id, m]))
 const issueById = new Map(issues.map(i => [i.id, i]))
+const practiceById = new Map(practices.map(p => [p.id, p]))
 
 export function allMuscles(): Muscle[] {
   return catalog
@@ -39,6 +42,10 @@ export function searchIssues(query: string): Issue[] {
   return issues.filter(i =>
     i.name.toLowerCase().includes(q) || i.summary.toLowerCase().includes(q)
   )
+}
+
+export function getPractice(id: string): Practice | null {
+  return practiceById.get(id) ?? null
 }
 
 // Mesh nodes may carry a side suffix ("supraspinatus__l"/"__r") since left and
