@@ -7,15 +7,31 @@ export function WallSitFigure(props: FigureProps) {
       <style>{`
         .wsit-body { animation: wsit-slide 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .wsit-body { animation-play-state: running; }
-        @keyframes wsit-slide { from { transform: translateY(0); } to { transform: translateY(4px); } }
+        @keyframes wsit-slide {
+          0%   { transform: translateY(0); }
+          55%  { transform: translateY(5px); }
+          100% { transform: translateY(4px); }
+        }
         .wsit-target { animation: wsit-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .wsit-target { animation-play-state: running; }
         @keyframes wsit-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        .wsit-second { animation: wsit-arms 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
+        .playing .wsit-second { animation-play-state: running; }
+        @keyframes wsit-arms {
+          0%   { transform: translateY(0px); }
+          55%  { transform: translateY(1px); }
+          100% { transform: translateY(1px); }
+        }
+        .wsit-arrow { animation: wsit-dash 1.2s linear infinite; animation-play-state: paused; }
+        .playing .wsit-arrow { animation-play-state: running; }
+        @keyframes wsit-dash { to { stroke-dashoffset: -16; } }
       `}</style>
       {/* wall */}
       <line x1="160" y1="30" x2="160" y2="172" stroke="currentColor" strokeWidth="3" opacity="0.35" />
       {/* floor */}
       <line x1="14" y1="172" x2="186" y2="172" stroke="currentColor" strokeWidth="3" opacity="0.35" />
+      {/* ground shadow */}
+      <ellipse cx="74" cy="173" rx="42" ry="4" fill="currentColor" opacity={0.08} />
       {/* shins fixed on floor */}
       <line x1="60" y1="132" x2="60" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
       <line x1="88" y1="132" x2="88" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
@@ -27,19 +43,37 @@ export function WallSitFigure(props: FigureProps) {
         {/* thighs horizontal */}
         <line x1="60" y1="132" x2="160" y2="132" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
         {/* torso upright against wall */}
-        <line x1="160" y1="132" x2="160" y2="82" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        {/* neck + head */}
+        <path d="M 160 132 Q 161 107 160 82" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+        {/* short neck line */}
         <line x1="160" y1="82" x2="156" y2="73" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        {/* head */}
         <circle cx="150" cy="65" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
-        {/* arms resting on thighs */}
-        <line x1="152" y1="100" x2="128" y2="120" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <line x1="152" y1="100" x2="140" y2="124" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
         {/* quad glow — front of both thighs, rides the sliding body group */}
         <g className="wsit-target">
           <ellipse cx="90" cy="132" rx="24" ry="8" fill="currentColor" opacity={0.18} stroke="none" />
           <ellipse cx="130" cy="132" rx="20" ry="8" fill="currentColor" opacity={0.18} stroke="none" />
         </g>
       </g>
+      {/* arms resting on thighs — secondary steady 1px */}
+      <g className="wsit-second" style={{ transformOrigin: '152px 100px' }}>
+        <line x1="152" y1="100" x2="128" y2="120" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="152" y1="100" x2="140" y2="124" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        {/* hand circles */}
+        <circle cx="128" cy="120" r="3" fill="currentColor" />
+        <circle cx="140" cy="124" r="3" fill="currentColor" />
+      </g>
+      {/* direction arc — small down arc at the hips */}
+      <path
+        d="M 148 132 A 12 10 0 0 1 154 142"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        opacity={0.5}
+        strokeLinecap="round"
+        className="wsit-arrow"
+        style={{ strokeDasharray: '4 4' }}
+      />
+      <polygon points="154,142 146,142 150,150" fill="currentColor" opacity={0.5} />
     </FigureFrame>
   )
 }
