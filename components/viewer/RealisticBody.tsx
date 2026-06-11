@@ -8,6 +8,8 @@ import * as THREE from 'three'
 import { mergeVertices } from 'three-stdlib'
 import type { LayerState, LayerName, DepthState, IssueHighlight } from '@/types'
 import { muscleIdFromMeshName, getMuscle } from '@/lib/anatomy/db'
+import { FuzzHat } from './FuzzHat'
+import { FUZZ_HAT_ENABLED } from '@/lib/featureFlags'
 
 const TARGET_HEIGHT = 2.3 // world units tall
 const FLOOR_Y = -1.15     // world Y where the feet rest
@@ -250,7 +252,12 @@ export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighl
     box.getSize(size)
     box.getCenter(center)
     const scale = size.y > 0 ? TARGET_HEIGHT / size.y : 1
-    return { scale, minY: box.min.y, centerX: center.x, centerZ: center.z }
+    // Crown of the skull (local coords) and a size unit, for perching the hat.
+    return {
+      scale, minY: box.min.y, centerX: center.x, centerZ: center.z,
+      crown: [center.x, box.max.y, center.z] as [number, number, number],
+      unit: size.y,
+    }
   }, [skeletonObj])
 
   // Apply emissive highlight whenever hover/selection/issue changes.
@@ -332,6 +339,10 @@ export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighl
           <Layer file={LAYER_FILES[key]} visible={layers[key]} />
         </Suspense>
       ))}
+
+      {/* A bit of personality: a fuzzy hat on the head with a swinging tail.
+          Real 3D geometry parented here, so it moves with the figure. */}
+      {FUZZ_HAT_ENABLED && <FuzzHat position={fit.crown} unit={fit.unit} />}
     </group>
   )
 }
