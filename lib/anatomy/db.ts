@@ -4,15 +4,18 @@
 import catalogJson from '@/data/muscle-catalog.json'
 import issuesJson from '@/data/issues.json'
 import practicesJson from '@/data/practices.json'
-import type { Muscle, Issue, Practice } from '@/types'
+import nervesJson from '@/data/nerves.json'
+import type { Muscle, Issue, Practice, Nerve } from '@/types'
 
 const catalog = catalogJson as Muscle[]
 const issues = issuesJson as Issue[]
 const practices = practicesJson as Practice[]
+const nerves = nervesJson as Nerve[]
 
 const muscleById = new Map(catalog.map(m => [m.id, m]))
 const issueById = new Map(issues.map(i => [i.id, i]))
 const practiceById = new Map(practices.map(p => [p.id, p]))
+const nerveById = new Map(nerves.map(n => [n.id, n]))
 
 export function allMuscles(): Muscle[] {
   return catalog
@@ -85,4 +88,25 @@ export function practicesForIssue(issueId: string): Practice[] {
   const issue = issueById.get(issueId)
   if (!issue) return []
   return issue.practices.map(id => practiceById.get(id)).filter((p): p is Practice => Boolean(p))
+}
+
+export function getNerve(id: string): Nerve | null {
+  return nerveById.get(id) ?? null
+}
+
+// Nerves that innervate this muscle.
+export function nervesForMuscle(muscleId: string): Nerve[] {
+  return nerves.filter(n => n.supplies.includes(muscleId))
+}
+
+export function musclesForNerve(nerveId: string): Muscle[] {
+  const n = nerveById.get(nerveId)
+  if (!n) return []
+  return n.supplies.map(id => muscleById.get(id)).filter((m): m is Muscle => Boolean(m))
+}
+
+export function issuesForNerve(nerveId: string): Issue[] {
+  const n = nerveById.get(nerveId)
+  if (!n) return []
+  return n.relatedIssues.map(id => issueById.get(id)).filter((i): i is Issue => Boolean(i))
 }

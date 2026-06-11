@@ -2,10 +2,12 @@ import { describe, it, expect } from 'vitest'
 import catalog from '@/data/muscle-catalog.json'
 import issues from '@/data/issues.json'
 import practicesJson from '@/data/practices.json'
-import type { Practice } from '@/types'
+import nervesJson from '@/data/nerves.json'
+import type { Practice, Nerve } from '@/types'
 import {
   getMuscle, getIssue, issuesForMuscle, searchIssues, muscleIdFromMeshName, getPractice,
   issuesInvolvingMuscle, primaryMusclesForIssue, coOccurringMuscles, practicesForIssue,
+  getNerve, nervesForMuscle, musclesForNerve, issuesForNerve,
 } from '@/lib/anatomy/db'
 import { FIGURE_IDS } from '@/components/practices/figures'
 
@@ -167,6 +169,31 @@ describe('practices integrity', () => {
   it('getPractice resolves every id and rejects unknowns', () => {
     for (const p of practices) expect(getPractice(p.id)?.name).toBe(p.name)
     expect(getPractice('nope')).toBeNull()
+  })
+})
+
+describe('nerves integrity', () => {
+  const nerves = nervesJson as Nerve[]
+  it('has 16-18 nerves with unique ids', () => {
+    expect(nerves.length).toBeGreaterThanOrEqual(16)
+    expect(nerves.length).toBeLessThanOrEqual(18)
+    expect(new Set(nerves.map(n => n.id)).size).toBe(nerves.length)
+  })
+  it('every nerve is fully authored and cross-references resolve', () => {
+    for (const n of nerves) {
+      expect(n.origin.length).toBeGreaterThan(3)
+      expect(n.whenIrritated.length).toBeGreaterThan(60)
+      expect(n.supplies.length).toBeGreaterThanOrEqual(1)
+      for (const id of n.supplies) expect(getMuscle(id)).not.toBeNull()
+      for (const id of n.relatedIssues) expect(getIssue(id)).not.toBeNull()
+    }
+  })
+  it('readers resolve both directions', () => {
+    expect(getNerve('long_thoracic')?.name).toMatch(/long thoracic/i)
+    expect(nervesForMuscle('serratus_anterior').map(n => n.id)).toContain('long_thoracic')
+    expect(musclesForNerve('long_thoracic').map(m => m.id)).toContain('serratus_anterior')
+    expect(issuesForNerve('long_thoracic').length).toBeGreaterThanOrEqual(1)
+    expect(getNerve('nope')).toBeNull()
   })
 })
 

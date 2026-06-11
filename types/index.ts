@@ -169,3 +169,15 @@ export interface IssueHighlight {
   primary: string[]
   secondary: string[]
 }
+
+// --- Peripheral nerve layer (data/nerves.json). Nerves link the muscles they
+// innervate to the issues they can drive (e.g. long thoracic -> scapular winging). ---
+
+export interface Nerve {
+  id: string              // e.g. long_thoracic
+  name: string            // "Long thoracic nerve"
+  origin: string          // root levels, e.g. "C5-C7 nerve roots"
+  supplies: string[]      // Muscle.id[] it innervates
+  whenIrritated: string   // 2-3 plain-language sentences
+  relatedIssues: string[] // Issue.id[] it can drive
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "long_thoracic",
+    "name": "Long thoracic nerve",
+    "origin": "C5-C7 nerve roots",
+    "supplies": ["serratus_anterior"],
+    "whenIrritated": "Weakness of the serratus anterior allows the medial scapular border to lift away from the ribs, producing visible scapular winging during arm elevation or a press-up. Overhead reach becomes weak and uncomfortable, and the scapula fails to rotate properly to clear the acromion. The pattern is often painless but severely limits shoulder mechanics.",
+    "relatedIssues": ["scapular_winging", "scapular_dyskinesis"]
+  },
+  {
+    "id": "dorsal_scapular",
+    "name": "Dorsal scapular nerve",
+    "origin": "C5 nerve root",
+    "supplies": ["rhomboids", "levator_scapulae"],
+    "whenIrritated": "Irritation weakens the rhomboids and levator scapulae, causing the scapula to drift into protraction and reducing the ability to brace the shoulder blade against the thorax. A deep, aching pain along the medial scapular border and upper neck is common. Scapular retraction exercises feel weak and provoke discomfort.",
+    "relatedIssues": ["scapular_dyskinesis", "rhomboid_strain", "levator_scapulae_syndrome"]
+  },
+  {
+    "id": "spinal_accessory",
+    "name": "Spinal accessory nerve (CN XI)",
+    "origin": "brainstem and upper cervical cord",
+    "supplies": ["upper_trapezius", "middle_trapezius", "lower_trapezius", "sternocleidomastoid"],
+    "whenIrritated": "Palsy or irritation produces drooping of the shoulder, an inability to shrug or hold the arm overhead, and weakness turning the head to the opposite side. The loss of trapezius control causes severe scapular dyskinesis and subacromial crowding. A dull ache across the neck and shoulder girdle accompanies the motor deficit.",
+    "relatedIssues": ["upper_trap_tension", "neck_strain", "scapular_dyskinesis"]
+  },
+  {
+    "id": "suprascapular",
+    "name": "Suprascapular nerve",
+    "origin": "C5-C6 (upper trunk)",
+    "supplies": ["supraspinatus", "infraspinatus"],
+    "whenIrritated": "Compression or traction of this nerve at the suprascapular notch causes weakness of external rotation and abduction, mimicking a rotator-cuff tear but without structural tendon damage. A deep aching pain in the posterior shoulder is characteristic, often worsening at night. Athletes who perform repetitive overhead loading are most commonly affected.",
+    "relatedIssues": ["supraspinatus_tendinopathy", "rotator_cuff_tear", "subacromial_impingement"]
+  },
+  {
+    "id": "axillary",
+    "name": "Axillary nerve",
+    "origin": "C5-C6 (posterior cord)",
+    "supplies": ["deltoid", "teres_minor"],
+    "whenIrritated": "Injury or compression causes weakness of shoulder abduction and external rotation, making it hard to lift the arm away from the body. A patch of numbness over the lateral shoulder (the regimental badge area) is a hallmark finding. Shoulder dislocation and humeral neck fractures are common mechanisms.",
+    "relatedIssues": ["deltoid_strain", "rotator_cuff_tear"]
+  },
+  {
+    "id": "musculocutaneous",
+    "name": "Musculocutaneous nerve",
+    "origin": "C5-C7 (lateral cord)",
+    "supplies": ["biceps_brachii", "brachialis", "coracobrachialis"],
+    "whenIrritated": "Weakness of elbow flexion and forearm supination is the primary finding, making tasks like lifting and turning a door handle difficult. A sensory change along the lateral forearm may accompany the motor deficit. The nerve is vulnerable to compression under a heavy bag strap or during extreme overhead exertion.",
+    "relatedIssues": ["biceps_tendinopathy"]
+  },
+  {
+    "id": "median",
+    "name": "Median nerve",
+    "origin": "C6-T1",
+    "supplies": ["pronator_teres", "wrist_flexors"],
+    "whenIrritated": "Compression in the proximal forearm weakens forearm pronation and wrist flexion and produces aching pain radiating into the palm and first three fingers. Fine pinch grip suffers because the thenar muscles that oppose the thumb are also supplied. Resisted pronation and prolonged gripping are the most reliable provocation tests.",
+    "relatedIssues": ["pronator_teres_syndrome", "medial_epicondylalgia"]
+  },
+  {
+    "id": "ulnar",
+    "name": "Ulnar nerve",
+    "origin": "C8-T1",
+    "supplies": ["wrist_flexors"],
+    "whenIrritated": "Irritation at the elbow produces an aching medial elbow pain that radiates into the ring and little fingers, often with tingling and a sense of weakness in grip. Prolonged elbow flexion compresses the nerve in the cubital tunnel, making overnight symptoms common. Grip strength and pinch between the ring and little fingers suffer most.",
+    "relatedIssues": ["medial_epicondylalgia"]
+  },
+  {
+    "id": "radial",
+    "name": "Radial nerve",
+    "origin": "C5-T1 (posterior cord)",
+    "supplies": ["triceps_brachii", "brachioradialis", "wrist_extensors", "supinator", "anconeus"],
+    "whenIrritated": "High compression produces wrist drop — the inability to extend the wrist and fingers — along with weakness of elbow extension. A more distal compression at the radial tunnel causes lateral elbow and proximal forearm aching that closely resembles lateral epicondylalgia. Resisted supination and middle-finger extension are the key provocation tests to distinguish radial tunnel involvement.",
+    "relatedIssues": ["lateral_epicondylalgia", "triceps_tendinopathy"]
+  },
+  {
+    "id": "femoral",
+    "name": "Femoral nerve",
+    "origin": "L2-L4",
+    "supplies": ["rectus_femoris", "vastus_lateralis", "vastus_medialis", "vastus_intermedius", "sartorius", "iliacus", "pectineus"],
+    "whenIrritated": "Quadriceps weakness makes stair descent and rising from a chair difficult, and knee-giving episodes are common. Anterior thigh pain and numbness extending into the medial leg follow the nerve's sensory territory. Hip flexor weakness may also be present, reducing stride length when walking or running.",
+    "relatedIssues": ["hip_flexor_strain", "psoas_tightness", "patellofemoral_pain"]
+  },
+  {
+    "id": "obturator",
+    "name": "Obturator nerve",
+    "origin": "L2-L4",
+    "supplies": ["adductor_longus", "adductor_brevis", "adductor_magnus", "gracilis", "obturator_externus"],
+    "whenIrritated": "Pain and weakness in hip adduction produce a characteristic groin aching that radiates down the medial thigh during activity. Kicking and explosive direction-change sports are most affected. The diagnosis is often missed because the sensory zone is small and the weakness subtle in early presentations.",
+    "relatedIssues": ["adductor_strain", "groin_pain"]
+  },
+  {
+    "id": "sciatic",
+    "name": "Sciatic nerve",
+    "origin": "L4-S3",
+    "supplies": ["biceps_femoris", "semitendinosus", "semimembranosus", "adductor_magnus"],
+    "whenIrritated": "Buttock pain radiating down the posterior thigh and into the leg is the hallmark, often worsening with prolonged sitting or hip flexion. Hamstring weakness and a positive straight-leg-raise test point to the nerve's involvement. Deep buttock compression by the piriformis or adjacent deep hip structures can entrap the nerve, reproducing the full sciatic distribution without a disc component.",
+    "relatedIssues": ["piriformis_syndrome", "deep_gluteal_syndrome", "sciatica_referral"]
+  },
+  {
+    "id": "superior_gluteal",
+    "name": "Superior gluteal nerve",
+    "origin": "L4-S1",
+    "supplies": ["gluteus_medius", "gluteus_minimus", "tensor_fasciae_latae"],
+    "whenIrritated": "Weakness of hip abduction causes a Trendelenburg gait pattern, where the pelvis drops to the unaffected side during single-leg stance. Lateral hip pain and difficulty climbing stairs or walking on uneven ground follow. Long-standing weakness increases compressive load on the gluteal tendons at the greater trochanter.",
+    "relatedIssues": ["trendelenburg_gait", "glute_med_tendinopathy", "trochanteric_bursitis"]
+  },
+  {
+    "id": "inferior_gluteal",
+    "name": "Inferior gluteal nerve",
+    "origin": "L5-S2",
+    "supplies": ["gluteus_maximus"],
+    "whenIrritated": "Isolated gluteus maximus weakness produces difficulty rising from a squat, climbing stairs, or running uphill, because the primary hip extensor is compromised. A diffuse deep buttock aching may accompany the weakness. The nerve is vulnerable after posterior hip surgery or deep gluteal space pathology.",
+    "relatedIssues": ["glute_weakness"]
+  },
+  {
+    "id": "tibial",
+    "name": "Tibial nerve",
+    "origin": "L4-S3",
+    "supplies": ["gastrocnemius", "soleus", "tibialis_posterior", "flexor_digitorum_longus", "flexor_hallucis_longus", "popliteus", "plantaris"],
+    "whenIrritated": "Plantar foot burning, tingling, and weakness of toe push-off are common features when the tibial nerve is compromised. Calf power suffers, making tiptoe standing and single-leg heel-raise weak. Entrapment at the tarsal tunnel (under the medial ankle) produces the full plantar burning pattern that worsens with prolonged standing.",
+    "relatedIssues": ["calf_strain", "achilles_tendinopathy", "plantar_fasciitis"]
+  },
+  {
+    "id": "common_fibular",
+    "name": "Common fibular (peroneal) nerve",
+    "origin": "L4-S2",
+    "supplies": ["tibialis_anterior", "fibularis_longus", "fibularis_brevis", "extensor_digitorum_longus", "extensor_hallucis_longus"],
+    "whenIrritated": "Foot drop — the inability to dorsiflex or evert the foot — is the most disabling consequence, causing a high-stepping gait and tripping on level ground. Lateral shin and dorsal foot numbness accompany the weakness. The nerve is vulnerable at the fibular head, where prolonged leg crossing, tight casts, or direct blows can compress it.",
+    "relatedIssues": ["peroneal_tendinopathy", "shin_splints", "anterior_compartment_syndrome"]
+  },
+  {
+    "id": "phrenic",
+    "name": "Phrenic nerve",
+    "origin": "C3-C5",
+    "supplies": ["diaphragm"],
+    "whenIrritated": "Irritation or inhibition of the phrenic nerve reduces diaphragm excursion, forcing the accessory breathing muscles in the neck and upper chest to overwork. Breathing becomes shallow, rapid, and upper-chest dominant, contributing to neck tension and poor intra-abdominal pressure management. Chronic phrenic underactivity is a recognised driver of breathing pattern dysfunction.",
+    "relatedIssues": ["breathing_pattern_dysfunction"]
+  },
+  {
+    "id": "mandibular",
+    "name": "Mandibular nerve (CN V3)",
+    "origin": "trigeminal nerve, third division",
+    "supplies": ["masseter", "temporalis"],
+    "whenIrritated": "Sensitisation of this nerve branch produces jaw pain, temple headache, and referred facial aching that radiates towards the ear. The masseter and temporalis become hypertonic, amplifying jaw joint loading and contributing to clicking, locking, or grinding at the TMJ. Chronic irritation drives a cycle of muscle overactivity that worsens both the headache and the jaw dysfunction.",
+    "relatedIssues": ["tmj_dysfunction", "tension_headache"]
+  }
+]
