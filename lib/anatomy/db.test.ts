@@ -7,7 +7,7 @@ import type { Practice, Nerve } from '@/types'
 import {
   getMuscle, getIssue, issuesForMuscle, searchIssues, muscleIdFromMeshName, getPractice,
   issuesInvolvingMuscle, primaryMusclesForIssue, coOccurringMuscles, practicesForIssue,
-  getNerve, nervesForMuscle, musclesForNerve, issuesForNerve,
+  getNerve, nervesForMuscle, musclesForNerve, issuesForNerve, nervesForIssue,
 } from '@/lib/anatomy/db'
 import { FIGURE_IDS } from '@/components/practices/figures'
 
@@ -133,6 +133,17 @@ describe('issues integrity', () => {
       expect(issue.relatedMuscles.length).toBeGreaterThanOrEqual(2)
       for (const id of issue.relatedMuscles) expect(getMuscle(id)).not.toBeNull()
     }
+  })
+  it('every issue has a valid sourceType and resolvable nerves', () => {
+    const SOURCES = ['muscular', 'nerve_related', 'tendon', 'joint']
+    for (const issue of issues) {
+      expect(SOURCES).toContain(issue.sourceType)
+      for (const id of issue.nerves) expect(getNerve(id)).not.toBeNull()
+      if (issue.sourceType === 'nerve_related') expect(issue.nerves.length).toBeGreaterThanOrEqual(1)
+    }
+  })
+  it('nervesForIssue resolves', () => {
+    expect(nervesForIssue('scapular_winging').map(n => n.id)).toContain('long_thoracic')
   })
 })
 

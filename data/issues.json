@@ -3,6 +3,7 @@
     "id": "supraspinatus_tendinopathy",
     "name": "Supraspinatus tendinopathy",
     "summary": "Degeneration and irritation of the supraspinatus tendon, the most commonly affected rotator-cuff tendon, often producing pain with overhead reaching.",
+    "sourceType": "tendon",
     "mechanism": "The supraspinatus tendon passes through a narrow corridor between the humeral head and the acromion. Repeated compression and shear during overhead activities causes micro-damage that accumulates faster than the tendon can repair, leading to disorganised collagen, increased tendon thickness, and a lower pain threshold. Over time the tendon loses its crisp structure and becomes reactive or degenerative, meaning even modest loads provoke pain.",
     "commonCauses": ["repetitive overhead load", "sudden increase in training volume", "glenohumeral instability"],
     "aggravators": ["overhead pressing", "reaching above shoulder height", "sleeping on the affected side", "sustained arm elevation"],
@@ -11,12 +12,14 @@
     "redFlags": ["night pain unrelieved by position change", "true weakness rather than pain-limited weakness"],
     "relatedIssues": ["subacromial_impingement", "rotator_cuff_tear"],
     "relatedMuscles": ["supraspinatus", "infraspinatus", "deltoid", "upper_trapezius"],
+    "nerves": ["suprascapular"],
     "practices": ["band_external_rotation", "wall_slides", "band_pull_apart"]
   },
   {
     "id": "subacromial_impingement",
     "name": "Subacromial impingement",
     "summary": "Compression of the rotator-cuff tendons and subacromial bursa in the subacromial space, typically painful through a mid-range arc of abduction.",
+    "sourceType": "joint",
     "mechanism": "The subacromial space is a tight corridor; anything that reduces its size or increases the bulk of its contents produces painful pinching. Scapular dyskinesis tilts the acromion down onto the tendons, while rotator-cuff weakness allows the humeral head to ride superiorly. The bursa becomes inflamed from repeated compression, amplifying the pain signal. Over time, repeated impingement can drive cuff tendon degeneration.",
     "commonCauses": ["scapular dyskinesis", "repetitive overhead activity", "rotator-cuff weakness"],
     "aggravators": ["reaching overhead", "lifting with palm facing down", "prolonged forward-head posture", "pressing movements"],
@@ -25,12 +28,14 @@
     "redFlags": ["progressive weakness", "pain unresponsive to load management over 6+ weeks"],
     "relatedIssues": ["supraspinatus_tendinopathy", "rotator_cuff_tear", "scapular_dyskinesis"],
     "relatedMuscles": ["supraspinatus", "infraspinatus", "subscapularis", "deltoid"],
+    "nerves": ["suprascapular"],
     "practices": ["band_external_rotation", "wall_slides", "band_pull_apart", "thoracic_roller_extension"]
   },
   {
     "id": "rotator_cuff_tear",
     "name": "Rotator cuff tear",
     "summary": "Partial- or full-thickness tearing of one or more rotator-cuff tendons, ranging from degenerative to traumatic, affecting strength and overhead function.",
+    "sourceType": "tendon",
     "mechanism": "A rotator cuff tear can arise in two ways: acutely from a single high-force event such as a fall onto an outstretched hand, or gradually through the accumulation of degenerative change in a tendon already compromised by years of impingement or poor loading. The torn fibres lose their ability to compress the humeral head into the socket, so surrounding muscles compensate and are in turn overloaded. Partial tears may remain asymptomatic for years before a triggering event enlarges them.",
     "commonCauses": ["age-related degeneration", "acute traumatic load", "chronic impingement"],
     "aggravators": ["lifting or reaching overhead", "pressing against resistance", "sleeping on the affected shoulder", "sudden overhead reach"],
@@ -39,12 +44,14 @@
     "redFlags": ["sudden loss of active elevation after trauma", "marked weakness with positive drop-arm"],
     "relatedIssues": ["supraspinatus_tendinopathy", "subacromial_impingement"],
     "relatedMuscles": ["supraspinatus", "infraspinatus", "subscapularis", "teres_minor"],
+    "nerves": ["suprascapular", "axillary"],
     "practices": ["pendulum_swing", "band_external_rotation", "wall_slides"]
   },
   {
     "id": "internal_impingement",
     "name": "Internal impingement",
     "summary": "Contact of the rotator cuff against the postero-superior glenoid in the late-cocking position, common in overhead athletes.",
+    "sourceType": "joint",
     "mechanism": "During the late-cocking phase of throwing, the arm is placed in extreme external rotation and abduction. In this position, the undersurface of the supraspinatus and the superior edge of the infraspinatus are pinched between the humeral head and the posterior glenoid rim. Repeated contact damages the articular-side tendon fibres and can roughen the glenoid labrum. Posterior capsule tightness and poor scapular position both reduce the available clearance and worsen contact forces.",
     "commonCauses": ["repetitive overhead throwing", "posterior capsule tightness", "scapular dysfunction"],
     "aggravators": ["late-cocking throwing position", "overhead serving or smashing", "tight posterior capsule restricting internal rotation"],
@@ -53,12 +60,14 @@
     "redFlags": ["deep posterior shoulder pain with progressive loss of throwing velocity"],
     "relatedIssues": ["subacromial_impingement", "posterior_shoulder_tightness"],
     "relatedMuscles": ["subscapularis", "infraspinatus", "supraspinatus", "teres_minor"],
+    "nerves": [],
     "practices": ["sleeper_stretch", "band_external_rotation", "wall_slides"]
   },
   {
     "id": "posterior_shoulder_tightness",
     "name": "Posterior shoulder tightness",
     "summary": "Reduced posterior capsule and external-rotator length producing a glenohumeral internal-rotation deficit (GIRD).",
+    "sourceType": "joint",
     "mechanism": "Repeated throwing or pressing stresses cause the posterior capsule to thicken and contract as a protective adaptation. The result is that the humeral head cannot rotate inward as far as normal when the arm is raised, shifting the ball anteriorly and superiorly inside the socket. This displacement reduces the subacromial clearance and increases stress on the posterior labrum and cuff, setting the stage for internal impingement and labral tears.",
     "commonCauses": ["repetitive throwing", "posterior cuff overload"],
     "aggravators": ["cross-body reach movements", "horizontal adduction", "sleeping on the affected shoulder"],
@@ -67,12 +76,14 @@
     "redFlags": ["sudden onset with neurological symptoms"],
     "relatedIssues": ["internal_impingement", "rotator_cuff_tear"],
     "relatedMuscles": ["infraspinatus", "teres_minor", "teres_major", "subscapularis"],
+    "nerves": [],
     "practices": ["sleeper_stretch", "doorway_pec_stretch", "pendulum_swing"]
   },
   {
     "id": "deltoid_strain",
     "name": "Deltoid strain",
     "summary": "Overload injury of the deltoid muscle fibres, usually from acute heavy lifting or rapid loading, producing localized pain on resisted abduction.",
+    "sourceType": "muscular",
     "mechanism": "The deltoid is the largest shoulder muscle and generates the primary force for arm elevation. A sudden high-velocity demand—such as catching a heavy fall or performing a maximal overhead lift without adequate warm-up—can tear fibres, typically at the muscle belly or its attachment to the deltoid tuberosity. The injury produces localised tenderness and a pain arc on resisted abduction or flexion corresponding to the affected portion of the muscle.",
     "commonCauses": ["acute heavy lifting", "rapid loading without warm-up"],
     "aggravators": ["resisted arm elevation", "overhead pressing", "carrying heavy objects at arm's length"],
@@ -81,12 +92,14 @@
     "redFlags": ["visible defect or marked bruising suggesting rupture"],
     "relatedIssues": ["subacromial_impingement"],
     "relatedMuscles": ["deltoid", "supraspinatus", "upper_trapezius", "serratus_anterior"],
+    "nerves": ["axillary"],
     "practices": ["pendulum_swing", "band_external_rotation", "wall_slides"]
   },
   {
     "id": "upper_trap_tension",
     "name": "Upper trapezius tension",
     "summary": "Chronic muscular tension and trigger points in the upper trapezius, commonly presenting as a dull ache or tightness across the neck and upper shoulder region.",
+    "sourceType": "muscular",
     "mechanism": "The upper trapezius suspends the shoulder girdle from the skull and cervical spine and is therefore under continuous low-level load during any seated or standing activity. Prolonged desk posture, sustained forward-head position, and psychological stress all increase its resting tone. Over time, sustained contraction impairs local circulation, lactate accumulates, and sensitised trigger points form—small hyperirritable foci that radiate pain to the temple, jaw, or occiput when pressed.",
     "commonCauses": ["prolonged desk posture", "psychological stress", "repetitive shoulder elevation"],
     "aggravators": ["sustained keyboard or mouse use", "phone held between ear and shoulder", "carrying a bag on one shoulder", "psychological stress"],
@@ -95,12 +108,14 @@
     "redFlags": ["radiating arm pain or numbness suggesting cervical nerve root involvement"],
     "relatedIssues": ["neck_strain", "cervicogenic_headache", "levator_scapulae_syndrome"],
     "relatedMuscles": ["upper_trapezius", "levator_scapulae", "sternocleidomastoid", "splenius"],
+    "nerves": ["spinal_accessory"],
     "practices": ["upper_trap_stretch", "diaphragmatic_breathing", "thoracic_roller_extension", "band_pull_apart"]
   },
   {
     "id": "cervicogenic_headache",
     "name": "Cervicogenic headache",
     "summary": "Headache referred from musculoskeletal structures of the cervical spine, typically unilateral, originating from the upper cervical joints and musculature.",
+    "sourceType": "joint",
     "mechanism": "The upper cervical joints (C0-C2) share a pain-processing nucleus in the brainstem with the trigeminal nerve, which means pain from these joints can be perceived in the forehead, temple, or behind the eye. Sustained forward-head posture compresses the posterior facet joints and shortens the suboccipital muscles, sensitising the local nociceptors. Restricted C1-C2 rotation is a hallmark finding. The headache typically starts in the neck or occiput and migrates forward, unlike migraine, which tends to begin in the head itself.",
     "commonCauses": ["sustained cervical flexion posture", "upper trapezius and suboccipital muscle tension", "cervical joint dysfunction"],
     "aggravators": ["sustained looking at a screen", "prolonged driving", "neck movements that reproduce the headache", "stress and fatigue"],
@@ -109,12 +124,14 @@
     "redFlags": ["thunderclap onset", "headache with fever and neck stiffness", "progressive neurological signs"],
     "relatedIssues": ["upper_trap_tension", "neck_strain"],
     "relatedMuscles": ["upper_trapezius", "sternocleidomastoid", "levator_scapulae", "splenius"],
+    "nerves": [],
     "practices": ["chin_tuck", "upper_trap_stretch", "levator_scapulae_stretch", "diaphragmatic_breathing"]
   },
   {
     "id": "neck_strain",
     "name": "Neck strain",
     "summary": "Overstretching or micro-tearing of cervical musculoligamentous structures, often following sudden acceleration-deceleration or sustained poor posture.",
+    "sourceType": "muscular",
     "mechanism": "A sudden unguarded movement or a whiplash-type acceleration-deceleration event places a rapid eccentric demand on the cervical muscles and ligaments that exceeds their tolerance. The injured fibres become swollen and tender, causing protective muscle spasm that further restricts range of motion. Sustained poor posture creates a slower cumulative version of the same process—the cervical extensors are chronically overloaded by the weight of a forward-shifted head.",
     "commonCauses": ["whiplash mechanism", "sustained poor posture", "sudden unguarded movement"],
     "aggravators": ["looking down for prolonged periods", "driving", "overhead work", "sleeping in an awkward position"],
@@ -123,12 +140,14 @@
     "redFlags": ["upper-limb weakness or sensory loss", "bilateral or lower-limb symptoms suggesting cord involvement"],
     "relatedIssues": ["upper_trap_tension", "cervicogenic_headache", "levator_scapulae_syndrome"],
     "relatedMuscles": ["upper_trapezius", "levator_scapulae", "sternocleidomastoid", "scalenes"],
+    "nerves": ["spinal_accessory"],
     "practices": ["chin_tuck", "neck_isometrics", "upper_trap_stretch", "diaphragmatic_breathing"]
   },
   {
     "id": "levator_scapulae_syndrome",
     "name": "Levator scapulae syndrome",
     "summary": "Chronic irritation and trigger-point formation in the levator scapulae, producing pain at the superomedial scapular angle and restricted neck rotation.",
+    "sourceType": "muscular",
     "mechanism": "The levator scapulae runs from the upper cervical transverse processes to the superomedial corner of the scapula, acting as a shoulder elevator and neck rotator. Sustained computer posture keeps it in a shortened and loaded position for hours at a time. When combined with the additional demand of rotating the head against a stiff neck, trigger points develop in the muscle belly and at its insertion, producing a characteristic sharp pain at the top inner corner of the shoulder blade that often radiates into the neck.",
     "commonCauses": ["prolonged forward-head posture", "repetitive unilateral shoulder elevation", "psychological tension"],
     "aggravators": ["sustained seated work", "carrying a single-shoulder bag", "sleeping with the neck bent", "turning the head to one side under load"],
@@ -137,12 +156,14 @@
     "redFlags": ["pain with upper-limb neurological symptoms", "unremitting pain at rest"],
     "relatedIssues": ["neck_strain", "upper_trap_tension", "scapular_dyskinesis"],
     "relatedMuscles": ["levator_scapulae", "upper_trapezius", "rhomboids", "splenius"],
+    "nerves": ["dorsal_scapular"],
     "practices": ["levator_scapulae_stretch", "upper_trap_stretch", "band_pull_apart", "thoracic_roller_extension"]
   },
   {
     "id": "torticollis",
     "name": "Torticollis",
     "summary": "Involuntary contraction or shortening of cervical muscles, especially the sternocleidomastoid, causing the head to tilt and rotate to one side.",
+    "sourceType": "muscular",
     "mechanism": "Acute torticollis most often follows an awkward sleeping position or sudden unguarded neck movement that irritates a facet joint or causes a protective muscle spasm. The sternocleidomastoid and contralateral levator scapulae contract to protect the painful joint, locking the head in a tilted and rotated posture. Less commonly, spasm follows a viral upper respiratory tract infection that inflames nearby lymph nodes, or it may represent congenital muscle fibrosis in infants.",
     "commonCauses": ["acute muscle spasm after awkward sleeping position", "cervical facet joint irritation", "congenital muscle fibrosis"],
     "aggravators": ["attempting to straighten the head actively", "cold draughts on the neck", "stress"],
@@ -151,12 +172,14 @@
     "redFlags": ["acute onset with severe neurological signs", "history of neck trauma with bony tenderness"],
     "relatedIssues": ["neck_strain", "muscle_spasm"],
     "relatedMuscles": ["sternocleidomastoid", "upper_trapezius", "levator_scapulae", "scalenes"],
+    "nerves": [],
     "practices": ["neck_isometrics", "upper_trap_stretch", "levator_scapulae_stretch"]
   },
   {
     "id": "rhomboid_strain",
     "name": "Rhomboid strain",
     "summary": "Muscle overload or tearing of the rhomboid major or minor, typically producing medial scapular border pain that worsens with scapular retraction.",
+    "sourceType": "muscular",
     "mechanism": "The rhomboids retract and downwardly rotate the scapula. A sudden heavy pulling or rowing motion places a rapid eccentric demand that can tear muscle fibres, typically in the mid-belly or at the scapular insertion. Chronic strain develops more insidiously in people whose scapulae are held in protraction by tight pectorals and a rounded upper back—in this position the rhomboids are continuously stretched and fatigued. Trigger points in the belly can refer pain around the medial border and occasionally mimic cardiac discomfort.",
     "commonCauses": ["sudden heavy pulling or rowing movement", "prolonged protracted scapular posture", "repetitive overhead activity"],
     "aggravators": ["pulling or rowing movements", "scapular retraction exercises", "sleeping on the affected side", "prolonged slouching"],
@@ -165,12 +188,14 @@
     "redFlags": ["sharp interscapular pain with respiratory change suggesting aortic or pulmonary pathology"],
     "relatedIssues": ["scapular_dyskinesis", "lat_strain"],
     "relatedMuscles": ["rhomboids", "latissimus_dorsi", "upper_trapezius", "middle_trapezius"],
+    "nerves": ["dorsal_scapular"],
     "practices": ["band_pull_apart", "thoracic_roller_extension", "wall_slides", "cat_cow"]
   },
   {
     "id": "scapular_dyskinesis",
     "name": "Scapular dyskinesis",
     "summary": "Altered scapular motion and position that disrupts normal scapulohumeral rhythm, frequently contributing to shoulder impingement and rotator-cuff overload.",
+    "sourceType": "muscular",
     "mechanism": "Normal shoulder elevation requires the scapula to upwardly rotate and posteriorly tilt to maintain the subacromial space. Weakness of the serratus anterior and lower trapezius, combined with tightness of the pectoralis minor and short head of biceps, allows the scapula to tip forward and fail to rotate upward. This narrows the space above the cuff, increases strain on the biceps anchor, and disrupts the cuff's force couples, leading to a cascade of shoulder pathologies.",
     "commonCauses": ["rotator-cuff weakness", "serratus anterior inhibition", "poor thoracic mobility"],
     "aggravators": ["overhead pressing and reaching", "prolonged desk posture", "unilateral load carrying", "anterior chest tightness"],
@@ -179,12 +204,14 @@
     "redFlags": ["visible winging associated with neurological deficit suggesting long thoracic nerve palsy"],
     "relatedIssues": ["subacromial_impingement", "rhomboid_strain", "levator_scapulae_syndrome"],
     "relatedMuscles": ["rhomboids", "latissimus_dorsi", "upper_trapezius", "serratus_anterior"],
+    "nerves": ["long_thoracic", "dorsal_scapular", "spinal_accessory"],
     "practices": ["scapular_push_up", "wall_slides", "band_pull_apart", "thoracic_roller_extension"]
   },
   {
     "id": "lat_strain",
     "name": "Latissimus dorsi strain",
     "summary": "Overload injury to the latissimus dorsi muscle or its tendon, producing pain in the mid-to-lower back and posterior axilla with resisted extension or adduction.",
+    "sourceType": "muscular",
     "mechanism": "The latissimus dorsi is the largest upper-body muscle, spanning from the thoracolumbar fascia to the front of the humerus. It produces powerful arm extension, adduction, and internal rotation, and is heavily stressed in climbing, rowing, gymnastics, and throwing. A sudden eccentric demand—for example, catching a heavy fall or an unguarded pull-down—can tear fibres at the myotendinous junction near the armpit. In throwers, fatigue across a long season gradually sensitises the tendon.",
     "commonCauses": ["heavy pulling or rowing", "sudden eccentric load during gymnastics or climbing", "rapid acceleration in throwing sports"],
     "aggravators": ["pull-ups and lat pull-downs", "overhead pressing and rowing", "reaching behind the body"],
@@ -193,12 +220,14 @@
     "redFlags": ["palpable gap in the muscle belly suggesting complete tear"],
     "relatedIssues": ["rhomboid_strain", "scapular_dyskinesis", "lumbar_strain"],
     "relatedMuscles": ["latissimus_dorsi", "rhomboids", "erector_spinae", "teres_major"],
+    "nerves": [],
     "practices": ["cat_cow", "childs_pose", "thoracic_roller_extension"]
   },
   {
     "id": "abdominal_strain",
     "name": "Abdominal strain",
     "summary": "Tearing of abdominal wall muscle fibres, causing localised pain that is reproduced by trunk flexion or resisted contraction.",
+    "sourceType": "muscular",
     "mechanism": "An explosive or unguarded trunk flexion or twisting movement places a rapid eccentric demand on the abdominal wall. The rectus abdominis or obliques can tear at the musculotendinous junction, most often when the muscle is pre-loaded in an elongated position. The resulting pain is sharp and well-localised, and contraction against resistance—such as sitting up or coughing—reproduces the pain directly. Forceful sneezing can produce the same mechanism without any athletic context.",
     "commonCauses": ["explosive trunk flexion", "sudden twisting movement", "forceful coughing or sneezing"],
     "aggravators": ["sit-ups and crunches", "twisting under load", "coughing and sneezing", "straining on the toilet"],
@@ -207,12 +236,14 @@
     "redFlags": ["abdominal rigidity or guarding suggesting intra-abdominal pathology", "bulge suggesting hernia"],
     "relatedIssues": ["oblique_strain", "diastasis_recti"],
     "relatedMuscles": ["rectus_abdominis", "external_oblique", "internal_oblique", "transversus_abdominis"],
+    "nerves": [],
     "practices": ["dead_bug", "diaphragmatic_breathing", "cat_cow"]
   },
   {
     "id": "diastasis_recti",
     "name": "Diastasis recti",
     "summary": "Abnormal widening of the linea alba causing separation of the two rectus abdominis bellies, common postpartum or following rapid weight gain.",
+    "sourceType": "muscular",
     "mechanism": "The linea alba is a fibrous connective-tissue seam connecting the two rectus abdominis bellies at the midline. Sustained elevation of intra-abdominal pressure—most commonly from a growing uterus during pregnancy—progressively stretches and thins this tissue. The separation reduces the force-transfer capacity of the core, leading to a domed or coning midline with abdominal exercises and a sense of core instability. The gap itself is not always painful, but the resulting trunk-load transfer deficit can contribute to low back and pelvic pain.",
     "commonCauses": ["pregnancy and postpartum changes", "excessive intra-abdominal pressure during heavy loading", "rapid weight gain"],
     "aggravators": ["traditional sit-ups and crunches", "heavy lifting with a coned midline", "constipation and straining", "vigorous leg raises"],
@@ -221,12 +252,14 @@
     "redFlags": ["persistent doming or bulge with bowel or bladder dysfunction"],
     "relatedIssues": ["abdominal_strain", "lumbar_strain"],
     "relatedMuscles": ["rectus_abdominis", "external_oblique", "transversus_abdominis", "internal_oblique"],
+    "nerves": [],
     "practices": ["diaphragmatic_breathing", "dead_bug", "bird_dog"]
   },
   {
     "id": "oblique_strain",
     "name": "Oblique strain",
     "summary": "Muscle fibre injury of the external or internal oblique, presenting with pain during trunk rotation or lateral flexion, particularly during throwing or twisting.",
+    "sourceType": "muscular",
     "mechanism": "The obliques are the primary trunk rotators and are heavily loaded during any explosive twisting movement such as throwing, batting, or golf. At the moment of maximal rotation speed, the deceleration forces place an eccentric demand on the contralateral obliques that can exceed tissue tolerance. The injury most commonly occurs at the musculotendinous junction near the rib attachments or at the iliac crest insertion. A popping sensation with immediate lateral pain is a classic presentation.",
     "commonCauses": ["explosive rotational sport movement", "sudden unguarded twist", "repetitive asymmetric loading"],
     "aggravators": ["trunk rotation and twisting", "coughing or sneezing", "getting up from lying flat", "lateral flexion under load"],
@@ -235,12 +268,14 @@
     "redFlags": ["inguinal or lower abdominal bulge suggesting sports hernia"],
     "relatedIssues": ["abdominal_strain", "groin_pain"],
     "relatedMuscles": ["external_oblique", "internal_oblique", "rectus_abdominis", "transversus_abdominis"],
+    "nerves": [],
     "practices": ["dead_bug", "bird_dog", "diaphragmatic_breathing"]
   },
   {
     "id": "lumbar_strain",
     "name": "Lumbar strain",
     "summary": "Overstretching or micro-tearing of lumbar musculoligamentous structures, the most common cause of acute low-back pain.",
+    "sourceType": "muscular",
     "mechanism": "Lifting with a rounded lumbar spine under load places the posterior lumbar muscles and ligaments in a stretched and mechanically disadvantaged position. A sudden eccentric demand in this position—such as catching a stumble or lifting a heavy unexpected object—can tear muscle fibres or stretch ligaments beyond their elastic limit. Protective muscle spasm then develops, further limiting movement and adding to the pain. Prolonged static flexion posture produces a slower version of the same process by gradually creeping the ligaments.",
     "commonCauses": ["lifting with poor mechanics", "sudden trunk rotation under load", "prolonged static posture"],
     "aggravators": ["forward bending under load", "prolonged sitting in a slouched position", "sudden twisting", "driving for long periods"],
@@ -249,12 +284,14 @@
     "redFlags": ["saddle anaesthesia or bowel/bladder dysfunction suggesting cauda equina syndrome", "unexplained weight loss"],
     "relatedIssues": ["ql_strain", "facet_joint_syndrome", "muscle_spasm"],
     "relatedMuscles": ["erector_spinae", "quadratus_lumborum", "psoas_major", "transversus_abdominis"],
+    "nerves": [],
     "practices": ["cat_cow", "bird_dog", "dead_bug", "childs_pose"]
   },
   {
     "id": "facet_joint_syndrome",
     "name": "Facet joint syndrome",
     "summary": "Pain arising from the lumbar zygapophyseal joints, typically presenting as unilateral low-back pain worsened by extension and rotation.",
+    "sourceType": "joint",
     "mechanism": "The lumbar facet joints guide and limit spinal movement and carry a portion of the compressive load through the posterior column. Sustained lumbar lordosis or repetitive extension-compression loading can irritate the joint capsule and cartilage, triggering a local inflammatory response. The pain receptors in the capsule are sensitive to stretch, so extension, ipsilateral rotation, and combined extension-rotation are the most provocative movements. Degenerative arthritic change in the joint surfaces often underlies chronic presentations.",
     "commonCauses": ["degenerative joint changes", "acute compression from heavy loading in extension", "prolonged lumbar lordosis"],
     "aggravators": ["lumbar extension and backward bending", "rotation toward the painful side", "prolonged standing in lordosis", "rising from a chair after sitting"],
@@ -263,12 +300,14 @@
     "redFlags": ["lower-limb neurological signs suggesting disc or nerve root involvement"],
     "relatedIssues": ["lumbar_strain", "muscle_spasm"],
     "relatedMuscles": ["erector_spinae", "quadratus_lumborum", "transversus_abdominis", "psoas_major"],
+    "nerves": [],
     "practices": ["cat_cow", "bird_dog", "childs_pose", "mcgill_curl_up"]
   },
   {
     "id": "muscle_spasm",
     "name": "Paraspinal muscle spasm",
     "summary": "Involuntary sustained contraction of paraspinal muscles, often accompanying acute lumbar injury and producing marked stiffness and restricted range of motion.",
+    "sourceType": "muscular",
     "mechanism": "Following an acute lumbar injury, the nervous system triggers a protective reflex contraction of the paraspinal muscles to splint the painful segment and prevent further movement. While protective in intent, this sustained contraction impairs local blood flow, causing the muscles to accumulate metabolic waste products and become independently painful. The spasm can outlast the original injury, maintaining pain and stiffness that perpetuates guarded movement and fear-avoidance behaviour.",
     "commonCauses": ["acute lumbar strain", "protective guarding after disc injury", "facet joint irritation"],
     "aggravators": ["sudden or unexpected movements", "cold and damp environment", "prolonged immobility", "anxiety about movement"],
@@ -277,12 +316,14 @@
     "redFlags": ["neurological signs accompanying spasm", "spasm following minor mechanism in an older adult"],
     "relatedIssues": ["lumbar_strain", "facet_joint_syndrome", "ql_strain"],
     "relatedMuscles": ["erector_spinae", "quadratus_lumborum", "psoas_major", "transversus_abdominis"],
+    "nerves": [],
     "practices": ["cat_cow", "diaphragmatic_breathing", "childs_pose"]
   },
   {
     "id": "ql_strain",
     "name": "Quadratus lumborum strain",
     "summary": "Overload or tearing of the quadratus lumborum, producing unilateral deep loin pain that may radiate to the hip and is exacerbated by lateral trunk flexion.",
+    "sourceType": "muscular",
     "mechanism": "The quadratus lumborum is a deep quadrilateral muscle that connects the last rib to the iliac crest and fixes the twelfth rib during breathing and lateral trunk movements. A sudden lateral bend under load—such as catching a fall or lifting with a side lean—can tear fibres, producing a deep, catch-like pain in the loin. The muscle also develops trigger points under chronic unilateral asymmetric loading, such as sitting with a wallet in one back pocket or habitual weight shifting onto one leg.",
     "commonCauses": ["sudden lateral bending under load", "leg-length discrepancy with chronic compensation", "repetitive asymmetric lifting"],
     "aggravators": ["lateral trunk flexion", "prolonged sitting with a list to one side", "getting in and out of a car", "coughing and sneezing when acute"],
@@ -291,12 +332,14 @@
     "redFlags": ["flank pain with haematuria or fever suggesting renal pathology"],
     "relatedIssues": ["lumbar_strain", "muscle_spasm", "hip_flexor_strain"],
     "relatedMuscles": ["quadratus_lumborum", "erector_spinae", "psoas_major", "gluteus_medius"],
+    "nerves": [],
     "practices": ["cat_cow", "childs_pose", "hip_flexor_stretch", "glute_bridge"]
   },
   {
     "id": "hip_flexor_strain",
     "name": "Hip flexor strain",
     "summary": "Muscle fibre injury to the iliopsoas or rectus femoris at the myotendinous junction, causing anterior hip or groin pain aggravated by active hip flexion.",
+    "sourceType": "muscular",
     "mechanism": "The iliopsoas and rectus femoris cross the hip joint and are responsible for explosive hip flexion used in sprinting, kicking, and stair climbing. At high speeds, the muscle is forcibly stretched during hip extension just before it must contract powerfully to flex the hip again—this eccentric-to-concentric transition is where tearing most often occurs. A direct stretch injury can also occur during a split or over-stride. The resulting micro-tear is painful with active hip flexion and with passive stretching of the hip into extension.",
     "commonCauses": ["explosive sprinting or kicking", "sudden deceleration", "excessive hip extension stretch"],
     "aggravators": ["running and sprinting", "kicking a ball", "stair climbing", "hip extension stretches"],
@@ -305,12 +348,14 @@
     "redFlags": ["ecchymosis spreading to thigh with inability to flex hip against gravity suggesting complete rupture"],
     "relatedIssues": ["psoas_tightness", "snapping_hip", "groin_pain"],
     "relatedMuscles": ["psoas_major", "rectus_femoris", "iliacus", "adductor_longus"],
+    "nerves": ["femoral"],
     "practices": ["hip_flexor_stretch", "glute_bridge", "bird_dog"]
   },
   {
     "id": "psoas_tightness",
     "name": "Psoas tightness",
     "summary": "Adaptive shortening of the iliopsoas muscle-tendon unit, often contributing to anterior pelvic tilt, limited hip extension, and low-back pain.",
+    "sourceType": "muscular",
     "mechanism": "The iliopsoas is the primary hip flexor and, when shortened, holds the pelvis in an anteriorly tilted position. Modern sedentary lifestyles—where the hip is held in flexion for hours at a time—allow the muscle and its surrounding fascial sleeve to adaptively shorten. This shortening increases lumbar lordosis, compresses the posterior lumbar facets, and restricts the hip's ability to fully extend during walking and running, shifting load to the lumbar extensors.",
     "commonCauses": ["prolonged sitting", "hip flexor dominance pattern", "post-surgical or post-injury immobilisation"],
     "aggravators": ["prolonged sitting", "sleeping in a fetal position", "stair climbing when already tight"],
@@ -319,12 +364,14 @@
     "redFlags": ["anterior hip pain with associated neurological symptoms in the femoral nerve distribution"],
     "relatedIssues": ["hip_flexor_strain", "lumbar_strain", "snapping_hip"],
     "relatedMuscles": ["psoas_major", "rectus_femoris", "iliacus", "erector_spinae"],
+    "nerves": ["femoral"],
     "practices": ["hip_flexor_stretch", "glute_bridge", "cat_cow", "bird_dog"]
   },
   {
     "id": "snapping_hip",
     "name": "Snapping hip syndrome",
     "summary": "An audible or palpable snap around the hip during movement, most commonly caused by the iliopsoas tendon catching over the iliopectineal eminence or the iliotibial band over the greater trochanter.",
+    "sourceType": "joint",
     "mechanism": "The iliopsoas tendon passes over the iliopectineal eminence at the front of the hip; when the tendon is tight, it can snap audibly as the hip moves from flexion to extension, like a guitar string plucking over a fret. On the outer hip, a thickened or tense iliotibial band can similarly catch over the greater trochanter with hip flexion and extension. In most cases the snap is painless, but when the snapping is associated with local bursitis or tendon irritation, pain develops with the clicking.",
     "commonCauses": ["tight iliopsoas tendon", "repetitive hip flexion in dancers or runners", "rapid increase in training volume"],
     "aggravators": ["hip flexion-extension cycles such as running", "hip circles and leg swings", "stair climbing"],
@@ -333,12 +380,14 @@
     "redFlags": ["pain with snapping persisting at rest", "swelling suggesting intra-articular pathology or bursitis"],
     "relatedIssues": ["hip_flexor_strain", "psoas_tightness", "trochanteric_bursitis"],
     "relatedMuscles": ["psoas_major", "gluteus_medius", "iliacus", "tensor_fasciae_latae"],
+    "nerves": [],
     "practices": ["hip_flexor_stretch", "figure_four_stretch", "glute_bridge"]
   },
   {
     "id": "glute_weakness",
     "name": "Gluteal weakness",
     "summary": "Reduced strength and activation of the gluteus maximus leading to compensatory patterns at the hip, knee, and lumbar spine during functional movement.",
+    "sourceType": "muscular",
     "mechanism": "The gluteus maximus is the body's most powerful hip extensor and a critical stabiliser for the pelvis and lumbar spine during gait and loading. Prolonged sitting inhibits its activation through a process called reciprocal inhibition, where the shortened hip flexors neurologically suppress the opposing glutes. When gluteal activation is poor, the hamstrings, lumbar erectors, and knee extensors are forced to compensate, placing them at risk of overload. Poor gluteal control during single-leg activities also allows the pelvis to drop and the knee to track inward.",
     "commonCauses": ["prolonged sitting and deconditioning", "post-surgical inhibition", "neuromotor inhibition from lumbar pain"],
     "aggravators": ["prolonged sitting further inhibiting activation", "high-volume lower-body activity without adequate glute engagement", "running with poor hip extension"],
@@ -347,12 +396,14 @@
     "redFlags": ["sudden onset weakness after trauma suggesting gluteal tendon avulsion"],
     "relatedIssues": ["hamstring_overload", "trendelenburg_gait", "lumbar_strain"],
     "relatedMuscles": ["gluteus_maximus", "gluteus_medius", "biceps_femoris", "erector_spinae"],
+    "nerves": ["inferior_gluteal"],
     "practices": ["glute_bridge", "clamshell", "bird_dog", "side_lying_abduction"]
   },
   {
     "id": "hamstring_overload",
     "name": "Hamstring overload",
     "summary": "Excessive demand placed on the hamstring complex as a compensatory strategy for gluteal weakness or anterior pelvic tilt, predisposing to strain.",
+    "sourceType": "muscular",
     "mechanism": "When the gluteus maximus fails to produce sufficient hip extension power, the hamstrings are recruited to fill the gap. However, the hamstrings have a shorter moment arm for hip extension and are already under increased eccentric demand as the pelvis tips forward with tight hip flexors—placing them in a lengthened and overloaded position. This combination of increased recruitment and disadvantageous length increases the risk of both acute strain and chronic proximal tendinopathy.",
     "commonCauses": ["gluteal inhibition", "anterior pelvic tilt with shortened hip flexors", "rapid increase in sprint volume"],
     "aggravators": ["sprinting", "hill running", "heavy deadlift or hip hinge movements", "high-intensity kicking"],
@@ -361,12 +412,14 @@
     "redFlags": ["acute posterior thigh pain during sprinting suggesting high-grade strain"],
     "relatedIssues": ["glute_weakness", "hamstring_strain", "hamstring_tendinopathy"],
     "relatedMuscles": ["gluteus_maximus", "biceps_femoris", "semitendinosus", "psoas_major"],
+    "nerves": [],
     "practices": ["glute_bridge", "hip_flexor_stretch", "strap_hamstring_stretch", "bird_dog"]
   },
   {
     "id": "glute_med_tendinopathy",
     "name": "Gluteus medius tendinopathy",
     "summary": "Degenerative or reactive overload of the gluteus medius tendon at its insertion on the greater trochanter, presenting as lateral hip pain aggravated by single-leg loading.",
+    "sourceType": "tendon",
     "mechanism": "The gluteus medius tendon wraps around the greater trochanter and is compressed there when the hip adducts past neutral—as occurs during standing with the hip dropped (Trendelenburg position), cross-legged sitting, or lying with the legs stacked. This compressive load, particularly when combined with high tensile demand such as running, drives a reactive tendon response. Over time, degeneration sets in if loading is not managed. The pain is characteristically on weight-bearing in single-leg stance rather than at rest.",
     "commonCauses": ["compressive loading in hip adduction positions", "rapid increase in running volume", "leg-length discrepancy"],
     "aggravators": ["single-leg standing", "crossing legs while sitting", "walking with a dropped hip", "lying on the affected side"],
@@ -375,12 +428,14 @@
     "redFlags": ["persistent lateral hip pain at rest with no response to conservative management over 3 months"],
     "relatedIssues": ["trochanteric_bursitis", "trendelenburg_gait", "glute_weakness"],
     "relatedMuscles": ["gluteus_medius", "gluteus_maximus", "piriformis", "gluteus_minimus"],
+    "nerves": ["superior_gluteal"],
     "practices": ["clamshell", "side_lying_abduction", "glute_bridge", "figure_four_stretch"]
   },
   {
     "id": "trochanteric_bursitis",
     "name": "Trochanteric bursitis",
     "summary": "Inflammation of the bursa overlying the greater trochanter, now understood to be frequently associated with gluteal tendinopathy rather than isolated bursal pathology.",
+    "sourceType": "joint",
     "mechanism": "The trochanteric bursa cushions the gluteal tendons and the iliotibial band as they glide over the greater trochanter. Compressive or frictional overload—from hip adduction, a tight IT band, or direct trauma—can inflame the bursa. Modern imaging has shown that most cases previously labelled as isolated bursitis also involve gluteal tendon pathology. The result is localised lateral hip pain that can radiate toward the knee and is exquisitely tender to direct pressure on the trochanter.",
     "commonCauses": ["direct trauma to the lateral hip", "compressive loading in hip adduction", "iliotibial band tightness"],
     "aggravators": ["lying on the affected side", "climbing stairs", "sitting with crossed legs", "walking on cambered surfaces"],
@@ -389,12 +444,14 @@
     "redFlags": ["fever or warmth suggesting septic bursitis"],
     "relatedIssues": ["glute_med_tendinopathy", "snapping_hip"],
     "relatedMuscles": ["gluteus_medius", "piriformis", "tensor_fasciae_latae", "gluteus_minimus"],
+    "nerves": ["superior_gluteal"],
     "practices": ["clamshell", "glute_foam_roll", "figure_four_stretch", "side_lying_abduction"]
   },
   {
     "id": "trendelenburg_gait",
     "name": "Trendelenburg gait",
     "summary": "Contralateral pelvic drop during single-leg stance due to insufficient gluteus medius strength, indicating hip abductor weakness.",
+    "sourceType": "muscular",
     "mechanism": "During the stance phase of gait, the gluteus medius must hold the pelvis level while the contralateral leg swings through. When the muscle is weak, the pelvis drops toward the swing side. This drop increases the mechanical demand on the lumbar spine and knee of the stance leg, which compensates by leaning the trunk over the weak hip to reduce the moment arm—the classic Trendelenburg lurch. Over time, this pattern overloads the medial knee, IT band, and lumbar spine.",
     "commonCauses": ["gluteus medius weakness", "superior gluteal nerve palsy", "hip osteoarthritis"],
     "aggravators": ["walking on uneven ground", "fatigue during prolonged walking", "stairs and inclines"],
@@ -403,12 +460,14 @@
     "redFlags": ["sudden onset Trendelenburg after a fall suggesting superior gluteal nerve injury or hip fracture"],
     "relatedIssues": ["glute_med_tendinopathy", "glute_weakness"],
     "relatedMuscles": ["gluteus_medius", "gluteus_maximus", "gluteus_minimus", "tensor_fasciae_latae"],
+    "nerves": ["superior_gluteal"],
     "practices": ["clamshell", "side_lying_abduction", "glute_bridge", "bird_dog"]
   },
   {
     "id": "piriformis_syndrome",
     "name": "Piriformis syndrome",
     "summary": "Compression or irritation of the sciatic nerve by an overactive or hypertrophied piriformis muscle, causing buttock pain that may radiate down the posterior thigh.",
+    "sourceType": "nerve_related",
     "mechanism": "The piriformis muscle sits in the deep buttock and externally rotates the hip. The sciatic nerve typically runs beneath it, although in about 15% of people it passes through or above the muscle. When the piriformis becomes hypertrophied from overuse, spasm from direct trauma, or tight from prolonged sitting, it can compress or irritate the adjacent nerve. The resulting pain mimics lumbar disc-related sciatica but is reproduced by direct palpation of the piriformis and by movements that stretch or compress the muscle, such as hip internal rotation.",
     "commonCauses": ["prolonged sitting", "direct trauma to the buttock", "piriformis hypertrophy from overuse"],
     "aggravators": ["prolonged sitting especially on hard surfaces", "hip internal rotation", "running on cambered roads", "crossing the affected leg"],
@@ -417,12 +476,14 @@
     "redFlags": ["progressive motor weakness in the lower limb", "bilateral symptoms suggesting central cause"],
     "relatedIssues": ["sciatica_referral", "glute_med_tendinopathy"],
     "relatedMuscles": ["piriformis", "gluteus_maximus", "gluteus_medius", "psoas_major"],
+    "nerves": ["sciatic"],
     "practices": ["figure_four_stretch", "glute_foam_roll", "hip_flexor_stretch", "clamshell"]
   },
   {
     "id": "sciatica_referral",
     "name": "Sciatic nerve referral",
     "summary": "Pain, numbness, or paraesthesia radiating along the sciatic nerve distribution, from the buttock down the posterior or lateral leg, arising from either nerve root compression or peripheral entrapment.",
+    "sourceType": "nerve_related",
     "mechanism": "The sciatic nerve is formed by the L4-S1 nerve roots in the pelvis and travels through the deep buttock, down the back of the thigh, and branches below the knee. Compression at any point along this path can produce radiating pain, numbness, or weakness in its territory. The most common cause is a lumbar disc bulge pressing on a nerve root, but the nerve can also be compressed in the buttock by the piriformis, at the sciatic notch, or by a tight hamstring origin. The character of the symptoms depends on which nerve root is involved.",
     "commonCauses": ["lumbar disc herniation at L4-S1", "piriformis compression", "sacroiliac joint dysfunction"],
     "aggravators": ["prolonged sitting", "forward bending", "coughing and sneezing", "sustained lumbar flexion"],
@@ -431,12 +492,14 @@
     "redFlags": ["bilateral leg symptoms", "bowel or bladder dysfunction", "saddle anaesthesia"],
     "relatedIssues": ["piriformis_syndrome", "lumbar_strain"],
     "relatedMuscles": ["piriformis", "gluteus_maximus", "psoas_major", "biceps_femoris"],
+    "nerves": ["sciatic"],
     "practices": ["figure_four_stretch", "glute_foam_roll", "cat_cow", "bird_dog"]
   },
   {
     "id": "adductor_strain",
     "name": "Adductor strain",
     "summary": "Muscle fibre injury to the adductor group, most often the adductor longus, presenting with acute groin pain during explosive change of direction or kicking.",
+    "sourceType": "muscular",
     "mechanism": "The adductors control hip adduction and contribute to hip flexion; during sport they are eccentrically loaded to decelerate leg abduction in cutting movements and to control the follow-through in kicking. The adductor longus is the most vulnerable because its proximal tendon is relatively small relative to the large muscle belly it anchors. A sudden forceful abduction—such as a slide tackle or a split position—places a rapid eccentric demand that can tear fibres at the proximal myotendinous junction.",
     "commonCauses": ["explosive change of direction", "kicking against resistance", "inadequate warm-up in cold conditions"],
     "aggravators": ["side-stepping and cutting movements", "kicking", "hip abduction against resistance", "stretching into a wide stance"],
@@ -445,12 +508,14 @@
     "redFlags": ["bony tenderness at the pubic symphysis suggesting avulsion fracture"],
     "relatedIssues": ["groin_pain", "hip_flexor_strain"],
     "relatedMuscles": ["adductor_longus", "psoas_major", "rectus_femoris", "gracilis"],
+    "nerves": ["obturator"],
     "practices": ["adductor_rock_back", "hip_flexor_stretch", "glute_bridge"]
   },
   {
     "id": "groin_pain",
     "name": "Groin pain",
     "summary": "Catch-all term for pain in the inguinal and adductor region encompassing adductor, pubic, iliopsoas, and inguinal pathologies that frequently co-exist in athletes.",
+    "sourceType": "muscular",
     "mechanism": "The groin is a complex anatomical crossroads where the adductors, hip flexors, inguinal canal, pubic symphysis, and hip joint all converge. In field-sport athletes, repetitive high-force kicking and change-of-direction movements transmit large loads through the pubic symphysis and the adductor and iliopsoas entheses (attachment points). Pathology often involves more than one structure simultaneously, and the pain can be difficult to localise. Chronic, unresolved groin pain typically reflects a failure to adequately restore strength relative to sports demands.",
     "commonCauses": ["repetitive kicking or change of direction", "adductor or hip-flexor overload", "pubic symphysis overload"],
     "aggravators": ["kicking", "sprinting", "side-stepping", "resisted hip adduction or flexion"],
@@ -459,12 +524,14 @@
     "redFlags": ["testicular pain or swelling", "inguinal hernia bulge", "night pain with constitutional symptoms"],
     "relatedIssues": ["adductor_strain", "hip_flexor_strain", "oblique_strain"],
     "relatedMuscles": ["adductor_longus", "psoas_major", "external_oblique", "pectineus"],
+    "nerves": ["obturator"],
     "practices": ["adductor_rock_back", "hip_flexor_stretch", "clamshell", "glute_bridge"]
   },
   {
     "id": "quadriceps_strain",
     "name": "Quadriceps strain",
     "summary": "Muscle fibre tearing of the quadriceps, most often the rectus femoris, typically occurring during explosive sprinting or kicking and presenting with anterior thigh pain.",
+    "sourceType": "muscular",
     "mechanism": "The rectus femoris is the only quadriceps muscle that crosses both the hip and the knee; in the late swing phase of sprinting it must rapidly decelerate hip flexion and knee extension simultaneously, creating a double eccentric load. This unique demand makes it significantly more vulnerable to strain than the single-joint vasti. The tear most commonly occurs at the proximal or distal myotendinous junction. A palpable localised tenderness and pain on resisted knee extension or hip flexion confirm the diagnosis.",
     "commonCauses": ["explosive sprinting or kicking", "insufficient warm-up", "eccentric quadriceps overload on deceleration"],
     "aggravators": ["sprinting", "kicking", "jumping and landing", "stair climbing under fatigue"],
@@ -473,12 +540,14 @@
     "redFlags": ["palpable defect in the quadriceps belly or at the patellar tendon insertion suggesting complete rupture"],
     "relatedIssues": ["patellofemoral_pain", "hip_flexor_strain"],
     "relatedMuscles": ["rectus_femoris", "vastus_medialis", "vastus_intermedius", "psoas_major"],
+    "nerves": [],
     "practices": ["standing_quad_stretch", "terminal_knee_extension", "hip_flexor_stretch"]
   },
   {
     "id": "patellofemoral_pain",
     "name": "Patellofemoral pain syndrome",
     "summary": "Diffuse anterior knee pain arising from abnormal stress at the patellofemoral joint, aggravated by squatting, stairs, or prolonged sitting.",
+    "sourceType": "joint",
     "mechanism": "The patella acts as a pulley to increase the quadriceps lever arm. It is held in its groove by a balance of medial and lateral soft-tissue forces. When the vastus medialis oblique is relatively weak, the lateral retinaculum and vastus lateralis pull the patella laterally, increasing contact pressure on the lateral facet. Simultaneously, hip abductor weakness allows the femur to internally rotate and adduct during loading, driving the knee inward under the patella. The combination of lateral tracking and valgus dynamic loading concentrates stress on the articular cartilage.",
     "commonCauses": ["VMO weakness relative to vastus lateralis", "hip abductor weakness causing dynamic valgus", "excessive training load increase"],
     "aggravators": ["squatting and lunging", "stairs especially descending", "prolonged sitting with knees bent", "running"],
@@ -487,12 +556,14 @@
     "redFlags": ["acute onset with joint effusion and mechanical locking suggesting intra-articular pathology"],
     "relatedIssues": ["vmo_weakness", "quadriceps_strain"],
     "relatedMuscles": ["rectus_femoris", "vastus_medialis", "vastus_lateralis", "gluteus_medius"],
+    "nerves": ["femoral"],
     "practices": ["terminal_knee_extension", "wall_sit", "clamshell", "glute_bridge"]
   },
   {
     "id": "vmo_weakness",
     "name": "VMO weakness",
     "summary": "Relative underactivity of the vastus medialis oblique portion of the quadriceps, contributing to lateral patellar maltracking and patellofemoral pain.",
+    "sourceType": "muscular",
     "mechanism": "The vastus medialis oblique (VMO) is the distal, obliquely oriented portion of the vastus medialis that attaches directly to the medial aspect of the patella. Its primary role is to provide a medial pull on the patella to counter the lateral forces from the vastus lateralis and IT band. After any knee injury or following a period of loading reduction, the VMO demonstrates selective inhibition relative to the lateral quad, a pattern that can persist even after the pain that caused the inhibition resolves. Targeted closed-chain exercises at end-range knee extension have been shown to preferentially activate the VMO.",
     "commonCauses": ["post-surgical quadriceps inhibition", "knee effusion inhibiting VMO recruitment", "training asymmetry"],
     "aggravators": ["running with excessive knee valgus", "squatting with medial knee collapse", "prolonged sitting"],
@@ -501,12 +572,14 @@
     "redFlags": ["patellar apprehension or dislocation history suggesting lateral retinacular laxity"],
     "relatedIssues": ["patellofemoral_pain", "quadriceps_strain"],
     "relatedMuscles": ["vastus_medialis", "rectus_femoris", "vastus_lateralis", "gluteus_medius"],
+    "nerves": [],
     "practices": ["terminal_knee_extension", "wall_sit", "glute_bridge"]
   },
   {
     "id": "hamstring_strain",
     "name": "Hamstring strain",
     "summary": "Acute muscle fibre tearing in the hamstring complex, most often at the biceps femoris myotendinous junction, occurring during high-speed running or explosive hip flexion.",
+    "sourceType": "muscular",
     "mechanism": "During the late swing phase of sprinting, the hamstrings must decelerate the rapidly extending knee while the hip continues to flex—creating a peak eccentric demand at the moment the muscle is at its longest. This combination of high force and long muscle length is the classic injury scenario. The biceps femoris long head is most vulnerable because it crosses both joints. A proximal avulsion from the ischium is a more severe variant occurring in sports with extreme hip-flexion loading such as gymnastics or water-skiing.",
     "commonCauses": ["high-speed sprinting", "sudden eccentric stretch in late swing phase", "inadequate warm-up or fatigue"],
     "aggravators": ["sprinting and acceleration runs", "kicking", "rapid lunging or split movements", "returning to high-speed running too soon"],
@@ -515,12 +588,14 @@
     "redFlags": ["proximal ecchymosis with inability to sit or walk suggesting proximal tendon avulsion"],
     "relatedIssues": ["hamstring_tendinopathy", "hamstring_overload"],
     "relatedMuscles": ["biceps_femoris", "semitendinosus", "semimembranosus", "gluteus_maximus"],
+    "nerves": [],
     "practices": ["strap_hamstring_stretch", "glute_bridge", "bird_dog", "hip_flexor_stretch"]
   },
   {
     "id": "hamstring_tendinopathy",
     "name": "Hamstring tendinopathy",
     "summary": "Degenerative or reactive overload of the proximal hamstring tendons at their ischial tuberosity insertion, presenting as deep buttock pain with sitting and sprinting.",
+    "sourceType": "tendon",
     "mechanism": "The proximal hamstring tendons attach to the ischial tuberosity, which is compressed directly by sitting and by hip flexion positions that stretch the tendons across the bone. Repeated compressive-tensile loading—particularly in running athletes who suddenly increase volume or speed work—drives a reactive tendon response. The tendon's pain-sensing nerve fibres become sensitised so that even moderate loads such as prolonged sitting cause significant discomfort. Over time, if the overload is not managed, structural tendon degeneration occurs.",
     "commonCauses": ["rapid increase in running volume or speed work", "prolonged sitting compressing the proximal tendon", "repeated hamstring strains"],
     "aggravators": ["prolonged sitting on hard surfaces", "sprinting", "hill running", "sustained hip-flexion positions"],
@@ -529,12 +604,14 @@
     "redFlags": ["severe sudden onset proximal pain during sprinting suggesting proximal tendon avulsion"],
     "relatedIssues": ["hamstring_strain", "hamstring_overload", "sciatica_referral"],
     "relatedMuscles": ["biceps_femoris", "semitendinosus", "semimembranosus", "gluteus_maximus"],
+    "nerves": [],
     "practices": ["glute_bridge", "strap_hamstring_stretch", "bird_dog"]
   },
   {
     "id": "calf_strain",
     "name": "Calf strain",
     "summary": "Muscle fibre injury to the gastrocnemius or soleus, commonly at the medial gastrocnemius myotendinous junction, producing sudden posterior calf pain during push-off.",
+    "sourceType": "muscular",
     "mechanism": "The calf complex (gastrocnemius and soleus) is responsible for plantarflexion power during the push-off phase of running and jumping. The medial gastrocnemius is most commonly injured because its fibres are oriented obliquely and it crosses both the knee and ankle, placing it at maximal stretch during push-off with a straight knee. The classic presentation is a sudden, sharp pain in the mid-calf during an explosive movement, often described as feeling like a stone or a kick from behind. The medial gastrocnemius myotendinous junction is the most vulnerable site.",
     "commonCauses": ["explosive push-off during running or jumping", "sudden ankle dorsiflexion with knee extended", "inadequate warm-up"],
     "aggravators": ["running and jumping", "push-off movements", "toe raises", "hill running"],
@@ -543,12 +620,14 @@
     "redFlags": ["palpable gap with severe bruising suggesting complete muscle tear", "inability to perform a single-leg calf raise"],
     "relatedIssues": ["achilles_tendinopathy", "soleus_strain"],
     "relatedMuscles": ["gastrocnemius", "soleus", "tibialis_posterior", "fibularis_longus"],
+    "nerves": ["tibial"],
     "practices": ["wall_calf_stretch", "eccentric_heel_drop", "plantar_ball_roll"]
   },
   {
     "id": "achilles_tendinopathy",
     "name": "Achilles tendinopathy",
     "summary": "Degenerative or reactive overload of the Achilles tendon, presenting with morning stiffness and pain at the mid-tendon or insertion exacerbated by loading.",
+    "sourceType": "tendon",
     "mechanism": "The Achilles tendon transmits the combined forces of the gastrocnemius and soleus to the calcaneus and experiences loads of 6-8 times body weight during running. Mid-tendon tendinopathy develops from tensile overload—most often from a sudden spike in running volume or intensity. Insertional tendinopathy at the back of the heel involves a different mechanism where the tendon is compressed against the bursa and bone during ankle dorsiflexion; stretching in this location can paradoxically worsen insertional pain. Both types present with morning stiffness that eases with walking.",
     "commonCauses": ["sudden increase in running volume or speed", "calf muscle tightness or weakness", "change in footwear or surface"],
     "aggravators": ["running especially on hills", "stair climbing", "bare-foot walking in the morning", "aggressive stretching of the Achilles (especially insertional)"],
@@ -557,12 +636,14 @@
     "redFlags": ["sudden sharp pain with palpable gap suggesting Achilles tendon rupture", "failure to perform a single-leg heel rise"],
     "relatedIssues": ["calf_strain", "soleus_strain"],
     "relatedMuscles": ["gastrocnemius", "soleus", "tibialis_posterior", "fibularis_longus"],
+    "nerves": ["tibial"],
     "practices": ["eccentric_heel_drop", "wall_calf_stretch", "plantar_ball_roll"]
   },
   {
     "id": "soleus_strain",
     "name": "Soleus strain",
     "summary": "Injury to the soleus muscle, often producing a deep, aching posterior calf pain that is worse with prolonged walking and standing compared to the sharper onset of gastrocnemius strain.",
+    "sourceType": "muscular",
     "mechanism": "Unlike the gastrocnemius, the soleus is a single-joint muscle that crosses only the ankle. It is primarily active during slow walking and prolonged endurance activities and has a higher proportion of slow-twitch muscle fibres suited to sustained work. Soleus strains tend to develop from prolonged repetitive loading rather than explosive events—long-distance running, significant increases in walking, or extended uphill hiking. The deep location of the muscle means tenderness is diffuse and harder to localise than a gastrocnemius tear.",
     "commonCauses": ["prolonged running especially uphill", "sudden increase in walking or standing duration", "fatigue-related overload"],
     "aggravators": ["prolonged walking or standing", "uphill walking or running", "sustained push-off in fatigue"],
@@ -571,12 +652,14 @@
     "redFlags": ["significant swelling with compartment tightness suggesting compartment syndrome"],
     "relatedIssues": ["calf_strain", "achilles_tendinopathy"],
     "relatedMuscles": ["soleus", "gastrocnemius", "tibialis_posterior"],
+    "nerves": [],
     "practices": ["wall_calf_stretch", "eccentric_heel_drop", "plantar_ball_roll"]
   },
   {
     "id": "shin_splints",
     "name": "Shin splints (medial tibial stress syndrome)",
     "summary": "Exercise-induced pain along the posteromedial tibial border, representing periosteal stress from tibialis anterior and posterior overload, common in runners and military recruits.",
+    "sourceType": "muscular",
     "mechanism": "Medial tibial stress syndrome is caused by the repeated traction forces of the tibialis posterior (and to a lesser extent the soleus) on the periosteum—the pain-sensitive outer lining of the tibia. With each foot strike, these muscles contract to control pronation, pulling on the bone. A sudden increase in training volume prevents the bone from adequately remodelling, leading to periosteal inflammation and diffuse medial tibial pain. If the overload continues, a tibial stress fracture can develop.",
     "commonCauses": ["rapid increase in running volume", "running on hard surfaces", "overpronation and poor footwear support"],
     "aggravators": ["running especially on hard surfaces", "increasing mileage too rapidly", "worn or unsupportive footwear"],
@@ -585,12 +668,14 @@
     "redFlags": ["localised bony tenderness at a single point suggesting stress fracture", "pain persisting at rest"],
     "relatedIssues": ["anterior_compartment_syndrome"],
     "relatedMuscles": ["tibialis_anterior", "soleus", "tibialis_posterior", "gastrocnemius"],
+    "nerves": ["common_fibular"],
     "practices": ["wall_calf_stretch", "eccentric_heel_drop", "short_foot_toe_yoga"]
   },
   {
     "id": "anterior_compartment_syndrome",
     "name": "Anterior compartment syndrome",
     "summary": "Elevated intracompartmental pressure within the anterior leg compartment causing pain, tightness, and weakness of the tibialis anterior during or after exertion.",
+    "sourceType": "muscular",
     "mechanism": "The anterior compartment of the leg is enclosed by a relatively inextensible fascia. During exercise, normal muscle swelling raises the pressure inside this compartment. In chronic exertional compartment syndrome, the fascia is abnormally stiff and cannot accommodate the increased volume, causing pressure to build until blood flow is compromised and pain becomes severe. The pain reliably resolves within minutes of stopping exercise, which distinguishes it from a stress fracture. Acute traumatic compartment syndrome is a surgical emergency with a different mechanism.",
     "commonCauses": ["repetitive running or marching causing compartment swelling", "acute trauma causing haematoma", "tight fascial compartment"],
     "aggravators": ["sustained running and marching", "any activity that rapidly increases anterior compartment muscle volume", "shin-guards applied too tightly"],
@@ -599,12 +684,14 @@
     "redFlags": ["acute severe pain with paraesthesia and pallor suggesting acute compartment syndrome requiring emergency fasciotomy", "pain at rest that does not resolve within 30 minutes of stopping exercise"],
     "relatedIssues": ["shin_splints"],
     "relatedMuscles": ["tibialis_anterior", "fibularis_longus", "soleus"],
+    "nerves": ["common_fibular"],
     "practices": ["wall_calf_stretch", "short_foot_toe_yoga", "diaphragmatic_breathing"]
   },
   {
     "id": "pec_strain",
     "name": "Pectoralis major strain",
     "summary": "Overload or tearing of the pectoralis major, often felt at the front of the shoulder or chest during heavy pressing or a sudden eccentric stretch.",
+    "sourceType": "muscular",
     "mechanism": "The pectoralis major produces horizontal adduction and internal rotation of the humerus and is maximally stressed at the bottom of a heavy bench press when the muscle is fully stretched under load. A tear typically occurs at the distal myotendinous junction near the humeral insertion. The muscle's sternal and clavicular portions can be independently injured; sternal-head tears are more common and more severe. Bruising migrates medially and distally over several days, and the anterior axillary fold may feel hollow on palpation.",
     "commonCauses": ["heavy bench-press loading", "sudden eccentric stretch under load", "inadequate warm-up before pressing"],
     "aggravators": ["bench pressing", "dips and press-ups", "any loaded horizontal adduction", "throwing"],
@@ -613,12 +700,14 @@
     "redFlags": ["visible bruising with a palpable gap near the armpit", "sudden pop with immediate weakness in pushing"],
     "relatedIssues": ["thoracic_outlet_syndrome", "scapular_dyskinesis"],
     "relatedMuscles": ["pectoralis_major", "pectoralis_minor", "serratus_anterior", "deltoid"],
+    "nerves": [],
     "practices": ["doorway_pec_stretch", "pendulum_swing", "band_pull_apart"]
   },
   {
     "id": "thoracic_outlet_syndrome",
     "name": "Thoracic outlet syndrome",
     "summary": "Compression of the nerves or vessels between the scalenes, first rib, and pectoralis minor, producing arm heaviness, tingling, or fatigue with overhead use.",
+    "sourceType": "joint",
     "mechanism": "The thoracic outlet is the space through which the brachial plexus and subclavian vessels pass from the neck into the arm. Three main compression points exist: between the anterior and middle scalene muscles, between the clavicle and first rib, and beneath the pectoralis minor as it wraps around the coracoid. Forward-head posture and a rounded shoulder position narrow all three spaces. The neurogenic form (most common) produces diffuse arm pain, numbness, and weakness; the vascular form is rarer and produces colour change and swelling.",
     "commonCauses": ["pectoralis minor tightness", "scalene hypertrophy or spasm", "sustained overhead or forward-head postures"],
     "aggravators": ["overhead reaching", "carrying heavy loads on the affected side", "sleeping with the arm raised", "sustained keyboard use with rounded shoulders"],
@@ -627,12 +716,14 @@
     "redFlags": ["persistent hand discoloration or coldness", "progressive grip weakness or muscle wasting"],
     "relatedIssues": ["pec_strain", "neck_strain"],
     "relatedMuscles": ["pectoralis_minor", "scalenes", "sternocleidomastoid", "upper_trapezius"],
+    "nerves": [],
     "practices": ["doorway_pec_stretch", "chin_tuck", "band_pull_apart", "thoracic_roller_extension"]
   },
   {
     "id": "scapular_winging",
     "name": "Scapular winging",
     "summary": "Loss of scapular control where the medial border lifts off the ribcage, commonly from serratus anterior weakness, impairing overhead reach.",
+    "sourceType": "nerve_related",
     "mechanism": "The serratus anterior anchors the shoulder blade flat against the rib cage. When it is weak or its nerve supply (long thoracic nerve) is irritated, the blade's inner border lifts away from the ribs, disturbing the rhythm between blade and arm and overloading the surrounding muscles during reaching and pressing.",
     "commonCauses": ["serratus anterior weakness or inhibition", "long thoracic nerve irritation", "poor scapulothoracic control"],
     "aggravators": ["overhead pressing", "push-ups", "carrying heavy bags", "prolonged slouched sitting"],
@@ -641,12 +732,14 @@
     "redFlags": ["sudden winging after a traumatic stretch injury", "associated diffuse shoulder-girdle weakness"],
     "relatedIssues": ["scapular_dyskinesis"],
     "relatedMuscles": ["serratus_anterior", "lower_trapezius", "rhomboids", "pectoralis_minor"],
+    "nerves": ["long_thoracic"],
     "practices": ["scapular_push_up", "wall_slides", "band_pull_apart"]
   },
   {
     "id": "biceps_tendinopathy",
     "name": "Biceps tendinopathy",
     "summary": "Irritation of the long head of biceps in the bicipital groove, producing anterior shoulder pain with lifting, curling, or overhead reaching.",
+    "sourceType": "tendon",
     "mechanism": "The long head of the biceps tendon originates from the supraglenoid tubercle and passes through the bicipital groove at the front of the humerus before entering the shoulder joint. As it traverses the groove it is subject to compressive and shear forces, particularly when the arm is loaded in a forward-flexed or supinated position. Co-existing rotator-cuff pathology and subacromial impingement disrupt the tendon's gliding environment, promoting irritation. Rapid spikes in pulling or curl volume can also directly overload the tendon.",
     "commonCauses": ["repetitive lifting or curling", "co-existing rotator-cuff dysfunction", "rapid increase in pulling volume"],
     "aggravators": ["loaded elbow flexion and supination", "overhead reaching", "pulling movements", "resisted forearm supination"],
@@ -655,12 +748,14 @@
     "redFlags": ["sudden pop with a bulging 'Popeye' deformity", "marked weakness in elbow flexion or supination"],
     "relatedIssues": ["subacromial_impingement", "triceps_tendinopathy"],
     "relatedMuscles": ["biceps_brachii", "brachialis", "supraspinatus", "deltoid"],
+    "nerves": ["musculocutaneous"],
     "practices": ["pendulum_swing", "band_external_rotation", "doorway_pec_stretch"]
   },
   {
     "id": "triceps_tendinopathy",
     "name": "Triceps tendinopathy",
     "summary": "Overload of the triceps tendon at the back of the elbow, painful with pressing, dips, or repeated extension under load.",
+    "sourceType": "tendon",
     "mechanism": "The triceps tendon attaches to the olecranon process at the back of the elbow and is under tensile load whenever the elbow is extended against resistance. Rapid increases in pressing volume—such as starting a powerlifting programme—can drive a reactive tendon response. The tendon is also subject to compressive load at the insertion when the elbow is forcefully hyper-extended, such as during gymnastic lockout movements. Pain is characteristically located at the olecranon tip and is reproduced by resisted elbow extension.",
     "commonCauses": ["repetitive pressing or dips", "rapid load progression", "insufficient elbow-extensor capacity"],
     "aggravators": ["bench press and overhead press", "dips", "push-ups", "arm wrestling"],
@@ -669,12 +764,14 @@
     "redFlags": ["sudden pain with inability to actively straighten the elbow", "palpable gap above the olecranon"],
     "relatedIssues": ["biceps_tendinopathy"],
     "relatedMuscles": ["triceps_brachii", "brachialis", "deltoid"],
+    "nerves": ["radial"],
     "practices": ["wrist_extensor_stretch", "forearm_ball_release", "band_pull_apart"]
   },
   {
     "id": "lateral_epicondylalgia",
     "name": "Lateral epicondylalgia (tennis elbow)",
     "summary": "Degenerative overload of the common wrist-extensor origin at the outer elbow, painful with gripping and resisted wrist extension.",
+    "sourceType": "tendon",
     "mechanism": "The common extensor origin, most notably the extensor carpi radialis brevis, attaches to a small bony prominence on the outer elbow. Repeated gripping and wrist extension—whether in racquet sports, manual work, or office typing—creates repetitive tensile and compressive forces at this enthesis. The tendon's collagen becomes disorganised (tendinosis), blood-vessel in-growth occurs, and pain-sensitising neuropeptides accumulate, producing the characteristic pain even with light-resistance activities such as lifting a coffee cup.",
     "commonCauses": ["repetitive gripping and wrist extension", "sudden increase in manual or racquet load", "wrist-extensor weakness"],
     "aggravators": ["gripping and carrying objects", "computer mouse use", "wrist extension against resistance", "shaking hands firmly"],
@@ -683,12 +780,14 @@
     "redFlags": ["pain with night rest and progressive grip loss", "numbness suggesting nerve entrapment"],
     "relatedIssues": ["medial_epicondylalgia"],
     "relatedMuscles": ["wrist_extensors", "brachioradialis", "triceps_brachii"],
+    "nerves": ["radial"],
     "practices": ["wrist_extensor_stretch", "eccentric_wrist_curl", "forearm_ball_release"]
   },
   {
     "id": "medial_epicondylalgia",
     "name": "Medial epicondylalgia (golfer's elbow)",
     "summary": "Overload of the common wrist-flexor origin at the inner elbow, painful with gripping and resisted wrist flexion or pronation.",
+    "sourceType": "tendon",
     "mechanism": "The common flexor-pronator origin—primarily flexor carpi radialis and pronator teres—attaches at the medial epicondyle. Repetitive flexion and pronation loads, as occur in golf swings, throwing, manual screwing movements, and keyboard use, create tensile overload at this enthesis. Like its lateral counterpart, the pathology involves tendinosis (disorganised collagen and neovascularity) rather than classical inflammation. The ulnar nerve passes close by and can develop secondary sensitivity, adding tingling in the ring and little fingers to the clinical picture.",
     "commonCauses": ["repetitive gripping and wrist flexion", "throwing or swinging load spikes", "wrist-flexor overload"],
     "aggravators": ["gripping and wrist flexion", "throwing and racquet swinging", "forearm pronation under load", "carrying a briefcase or tool"],
@@ -697,12 +796,14 @@
     "redFlags": ["tingling into the ring and little fingers", "progressive grip weakness"],
     "relatedIssues": ["lateral_epicondylalgia"],
     "relatedMuscles": ["wrist_flexors", "brachioradialis", "biceps_brachii"],
+    "nerves": ["median", "ulnar"],
     "practices": ["wrist_flexor_stretch", "eccentric_wrist_curl", "forearm_ball_release"]
   },
   {
     "id": "it_band_syndrome",
     "name": "Iliotibial band syndrome",
     "summary": "Lateral knee or hip pain from overload of the iliotibial band and its tensor fasciae latae and gluteal anchors, typically aggravated by running and descending stairs.",
+    "sourceType": "joint",
     "mechanism": "The iliotibial band is a thick fascial structure running from the iliac crest to the lateral tibial condyle. At approximately 30 degrees of knee flexion, the band snaps across the lateral femoral condyle, creating friction or compression of the fat pad and connective tissue beneath it. Repeated knee flexion-extension during running—especially at higher volumes and on downhill surfaces—provokes an inflammatory response and sensitises the local tissues. Hip abductor weakness allows the knee to track inward, increasing the lateral tensile load on the band.",
     "commonCauses": ["rapid increase in running volume", "hip abductor weakness", "downhill or cambered-surface running"],
     "aggravators": ["running especially downhill", "descending stairs", "prolonged cycling with a narrow saddle", "sitting with legs crossed"],
@@ -711,12 +812,14 @@
     "redFlags": ["lateral knee swelling with locking", "pain unremitting at rest"],
     "relatedIssues": ["glute_med_tendinopathy", "patellofemoral_pain"],
     "relatedMuscles": ["tensor_fasciae_latae", "gluteus_maximus", "vastus_lateralis", "gluteus_medius"],
+    "nerves": [],
     "practices": ["clamshell", "glute_foam_roll", "side_lying_abduction", "hip_flexor_stretch"]
   },
   {
     "id": "pes_anserine_bursitis",
     "name": "Pes anserine bursitis",
     "summary": "Irritation of the bursa under the conjoined sartorius, gracilis, and semitendinosus tendons on the inner shin, painful with stairs and resisted knee flexion.",
+    "sourceType": "joint",
     "mechanism": "The pes anserine ('goose's foot') is the confluence of the sartorius, gracilis, and semitendinosus tendons on the anteromedial tibia. A bursa lies beneath these tendons to cushion them against the bone. Medial knee overload from valgus alignment, combined with the tensile pull of the conjoined medial tendons during knee flexion-extension, can inflame this bursa. It is more common in people with knee osteoarthritis, obesity, or valgus deformity, and in athletes with tight medial hamstrings.",
     "commonCauses": ["medial knee overload", "valgus knee alignment", "tight medial hamstring and adductor group"],
     "aggravators": ["climbing stairs", "prolonged sitting with knees bent", "kneeling", "resisted knee flexion"],
@@ -725,12 +828,14 @@
     "redFlags": ["marked warmth and swelling suggesting infection", "fever with localized redness"],
     "relatedIssues": ["patellofemoral_pain"],
     "relatedMuscles": ["sartorius", "gracilis", "semitendinosus", "vastus_medialis"],
+    "nerves": [],
     "practices": ["strap_hamstring_stretch", "adductor_rock_back", "clamshell"]
   },
   {
     "id": "tibialis_posterior_dysfunction",
     "name": "Tibialis posterior dysfunction",
     "summary": "Overload or degeneration of the tibialis posterior tendon behind the inner ankle, leading to medial pain and a progressively flattening arch.",
+    "sourceType": "tendon",
     "mechanism": "The tibialis posterior is the primary dynamic supporter of the medial longitudinal arch; it decelerates pronation during foot contact and inverts the heel to lock the midfoot for efficient push-off. When the tendon is overloaded—typically from sudden increases in walking or running, obesity, or foot pronation—it develops a degenerative tendinopathy that progressively weakens the arch-support function. As the tendon loses its capacity, the arch collapses, the heel tilts outward (valgus), and the forefoot abducts, producing the classic 'too many toes' sign when viewed from behind.",
     "commonCauses": ["repetitive loading with foot pronation", "sudden increase in walking or running", "obesity or chronic overload"],
     "aggravators": ["prolonged standing and walking", "running on uneven surfaces", "stair climbing", "going barefoot on hard floors"],
@@ -739,12 +844,14 @@
     "redFlags": ["inability to perform a single-leg heel raise", "rapidly collapsing arch with deformity"],
     "relatedIssues": ["shin_splints"],
     "relatedMuscles": ["tibialis_posterior", "soleus", "tibialis_anterior", "fibularis_longus"],
+    "nerves": [],
     "practices": ["short_foot_toe_yoga", "wall_calf_stretch", "eccentric_heel_drop"]
   },
   {
     "id": "peroneal_tendinopathy",
     "name": "Peroneal tendinopathy",
     "summary": "Overload of the fibularis (peroneal) tendons along the outer ankle, painful with weight-bearing eversion and after ankle sprains.",
+    "sourceType": "tendon",
     "mechanism": "The fibularis longus and brevis run behind the lateral malleolus in a shared tendon sheath before diverging to their bony insertions. They are the primary evertors of the foot and provide critical lateral ankle stability, especially on uneven surfaces. Recurrent ankle sprains increase demand on these tendons as they attempt to stabilise the ankle dynamically. The fibularis brevis is particularly vulnerable to longitudinal splitting against the posterior edge of the fibula under compressive loading. Rapid changes in training volume or surface can also provoke a reactive tendinopathy.",
     "commonCauses": ["recurrent ankle sprains", "lateral ankle overload", "rapid change in training surface or volume"],
     "aggravators": ["walking and running on uneven terrain", "resisted ankle eversion", "standing on the outer edge of the foot", "lateral cutting movements"],
@@ -753,12 +860,14 @@
     "redFlags": ["snapping sensation with tendon subluxation", "sudden loss of eversion strength"],
     "relatedIssues": ["achilles_tendinopathy"],
     "relatedMuscles": ["fibularis_longus", "tibialis_posterior", "soleus", "gastrocnemius"],
+    "nerves": ["common_fibular"],
     "practices": ["short_foot_toe_yoga", "wall_calf_stretch", "plantar_ball_roll"]
   },
   {
     "id": "tmj_dysfunction",
     "name": "Temporomandibular joint dysfunction",
     "summary": "Pain, clicking, or restricted movement at the jaw joint, driven by jaw-muscle overactivity and joint disc displacement, often worsened by clenching and stress.",
+    "sourceType": "joint",
     "mechanism": "The temporomandibular joint is a sliding hinge where the mandibular condyle articulates with the skull via a fibrocartilage disc. When the masseter and temporalis are chronically overloaded through clenching, grinding (bruxism), or sustained jaw tension during stress, the joint is compressed beyond its tolerance. The disc can shift anteriorly, producing a clicking or clunking sound as the condyle catches and releases it during opening. Myofascial trigger points in the masseter and temporalis refer pain into the jaw, cheek, and temple. Poor cervical posture increases the resting tension of the jaw-closing muscles, amplifying the compressive load.",
     "commonCauses": [
       "bruxism (teeth grinding) especially during sleep",
@@ -791,6 +900,7 @@
       "scalenes",
       "upper_trapezius"
     ],
+    "nerves": ["mandibular"],
     "practices": [
       "jaw_release_massage",
       "chin_tuck",
@@ -801,6 +911,7 @@
     "id": "tension_headache",
     "name": "Tension-type headache",
     "summary": "Bilateral, non-pulsating head pain described as a tight band around the skull, arising from myofascial overload of the cervical and jaw-closing muscles.",
+    "sourceType": "muscular",
     "mechanism": "Tension-type headache originates primarily from sensitised myofascial structures in the suboccipital, cervical, and jaw-closing muscle groups. Sustained contraction of the upper trapezius, sternocleidomastoid, and splenius capitis—particularly in forward-head posture—creates ischaemia and the accumulation of metabolic by-products that sensitise peripheral nociceptors. Over time, central sensitisation amplifies the pain so that even normally innocuous muscle activity becomes painful. The levator scapulae and splenius capitis exert direct traction on the cervical spine, contributing to the dull, aching head pain that spreads from the neck over the occiput and towards the forehead.",
     "commonCauses": [
       "prolonged screen use with forward-head posture",
@@ -835,6 +946,7 @@
       "splenius",
       "levator_scapulae"
     ],
+    "nerves": ["mandibular"],
     "practices": [
       "upper_trap_stretch",
       "chin_tuck",
@@ -845,6 +957,7 @@
     "id": "deep_gluteal_syndrome",
     "name": "Deep gluteal syndrome",
     "summary": "Sciatic nerve or other deep buttock nerve irritation caused by compression from the deep hip external rotators, producing posterior buttock pain that can radiate into the posterior thigh.",
+    "sourceType": "nerve_related",
     "mechanism": "The deep gluteal space is a narrow anatomical corridor containing the sciatic nerve, inferior gluteal vessels, and five small external hip rotators: obturator internus, obturator externus, quadratus femoris, gemellus superior, and gemellus inferior. Any of these muscles can hypertrophy from overuse, go into spasm after direct trauma, or develop fibrous adhesions following a fall onto the buttock. The resulting compression or tethering of the sciatic nerve (or its branches) produces buttock pain and posterior thigh referral that is reproduced by hip internal rotation in flexion—a movement that stretches and compresses the rotators against the nerve. Unlike lumbar disc sciatica, there is typically no spinal provocation and the pain is localised to the buttock.",
     "commonCauses": [
       "direct trauma to the buttock",
@@ -877,6 +990,7 @@
       "gluteus_maximus",
       "gluteus_medius"
     ],
+    "nerves": ["sciatic"],
     "practices": [
       "figure_four_stretch",
       "glute_foam_roll",
@@ -887,6 +1001,7 @@
     "id": "plantar_fasciitis",
     "name": "Plantar fasciitis",
     "summary": "Degenerative irritation of the plantar fascia at its calcaneal origin, producing sharp medial heel pain that is worst with the first steps in the morning.",
+    "sourceType": "tendon",
     "mechanism": "The plantar fascia is a thick band of connective tissue running from the medial calcaneal tubercle to the bases of the proximal phalanges; it supports the medial longitudinal arch through a windlass mechanism. Compressive and tensile loads at the calcaneal insertion increase sharply with prolonged standing, running, or a sudden rise in activity on hard surfaces. The abductor hallucis and intrinsic foot muscles provide dynamic arch support; when these are weak or fatigued, load transfers disproportionately to the fascia. Overnight, the tissue contracts in a shortened position, so the first morning steps re-tension the irritated insertion—producing the hallmark searing heel pain that eases after a few minutes of walking.",
     "commonCauses": [
       "sudden increase in walking or running load",
@@ -919,6 +1034,7 @@
       "soleus",
       "tibialis_posterior"
     ],
+    "nerves": ["tibial"],
     "practices": [
       "plantar_ball_roll",
       "wall_calf_stretch",
@@ -930,6 +1046,7 @@
     "id": "pronator_teres_syndrome",
     "name": "Pronator teres syndrome",
     "summary": "Median nerve entrapment at the proximal forearm between the two heads of the pronator teres, producing aching forearm pain and hand paraesthesia worsened by repetitive forearm rotation.",
+    "sourceType": "nerve_related",
     "mechanism": "The median nerve enters the forearm by passing between the humeral and ulnar heads of the pronator teres muscle, then continues under the fibrous arch of the flexor digitorum superficialis. Hypertrophy of the pronator teres from repeated gripping and pronation activities—manual work, throwing, racquet sports—can compress the nerve at this point. Unlike carpal tunnel syndrome the entrapment is proximal, so thenar weakness and sensory loss include the palm of the hand (supplied by the palmar cutaneous branch which arises proximal to the wrist). Sustained forearm pronation and resisted elbow flexion both provoke symptoms.",
     "commonCauses": [
       "repetitive forearm pronation and gripping tasks",
@@ -961,6 +1078,7 @@
       "wrist_flexors",
       "biceps_brachii"
     ],
+    "nerves": ["median"],
     "practices": [
       "wrist_flexor_stretch",
       "forearm_ball_release",
@@ -971,6 +1089,7 @@
     "id": "popliteus_strain",
     "name": "Popliteus strain",
     "summary": "Overload or acute tearing of the popliteus muscle or tendon at the posterior knee, producing pain with resisted knee unlocking and downhill walking.",
+    "sourceType": "muscular",
     "mechanism": "The popliteus is a small triangular muscle whose primary role is to 'unlock' the fully extended knee by internally rotating the tibia on the femur, allowing flexion to begin. It also provides important restraint to posterior tibial translation and assists the posterior cruciate ligament under load. During downhill running or walking, the popliteus works eccentrically against the forward momentum of the body on the flexed knee, generating high tensile loads at the musculotendinous junction. A sudden change of direction or hyperextension event can produce an acute strain. Overuse injury is common in trail runners and cyclists who rapidly increase hill training.",
     "commonCauses": [
       "downhill running with rapid increase in volume",
@@ -1003,6 +1122,7 @@
       "gastrocnemius",
       "semimembranosus"
     ],
+    "nerves": [],
     "practices": [
       "strap_hamstring_stretch",
       "terminal_knee_extension",
@@ -1013,6 +1133,7 @@
     "id": "breathing_pattern_dysfunction",
     "name": "Breathing pattern dysfunction",
     "summary": "Habitual overuse of the accessory neck and chest muscles for breathing rather than the diaphragm, leading to chronic neck tension, reduced thoracic mobility, and stress-amplified pain.",
+    "sourceType": "nerve_related",
     "mechanism": "Normal quiet breathing is driven primarily by the diaphragm, which descends to expand the thoracic cavity and create negative pressure. Under stress or with chronic pain, breathing shifts to an upper-chest pattern dominated by the scalenes, sternocleidomastoid, and upper trapezius—muscles designed for accessory use only. Sustained recruitment of these accessory muscles creates chronic tension in the neck and upper thorax, elevates the first rib, and reduces the normal pump-handle and bucket-handle motion of the thoracic cage. Over months, this pattern increases cervicogenic pain sensitivity, impairs thoracic mobility, and perpetuates a cycle of heightened sympathetic arousal. The restricted thoracic expansion also reduces load-sharing in the thoracolumbar fascia, increasing lumbar spinal loading.",
     "commonCauses": [
       "chronic pain or anxiety driving sympathetic arousal",
@@ -1047,6 +1168,7 @@
       "upper_trapezius",
       "pectoralis_minor"
     ],
+    "nerves": ["phrenic"],
     "practices": [
       "diaphragmatic_breathing",
       "cat_cow",
@@ -1057,6 +1179,7 @@
     "id": "hallux_limitus",
     "name": "Hallux limitus",
     "summary": "Restricted dorsiflexion of the first metatarsophalangeal joint, causing altered gait mechanics and pain at the base of the big toe during push-off.",
+    "sourceType": "joint",
     "mechanism": "Normal walking and running require approximately 65 degrees of first MTP joint dorsiflexion at push-off. When this range is restricted—by cartilage loss (hallux rigidus), tight intrinsic foot muscles, reduced ankle dorsiflexion, or chronic overloading of the joint—the body compensates by supinating the foot, externally rotating the leg, or increasing load through the lateral foot. The abductor hallucis and flexor hallucis longus are particularly affected as they become shortened and trigger-point laden when the joint is chronically held in a limited range. Stiff calf muscles reduce ankle dorsiflexion and shift compensatory load to the first MTP, accelerating joint cartilage wear over time.",
     "commonCauses": [
       "progressive first MTP cartilage degeneration",
@@ -1089,6 +1212,7 @@
       "tibialis_anterior",
       "fibularis_longus"
     ],
+    "nerves": [],
     "practices": [
       "short_foot_toe_yoga",
       "plantar_ball_roll",

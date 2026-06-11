@@ -132,10 +132,14 @@ export interface Muscle {
   issues: string[]        // Issue.id references (resolved against issues.json)
 }
 
+// What KIND of problem an issue primarily is — drives the diagnosis badges.
+export type IssueSource = 'muscular' | 'nerve_related' | 'tendon' | 'joint'
+
 export interface Issue {
   id: string
   name: string
   summary: string
+  sourceType: IssueSource
   mechanism: string         // how the problem develops, 2-4 sentences
   commonCauses: string[]
   aggravators: string[]     // what typically makes it worse
@@ -144,6 +148,7 @@ export interface Issue {
   redFlags: string[]
   relatedIssues: string[]   // other Issue.id values
   relatedMuscles: string[]  // SECONDARILY involved Muscle.id values
+  nerves: string[]          // Nerve.id values with genuine involvement (may be empty)
   practices: string[]       // Practice.id values (>=2)
 }
 

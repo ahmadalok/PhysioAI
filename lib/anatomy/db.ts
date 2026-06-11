@@ -110,3 +110,10 @@ export function issuesForNerve(nerveId: string): Issue[] {
   if (!n) return []
   return n.relatedIssues.map(id => issueById.get(id)).filter((i): i is Issue => Boolean(i))
 }
+
+// Nerves flagged on an issue (possible nerve involvement).
+export function nervesForIssue(issueId: string): Nerve[] {
+  const issue = issueById.get(issueId)
+  if (!issue) return []
+  return issue.nerves.map(id => nerveById.get(id)).filter((n): n is Nerve => Boolean(n))
+}
