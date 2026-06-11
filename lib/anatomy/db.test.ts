@@ -138,6 +138,11 @@ describe('figures integrity', () => {
   it('every figure maps to a real practice', () => {
     for (const id of FIGURE_IDS) expect(getPractice(id)).not.toBeNull()
   })
+  it('every practice has a figure', () => {
+    const figureSet = new Set(FIGURE_IDS)
+    const practices = practicesJson as Practice[]
+    for (const p of practices) expect(figureSet.has(p.id), `missing figure for practice: ${p.id}`).toBe(true)
+  })
 })
 
 describe('practices integrity', () => {

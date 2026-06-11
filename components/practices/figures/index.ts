@@ -30,6 +30,14 @@ import { ClamshellFigure } from './ClamshellFigure'
 import { SideLyingAbductionFigure } from './SideLyingAbductionFigure'
 import { AdductorRockBackFigure } from './AdductorRockBackFigure'
 import { GluteFoamRollFigure } from './GluteFoamRollFigure'
+import { StandingQuadStretchFigure } from './StandingQuadStretchFigure'
+import { StrapHamstringStretchFigure } from './StrapHamstringStretchFigure'
+import { TerminalKneeExtensionFigure } from './TerminalKneeExtensionFigure'
+import { WallSitFigure } from './WallSitFigure'
+import { WallCalfStretchFigure } from './WallCalfStretchFigure'
+import { EccentricHeelDropFigure } from './EccentricHeelDropFigure'
+import { PlantarBallRollFigure } from './PlantarBallRollFigure'
+import { ShortFootToeYogaFigure } from './ShortFootToeYogaFigure'
 
 // Practice id -> its instructional figure. FIGURE_IDS feeds the integrity test.
 export const FIGURES: Record<string, ComponentType<FigureProps>> = {
@@ -63,5 +71,13 @@ export const FIGURES: Record<string, ComponentType<FigureProps>> = {
   side_lying_abduction: SideLyingAbductionFigure,
   adductor_rock_back: AdductorRockBackFigure,
   glute_foam_roll: GluteFoamRollFigure,
+  standing_quad_stretch: StandingQuadStretchFigure,
+  strap_hamstring_stretch: StrapHamstringStretchFigure,
+  terminal_knee_extension: TerminalKneeExtensionFigure,
+  wall_sit: WallSitFigure,
+  wall_calf_stretch: WallCalfStretchFigure,
+  eccentric_heel_drop: EccentricHeelDropFigure,
+  plantar_ball_roll: PlantarBallRollFigure,
+  short_foot_toe_yoga: ShortFootToeYogaFigure,
 }
 export const FIGURE_IDS = Object.keys(FIGURES)
