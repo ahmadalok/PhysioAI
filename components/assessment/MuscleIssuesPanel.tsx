@@ -2,6 +2,7 @@
 'use client'
 
 import { getMuscle, issuesForMuscle, issuesInvolvingMuscle, coOccurringMuscles } from '@/lib/anatomy/db'
+import { SourceBadge } from './SourceBadge'
 
 interface MuscleIssuesPanelProps {
   muscleId: string | null
@@ -51,7 +52,7 @@ export function MuscleIssuesPanel({ muscleId, selectedIssueId, onSelectIssue, on
                     ? 'dark:bg-emd-accent/15 dark:border-emd-accent dark:text-emd-accent bg-clinical-surface border-clinical-accent text-clinical-accent'
                     : 'dark:bg-emd-surface dark:border-emd-accent/15 dark:text-emd-muted border-clinical-border text-clinical-muted hover:dark:border-emd-accent hover:border-clinical-accent'}`}
               >
-                {issue.name}
+                <span className="flex items-center justify-between gap-1">{issue.name}<SourceBadge source={issue.sourceType} /></span>
               </button>
             ))}
           </div>
@@ -71,7 +72,7 @@ export function MuscleIssuesPanel({ muscleId, selectedIssueId, onSelectIssue, on
                         ? 'dark:bg-emd-accent/15 dark:border-emd-accent dark:text-emd-accent bg-clinical-surface border-clinical-accent text-clinical-accent'
                         : 'dark:bg-emd-surface dark:border-emd-accent/15 dark:text-emd-muted border-clinical-border text-clinical-muted hover:dark:border-emd-accent hover:border-clinical-accent'}`}
                   >
-                    {issue.name}
+                    <span className="flex items-center justify-between gap-1">{issue.name}<SourceBadge source={issue.sourceType} /></span>
                   </button>
                 ))}
               </div>

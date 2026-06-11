@@ -3,6 +3,7 @@
 
 import { useMemo, useState } from 'react'
 import { searchIssues } from '@/lib/anatomy/db'
+import { SourceBadge } from './SourceBadge'
 
 interface LocalIssueSearchProps {
   onSelectIssue: (issueId: string) => void
@@ -35,11 +36,11 @@ export function LocalIssueSearch({ onSelectIssue }: LocalIssueSearchProps) {
               <button
                 key={issue.id}
                 onClick={() => onSelectIssue(issue.id)}
-                className="px-3 py-1.5 rounded-full text-[11px] border transition-all
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] border transition-all
                   dark:bg-emd-surface dark:border-emd-accent/25 dark:text-emd-muted dark:hover:border-emd-accent dark:hover:text-emd-accent
                   bg-white border-clinical-border text-clinical-muted hover:border-clinical-accent hover:text-clinical-accent shadow-sm"
               >
-                {issue.name}
+                {issue.name}<SourceBadge source={issue.sourceType} />
               </button>
             ))
           )}

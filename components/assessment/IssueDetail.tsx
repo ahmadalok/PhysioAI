@@ -2,6 +2,7 @@
 'use client'
 
 import { getIssue, getMuscle } from '@/lib/anatomy/db'
+import { SourceBadge } from './SourceBadge'
 
 interface IssueDetailProps {
   issueId: string | null
@@ -20,7 +21,10 @@ export function IssueDetail({ issueId, onSelectIssue, onSelectMuscle, onInvestig
   return (
     <div className="w-full max-w-xl mx-auto mt-3 flex flex-col gap-2 px-4 text-left">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[12px] font-semibold dark:text-emd-accent text-clinical-accent">{issue.name}</p>
+        <span className="flex items-center gap-1.5">
+          <p className="text-[12px] font-semibold dark:text-emd-accent text-clinical-accent">{issue.name}</p>
+          <SourceBadge source={issue.sourceType} />
+        </span>
         <button
           onClick={() => onInvestigate(issue.name)}
           className="shrink-0 px-3 py-1 rounded-full text-[10px] font-semibold border transition-all
