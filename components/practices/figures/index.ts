@@ -20,6 +20,16 @@ import { WristExtensorStretchFigure } from './WristExtensorStretchFigure'
 import { WristFlexorStretchFigure } from './WristFlexorStretchFigure'
 import { EccentricWristCurlFigure } from './EccentricWristCurlFigure'
 import { ForearmBallReleaseFigure } from './ForearmBallReleaseFigure'
+import { ChildsPoseFigure } from './ChildsPoseFigure'
+import { McGillCurlUpFigure } from './McGillCurlUpFigure'
+import { ThoracicRollerExtensionFigure } from './ThoracicRollerExtensionFigure'
+import { DiaphragmaticBreathingFigure } from './DiaphragmaticBreathingFigure'
+import { HipFlexorStretchFigure } from './HipFlexorStretchFigure'
+import { FigureFourStretchFigure } from './FigureFourStretchFigure'
+import { ClamshellFigure } from './ClamshellFigure'
+import { SideLyingAbductionFigure } from './SideLyingAbductionFigure'
+import { AdductorRockBackFigure } from './AdductorRockBackFigure'
+import { GluteFoamRollFigure } from './GluteFoamRollFigure'
 
 // Practice id -> its instructional figure. FIGURE_IDS feeds the integrity test.
 export const FIGURES: Record<string, ComponentType<FigureProps>> = {
@@ -43,5 +53,15 @@ export const FIGURES: Record<string, ComponentType<FigureProps>> = {
   wrist_flexor_stretch: WristFlexorStretchFigure,
   eccentric_wrist_curl: EccentricWristCurlFigure,
   forearm_ball_release: ForearmBallReleaseFigure,
+  childs_pose: ChildsPoseFigure,
+  mcgill_curl_up: McGillCurlUpFigure,
+  thoracic_roller_extension: ThoracicRollerExtensionFigure,
+  diaphragmatic_breathing: DiaphragmaticBreathingFigure,
+  hip_flexor_stretch: HipFlexorStretchFigure,
+  figure_four_stretch: FigureFourStretchFigure,
+  clamshell: ClamshellFigure,
+  side_lying_abduction: SideLyingAbductionFigure,
+  adductor_rock_back: AdductorRockBackFigure,
+  glute_foam_roll: GluteFoamRollFigure,
 }
 export const FIGURE_IDS = Object.keys(FIGURES)
