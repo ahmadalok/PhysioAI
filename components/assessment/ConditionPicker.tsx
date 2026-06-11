@@ -172,7 +172,7 @@ export function ConditionPicker({ region, seedDescription, onClose, onPickRegion
         </div>
 
         <p className="mt-auto text-[9px] text-center leading-snug dark:text-emd-muted/40 text-clinical-muted/40">
-          Grab the figure to move it · drag the background to rotate · scroll to zoom at your pointer · click a muscle to start
+          Hold the body to rotate · drag the background to move it · scroll to zoom at your pointer · click a muscle to start
         </p>
       </div>
     )
@@ -186,6 +186,10 @@ export function ConditionPicker({ region, seedDescription, onClose, onPickRegion
         </p>
         <button onClick={onClose} className="text-xs dark:text-emd-muted text-clinical-muted hover:opacity-70">✕</button>
       </div>
+
+      <p className="-mt-2 text-[9px] dark:text-emd-muted/60 text-clinical-muted/60">
+        Select what fits, or describe it in your own words below.
+      </p>
 
       {/* Two-step progress: where am I in the flow? */}
       <div className="flex items-center gap-3 pb-3 border-b dark:border-emd-accent/10 border-clinical-border">

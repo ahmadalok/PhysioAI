@@ -12,8 +12,8 @@ import { LayerBar } from './LayerBar'
 import { getMuscle } from '@/lib/anatomy/db'
 import type { LayerState, LayerName, DepthState, MuscleDepth, IssueHighlight } from '@/types'
 
-// Flip the left-drag/one-finger gesture between panning (grabbed the figure)
-// and rotating (grabbed empty space). OrbitControls is an external mutable
+// Flip the left-drag/one-finger gesture between rotating (grabbed the figure)
+// and panning (grabbed empty space). OrbitControls is an external mutable
 // system, so the mutation lives at module scope like RealisticBody's helpers.
 function setDragMode(controls: OrbitControlsImpl | null, mode: 'pan' | 'rotate') {
   if (!controls) return
@@ -56,11 +56,14 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
   }, [])
 
   useEffect(() => {
-    const restore = () => setDragMode(controlsRef.current, 'rotate')
+    const restore = () => setDragMode(controlsRef.current, 'pan')
+    // Background drags MOVE the figure; holding the body rotates it. Start in
+    // pan (OrbitControls defaults to rotate) and return to pan after every
+    // gesture. pointercancel covers interrupted touch gestures (OS gestures,
+    // palm rejection) that never deliver a pointerup — without it the camera
+    // would stay stuck in rotate mode.
+    restore()
     window.addEventListener('pointerup', restore)
-    // pointercancel covers interrupted touch gestures (OS gestures, palm
-    // rejection) that never deliver a pointerup — without it the camera
-    // would stay stuck in pan mode.
     window.addEventListener('pointercancel', restore)
     return () => {
       window.removeEventListener('pointerup', restore)
@@ -92,7 +95,7 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
             issueHighlight={issueHighlight}
             onHover={setHoveredId}
             onSelect={onSelectMuscle}
-            onBodyPointerDown={() => setDragMode(controlsRef.current, 'pan')}
+            onBodyPointerDown={() => setDragMode(controlsRef.current, 'rotate')}
           />
         </Suspense>
         <OrbitControls
