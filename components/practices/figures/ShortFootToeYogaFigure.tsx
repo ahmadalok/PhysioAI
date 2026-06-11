@@ -8,6 +8,9 @@ export function ShortFootToeYogaFigure(props: FigureProps) {
         .sfty-arch { animation: sfty-lift 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .sfty-arch { animation-play-state: running; }
         @keyframes sfty-lift { from { transform: rotate(0deg) translateY(0); } to { transform: rotate(-4deg) translateY(-4px); } }
+        .sfty-target { animation: sfty-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
+        .playing .sfty-target { animation-play-state: running; }
+        @keyframes sfty-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
       `}</style>
       {/* floor */}
       <line x1="14" y1="148" x2="186" y2="148" stroke="currentColor" strokeWidth="3" opacity="0.35" />
@@ -22,6 +25,10 @@ export function ShortFootToeYogaFigure(props: FigureProps) {
         <line x1="68" y1="148" x2="136" y2="148" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
         {/* arch curve hint */}
         <path d="M 68 148 Q 100 136 136 148" stroke="currentColor" strokeWidth="3" opacity="0.6" fill="none" />
+        {/* arch glow rides the lifting midfoot segment */}
+        <g className="sfty-target">
+          <ellipse cx="102" cy="146" rx="22" ry="6" fill="currentColor" opacity={0.18} stroke="none" />
+        </g>
       </g>
     </FigureFrame>
   )

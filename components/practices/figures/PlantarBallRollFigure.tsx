@@ -8,6 +8,9 @@ export function PlantarBallRollFigure(props: FigureProps) {
         .pbr-foot { animation: pbr-roll 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .pbr-foot { animation-play-state: running; }
         @keyframes pbr-roll { from { transform: translateX(0); } to { transform: translateX(10px); } }
+        .pbr-target { animation: pbr-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
+        .playing .pbr-target { animation-play-state: running; }
+        @keyframes pbr-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
       `}</style>
       {/* floor */}
       <line x1="14" y1="158" x2="186" y2="158" stroke="currentColor" strokeWidth="3" opacity="0.35" />
@@ -27,6 +30,10 @@ export function PlantarBallRollFigure(props: FigureProps) {
       {/* foot group slides over ball */}
       <g className="pbr-foot" style={{ transformOrigin: '130px 158px' }}>
         <line x1="112" y1="158" x2="138" y2="158" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        {/* sole/arch glow rides the sliding foot group */}
+        <g className="pbr-target">
+          <ellipse cx="118" cy="158" rx="12" ry="5" fill="currentColor" opacity={0.18} stroke="none" />
+        </g>
       </g>
     </FigureFrame>
   )

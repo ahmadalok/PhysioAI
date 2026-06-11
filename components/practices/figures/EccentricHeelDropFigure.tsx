@@ -8,6 +8,9 @@ export function EccentricHeelDropFigure(props: FigureProps) {
         .ehd-body { animation: ehd-lower 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .ehd-body { animation-play-state: running; }
         @keyframes ehd-lower { from { transform: translateY(0); } to { transform: translateY(10px); } }
+        .ehd-target { animation: ehd-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
+        .playing .ehd-target { animation-play-state: running; }
+        @keyframes ehd-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
       `}</style>
       {/* step edge (equipment) */}
       <line x1="30" y1="148" x2="170" y2="148" stroke="currentColor" strokeWidth="3" opacity="0.6" />
@@ -32,6 +35,11 @@ export function EccentricHeelDropFigure(props: FigureProps) {
         {/* arms out for balance */}
         <line x1="100" y1="96" x2="72" y2="108" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
         <line x1="100" y1="96" x2="128" y2="108" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        {/* calf glow rides the lowering body group — lower leg region */}
+        <g className="ehd-target">
+          <ellipse cx="88" cy="140" rx="7" ry="9" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="112" cy="140" rx="7" ry="9" fill="currentColor" opacity={0.18} stroke="none" />
+        </g>
       </g>
     </FigureFrame>
   )
