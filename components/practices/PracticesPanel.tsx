@@ -33,21 +33,20 @@ export function PracticesPanel({ issueId, onSelectMuscle }: PracticesPanelProps)
 
   if (collapsed) {
     return (
-      <div className="w-8 h-full py-3 flex flex-col items-center gap-3
-        dark:bg-emd-bg dark:border-l dark:border-emd-accent/10 bg-clinical-bg border-l border-clinical-border">
-        <button
-          onClick={() => setCollapsed(false)}
-          title="Show practices"
-          aria-label="Show practices"
-          className="p-1 rounded-md dark:text-emd-accent text-clinical-accent hover:dark:bg-emd-accent/15 hover:bg-clinical-surface transition-colors"
-        >
-          <Chevron direction="left" />
-        </button>
-        <p className="text-[9px] tracking-widest font-semibold [writing-mode:vertical-rl]
-          dark:text-emd-accent/70 text-clinical-accent/70">
+      <button
+        onClick={() => setCollapsed(false)}
+        title="Show practices"
+        aria-label="Show practices"
+        aria-expanded={false}
+        className="w-8 h-full py-3 flex flex-col items-center gap-2 transition-colors
+          dark:bg-emd-bg dark:border-l dark:border-emd-accent/10 bg-clinical-bg border-l border-clinical-border
+          hover:dark:bg-emd-surface hover:bg-clinical-surface dark:text-emd-accent text-clinical-accent"
+      >
+        <Chevron direction="left" />
+        <span className="text-[9px] tracking-widest font-semibold [writing-mode:vertical-rl]">
           PRACTICES
-        </p>
-      </div>
+        </span>
+      </button>
     )
   }
 
@@ -63,9 +62,12 @@ export function PracticesPanel({ issueId, onSelectMuscle }: PracticesPanelProps)
           onClick={() => setCollapsed(true)}
           title="Hide practices"
           aria-label="Hide practices"
-          className="p-1 rounded-md dark:text-emd-muted text-clinical-muted hover:dark:text-emd-accent hover:text-clinical-accent transition-colors"
+          aria-expanded={true}
+          className="flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-medium transition-colors
+            dark:text-emd-muted text-clinical-muted hover:dark:text-emd-accent hover:text-clinical-accent
+            hover:dark:bg-emd-surface hover:bg-clinical-surface"
         >
-          <Chevron direction="right" />
+          Hide <Chevron direction="right" />
         </button>
       </div>
 
