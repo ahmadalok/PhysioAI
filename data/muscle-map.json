@@ -205,5 +205,74 @@
   "Tibialis posterior muscle.r": "tibialis_posterior__r",
 
   "Fibularis longus muscle.l": "fibularis_longus__l",
-  "Fibularis longus muscle.r": "fibularis_longus__r"
+  "Fibularis longus muscle.r": "fibularis_longus__r",
+
+  "Superficial part of masseter.l": "masseter__l",
+  "Deep part of masseter.l": "masseter__l",
+  "Superficial part of masseter.r": "masseter__r",
+  "Deep part of masseter.r": "masseter__r",
+
+  "Temporalis muscle.l": "temporalis__l",
+  "Temporalis muscle.r": "temporalis__r",
+
+  "Longus colli muscle.l": "longus_colli__l",
+  "Longus colli muscle.r": "longus_colli__r",
+
+  "Obturator internus.l": "obturator_internus__l",
+  "Obturator internus.r": "obturator_internus__r",
+
+  "Obturator externus.l": "obturator_externus__l",
+  "Obturator externus.r": "obturator_externus__r",
+
+  "Quadratus femoris muscle.l": "quadratus_femoris__l",
+  "Quadratus femoris muscle.r": "quadratus_femoris__r",
+
+  "Superior gemellus muscle.l": "gemellus_superior__l",
+  "Superior gemellus muscle.r": "gemellus_superior__r",
+
+  "Inferior gemellus muscle.l": "gemellus_inferior__l",
+  "Inferior gemellus muscle.r": "gemellus_inferior__r",
+
+  "Adductor brevis.l": "adductor_brevis__l",
+  "Adductor brevis.r": "adductor_brevis__r",
+
+  "Popliteus muscle.l": "popliteus__l",
+  "Popliteus muscle.r": "popliteus__r",
+
+  "Plantaris muscle.l": "plantaris__l",
+  "Plantaris muscle.r": "plantaris__r",
+
+  "Coracobrachialis muscle.l": "coracobrachialis__l",
+  "Coracobrachialis muscle.r": "coracobrachialis__r",
+
+  "Superficial head of pronator teres.l": "pronator_teres__l",
+  "Deep head of pronator teres.l": "pronator_teres__l",
+  "Superficial head of pronator teres.r": "pronator_teres__r",
+  "Deep head of pronator teres.r": "pronator_teres__r",
+
+  "Supinator.l": "supinator__l",
+  "Supinator.r": "supinator__r",
+
+  "Anconeus muscle.l": "anconeus__l",
+  "Anconeus muscle.r": "anconeus__r",
+
+  "Extensor digitorum longus.l": "extensor_digitorum_longus__l",
+  "Extensor digitorum longus.r": "extensor_digitorum_longus__r",
+
+  "Extensor hallucis longus.l": "extensor_hallucis_longus__l",
+  "Extensor hallucis longus.r": "extensor_hallucis_longus__r",
+
+  "Flexor digitorum longus.l": "flexor_digitorum_longus__l",
+  "Flexor digitorum longus.r": "flexor_digitorum_longus__r",
+
+  "Flexor hallucis longus.l": "flexor_hallucis_longus__l",
+  "Flexor hallucis longus.r": "flexor_hallucis_longus__r",
+
+  "Fibularis brevis muscle.l": "fibularis_brevis__l",
+  "Fibularis brevis muscle.r": "fibularis_brevis__r",
+
+  "Abductor hallucis.l": "abductor_hallucis__l",
+  "Abductor hallucis.r": "abductor_hallucis__r",
+
+  "Diaphragm": "diaphragm"
 }
