@@ -1,7 +1,7 @@
 // components/assessment/IssueDetail.tsx
 'use client'
 
-import { getIssue, getMuscle } from '@/lib/anatomy/db'
+import { getIssue, getMuscle, nervesForIssue } from '@/lib/anatomy/db'
 import { SourceBadge } from './SourceBadge'
 
 interface IssueDetailProps {
@@ -59,6 +59,22 @@ export function IssueDetail({ issueId, onSelectIssue, onSelectMuscle, onInvestig
           </ul>
         </div>
       )}
+
+      {(() => {
+        const nerves = nervesForIssue(issue.id)
+        if (nerves.length === 0) return null
+        return (
+          <div className="flex flex-col gap-1.5">
+            <p className="text-[9px] tracking-widest font-semibold text-violet-700 dark:text-violet-400">POSSIBLE NERVE INVOLVEMENT</p>
+            {nerves.map(n => (
+              <div key={n.id}>
+                <p className="text-[11px] font-semibold text-violet-700 dark:text-violet-400">{n.name}</p>
+                <p className="text-[10px] leading-relaxed dark:text-emd-muted/80 text-clinical-muted/80">{n.whenIrritated}</p>
+              </div>
+            ))}
+          </div>
+        )
+      })()}
 
       <div>
         <p className="text-[9px] tracking-widest font-semibold dark:text-emd-muted/50 text-clinical-muted/50">RECOVERY OUTLOOK</p>
