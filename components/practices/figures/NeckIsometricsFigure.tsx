@@ -14,7 +14,7 @@ export function NeckIsometricsFigure(props: FigureProps) {
         }
         .ni-target { animation: ni-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .ni-target { animation-play-state: running; }
-        @keyframes ni-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes ni-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .ni-second { animation: ni-tremble 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .ni-second { animation-play-state: running; }
         @keyframes ni-tremble {
@@ -27,36 +27,36 @@ export function NeckIsometricsFigure(props: FigureProps) {
         @keyframes ni-dash { to { stroke-dashoffset: -16; } }
       `}</style>
       {/* torso */}
-      <line x1="100" y1="130" x2="100" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="100" y1="130" x2="100" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* legs — non-working, de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="100" y1="172" x2="86" y2="196" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <line x1="100" y1="172" x2="114" y2="196" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="100" y1="172" x2="86" y2="196" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+        <line x1="100" y1="172" x2="114" y2="196" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
       </g>
       {/* shoulders */}
-      <line x1="76" y1="134" x2="124" y2="134" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="76" y1="134" x2="124" y2="134" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* resting left arm — non-working, de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="76" y1="134" x2="70" y2="168" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="76" y1="134" x2="70" y2="168" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* hand */}
-        <circle cx="70" cy="168" r="3" fill="currentColor" opacity={0.45} />
+        <circle cx="70" cy="168" r="3" fill="currentColor" opacity={0.3} />
       </g>
       {/* short neck line */}
-      <line x1="100" y1="130" x2="100" y2="118" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="100" y1="130" x2="100" y2="118" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* front + side of neck glow — anchored to static neck */}
       <g className="ni-target">
-        <ellipse cx="100" cy="122" rx="8" ry="6" fill="currentColor" opacity={0.18} stroke="none" />
-        <ellipse cx="107" cy="120" rx="7" ry="5" fill="currentColor" opacity={0.18} stroke="none" />
+        <ellipse cx="100" cy="122" rx="9.6" ry="7.2" fill="#e11d48" opacity={0.8} stroke="none" />
+        <ellipse cx="107" cy="120" rx="8.4" ry="6" fill="#e11d48" opacity={0.8} stroke="none" />
       </g>
       {/* head stays still (not animated) */}
-      <circle cx="100" cy="107" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+      <circle cx="100" cy="107" r="9" fill="currentColor" opacity={0.3} />
       {/* right arm raised, palm pressing forehead — animates the push */}
       <g className="ni-arm" style={{ transformOrigin: '124px 134px' }}>
-        <line x1="124" y1="134" x2="116" y2="110" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="124" y1="134" x2="116" y2="110" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* palm flat against forehead */}
         <line x1="112" y1="108" x2="120" y2="108" stroke="currentColor" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
         {/* hand circle */}
-        <circle cx="116" cy="110" r="3" fill="currentColor" />
+        <circle cx="116" cy="110" r="3" fill="currentColor" opacity={0.3} />
       </g>
       {/* secondary: upper arm steadies / micro-tremble */}
       <g className="ni-second" style={{ transformOrigin: '124px 134px' }}>

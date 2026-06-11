@@ -14,7 +14,7 @@ export function PendulumSwingFigure(props: FigureProps) {
         }
         .ps-target { animation: ps-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .ps-target { animation-play-state: running; }
-        @keyframes ps-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes ps-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .ps-second { animation: ps-sway 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .ps-second { animation-play-state: running; }
         @keyframes ps-sway {
@@ -34,34 +34,34 @@ export function PendulumSwingFigure(props: FigureProps) {
       <ellipse cx="130" cy="189" rx="36" ry="3" fill="currentColor" opacity={0.08} />
       {/* torso bent horizontal — sways subtly */}
       <g className="ps-second" style={{ transformOrigin: '95px 115px' }}>
-        <line x1="60" y1="110" x2="130" y2="120" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="60" y1="110" x2="130" y2="120" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* neck + head (side) */}
-        <line x1="60" y1="110" x2="48" y2="102" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="40" cy="94" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+        <line x1="60" y1="110" x2="48" y2="102" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <circle cx="40" cy="94" r="9" fill="currentColor" opacity={0.3} />
       </g>
       {/* legs — non-working, de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="130" y1="120" x2="118" y2="188" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <line x1="130" y1="120" x2="142" y2="188" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="130" y1="120" x2="118" y2="188" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+        <line x1="130" y1="120" x2="142" y2="188" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* foot lines */}
-        <line x1="118" y1="188" x2="108" y2="190" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-        <line x1="142" y1="188" x2="152" y2="190" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="118" y1="188" x2="108" y2="190" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+        <line x1="142" y1="188" x2="152" y2="190" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
       </g>
       {/* supporting arm on table — non-working, de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="60" y1="110" x2="38" y2="110" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="60" y1="110" x2="38" y2="110" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* hand on table */}
-        <circle cx="38" cy="110" r="3" fill="currentColor" opacity={0.45} />
+        <circle cx="38" cy="110" r="3" fill="currentColor" opacity={0.3} />
       </g>
       {/* shoulder joint glow — static, at the hanging arm's pivot point */}
       <g className="ps-target">
-        <ellipse cx="110" cy="118" rx="10" ry="10" fill="currentColor" opacity={0.18} stroke="none" />
+        <ellipse cx="110" cy="118" rx="12" ry="12" fill="#e11d48" opacity={0.8} stroke="none" />
       </g>
       {/* hanging arm swings around shoulder */}
       <g className="ps-arm" style={{ transformOrigin: '110px 118px' }}>
-        <line x1="110" y1="118" x2="110" y2="158" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="110" y1="118" x2="110" y2="158" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* hand circle at bottom */}
-        <circle cx="110" cy="158" r="3" fill="currentColor" />
+        <circle cx="110" cy="158" r="3" fill="currentColor" opacity={0.3} />
       </g>
       {/* direction arc under the hanging hand */}
       <path

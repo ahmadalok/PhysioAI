@@ -14,7 +14,7 @@ export function ForearmBallReleaseFigure(props: FigureProps) {
         }
         .fbr-target { animation: fbr-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .fbr-target { animation-play-state: running; }
-        @keyframes fbr-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes fbr-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .fbr-second { animation: fbr-flex 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .fbr-second { animation-play-state: running; }
         @keyframes fbr-flex {
@@ -32,12 +32,12 @@ export function ForearmBallReleaseFigure(props: FigureProps) {
       <circle cx="100" cy="130" r="8" stroke="currentColor" strokeWidth="3" fill="none" opacity="0.6" />
       {/* forearm group slides over the ball — muscle belly glow rides the sliding forearm */}
       <g className="fbr-forearm" style={{ transformOrigin: '100px 126px' }}>
-        <line x1="60" y1="126" x2="140" y2="126" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="60" y1="126" x2="140" y2="126" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* hand circles at each end */}
-        <circle cx="60" cy="126" r="3" fill="currentColor" />
-        <circle cx="140" cy="126" r="3" fill="currentColor" />
+        <circle cx="60" cy="126" r="3" fill="currentColor" opacity={0.3} />
+        <circle cx="140" cy="126" r="3" fill="currentColor" opacity={0.3} />
         <g className="fbr-target">
-          <ellipse cx="100" cy="126" rx="22" ry="7" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="100" cy="126" rx="26.4" ry="8.4" fill="#e11d48" opacity={0.8} stroke="none" />
         </g>
       </g>
       {/* fingers flex subtly (secondary) near the end of the forearm */}
