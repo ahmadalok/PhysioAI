@@ -70,7 +70,7 @@ export default function HomePage() {
       </div>
 
       {/* PRACTICES: practice cards + animated modal for the selected issue */}
-      <PracticesPanel issueId={selectedIssueId} />
+      <PracticesPanel issueId={selectedIssueId} onSelectMuscle={handleSelectMuscle} />
 
       {/* RIGHT: clicked-muscle issues from the local DB */}
       <MuscleIssuesPanel

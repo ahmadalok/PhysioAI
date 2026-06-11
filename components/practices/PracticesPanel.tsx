@@ -6,9 +6,10 @@ import { PracticeModal } from '@/components/practices/PracticeModal'
 
 interface PracticesPanelProps {
   issueId: string | null
+  onSelectMuscle: (id: string) => void
 }
 
-export function PracticesPanel({ issueId }: PracticesPanelProps) {
+export function PracticesPanel({ issueId, onSelectMuscle }: PracticesPanelProps) {
   const [openId, setOpenId] = useState<string | null>(null)
 
   const issue = issueId ? getIssue(issueId) : null
@@ -69,7 +70,7 @@ export function PracticesPanel({ issueId }: PracticesPanelProps) {
       </p>
 
       {openId && (
-        <PracticeModal practiceId={openId} onClose={() => setOpenId(null)} />
+        <PracticeModal practiceId={openId} onClose={() => setOpenId(null)} onSelectMuscle={onSelectMuscle} />
       )}
     </div>
   )

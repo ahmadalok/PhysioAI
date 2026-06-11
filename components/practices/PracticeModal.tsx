@@ -1,14 +1,15 @@
 'use client'
 import { useEffect } from 'react'
-import { getPractice } from '@/lib/anatomy/db'
+import { getPractice, getMuscle } from '@/lib/anatomy/db'
 import { FIGURES } from '@/components/practices/figures/index'
 
 interface PracticeModalProps {
   practiceId: string
   onClose: () => void
+  onSelectMuscle: (id: string) => void
 }
 
-export function PracticeModal({ practiceId, onClose }: PracticeModalProps) {
+export function PracticeModal({ practiceId, onClose, onSelectMuscle }: PracticeModalProps) {
   const practice = getPractice(practiceId)
 
   useEffect(() => {
@@ -69,6 +70,59 @@ export function PracticeModal({ practiceId, onClose }: PracticeModalProps) {
             <li key={i}>{step}</li>
           ))}
         </ol>
+
+        {/* Targets */}
+        {practice.targets.length > 0 && (
+          <div>
+            <p className="text-[9px] tracking-widest font-semibold dark:text-emd-accent/80 text-clinical-accent/80 mb-1">TARGETS</p>
+            <div className="flex flex-wrap gap-1">
+              {practice.targets.map(id => {
+                const muscle = getMuscle(id)
+                if (!muscle) return null
+                return (
+                  <button
+                    key={id}
+                    onClick={() => { onSelectMuscle(id); onClose() }}
+                    className="px-2 py-1 rounded-full text-[9px] border transition-colors
+                      bg-amber-400/10 border-amber-500/40 text-amber-700 hover:border-amber-500
+                      dark:bg-amber-400/10 dark:border-amber-500/40 dark:text-amber-400 dark:hover:border-amber-400"
+                  >
+                    {muscle.name}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Easier / Harder */}
+        <div className="flex flex-col gap-0.5">
+          <p className="text-[9px] tracking-widest font-semibold dark:text-emd-accent/80 text-clinical-accent/80 mb-0.5">EASIER / HARDER</p>
+          <p className="text-[10px] dark:text-emd-muted/80 text-clinical-muted/80">
+            <span className="font-semibold">Easier: </span>{practice.regression}
+          </p>
+          <p className="text-[10px] dark:text-emd-muted/80 text-clinical-muted/80">
+            <span className="font-semibold">Harder: </span>{practice.progression}
+          </p>
+        </div>
+
+        {/* Common Mistakes */}
+        {practice.mistakes.length > 0 && (
+          <div>
+            <p className="text-[9px] tracking-widest font-semibold dark:text-emd-accent/80 text-clinical-accent/80">COMMON MISTAKES</p>
+            <ul className="list-disc list-inside text-[10px] dark:text-emd-muted/80 text-clinical-muted/80">
+              {practice.mistakes.map((m, i) => <li key={i}>{m}</li>)}
+            </ul>
+          </div>
+        )}
+
+        {/* Breathing */}
+        {practice.breathing && (
+          <div>
+            <p className="text-[9px] tracking-widest font-semibold dark:text-emd-accent/80 text-clinical-accent/80">BREATHING</p>
+            <p className="text-[10px] dark:text-emd-accent text-clinical-accent">{practice.breathing}</p>
+          </div>
+        )}
 
         {/* Tools */}
         {practice.tools.length > 0 && (
