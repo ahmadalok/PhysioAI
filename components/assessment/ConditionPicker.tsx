@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { GoalSelector } from './GoalSelector'
+import { DidYouKnowCard } from '@/components/facts/DidYouKnowCard'
 import type { BodyRegion, Goal } from '@/types'
 
 const REGION_CONDITIONS: Record<string, string[]> = {
@@ -171,6 +172,7 @@ export function ConditionPicker({ region, seedDescription, onClose, onPickRegion
           </div>
         </div>
 
+        <DidYouKnowCard className="mt-2" />
         <p className="mt-auto text-[9px] text-center leading-snug dark:text-emd-muted/40 text-clinical-muted/40">
           Hold the body to rotate · drag the background to move it · scroll to zoom at your pointer · click a muscle to start
         </p>
@@ -236,6 +238,7 @@ export function ConditionPicker({ region, seedDescription, onClose, onPickRegion
 
       <GoalSelector value={goal} onChange={setGoal} />
 
+      <DidYouKnowCard />
       <div className="mt-auto flex flex-col gap-1.5">
         <button
           disabled={!canGenerate || isPending}
