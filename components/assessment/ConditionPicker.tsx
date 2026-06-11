@@ -155,12 +155,12 @@ export function ConditionPicker({ region, seedDescription, onClose }: ConditionP
 
       <p className="text-[9px] dark:text-emd-muted/60 text-clinical-muted/60">Select condition or goal</p>
 
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-wrap gap-1.5">
         {conditions.map(c => (
           <button
             key={c}
             onClick={() => { setSelectedCondition(c); setFreeText('') }}
-            className={`px-2.5 py-2 rounded-lg text-left text-[10px] border transition-colors
+            className={`px-2.5 py-1.5 rounded-full text-[10px] border transition-colors
               ${selectedCondition === c
                 ? 'dark:bg-emd-accent/15 dark:border-emd-accent dark:text-emd-accent bg-clinical-surface border-clinical-accent text-clinical-accent'
                 : 'dark:bg-emd-surface dark:border-emd-accent/15 dark:text-emd-muted border-clinical-border text-clinical-muted'
