@@ -7,6 +7,7 @@ import { LocalIssueSearch } from '@/components/assessment/LocalIssueSearch'
 import { IssueDetail } from '@/components/assessment/IssueDetail'
 import { useBodyViewer } from '@/hooks/useBodyViewer'
 import { getMuscle, getIssue, primaryMusclesForIssue } from '@/lib/anatomy/db'
+import { PracticesPanel } from '@/components/practices/PracticesPanel'
 
 export default function HomePage() {
   const { layers, toggleLayer, depth, toggleDepth } = useBodyViewer()
@@ -67,6 +68,9 @@ export default function HomePage() {
           />
         </div>
       </div>
+
+      {/* PRACTICES: practice cards + animated modal for the selected issue */}
+      <PracticesPanel issueId={selectedIssueId} />
 
       {/* RIGHT: clicked-muscle issues from the local DB */}
       <MuscleIssuesPanel
