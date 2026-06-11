@@ -4,11 +4,22 @@
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import { Suspense, useEffect, useRef, useState } from 'react'
+import * as THREE from 'three'
+import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import { RealisticBody } from './RealisticBody'
 import { HoverTooltip } from './HoverTooltip'
 import { LayerBar } from './LayerBar'
 import { getMuscle } from '@/lib/anatomy/db'
 import type { LayerState, LayerName, DepthState, MuscleDepth, IssueHighlight } from '@/types'
+
+// Flip the left-drag/one-finger gesture between panning (grabbed the figure)
+// and rotating (grabbed empty space). OrbitControls is an external mutable
+// system, so the mutation lives at module scope like RealisticBody's helpers.
+function setDragMode(controls: OrbitControlsImpl | null, mode: 'pan' | 'rotate') {
+  if (!controls) return
+  controls.mouseButtons.LEFT = mode === 'pan' ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE
+  controls.touches.ONE = mode === 'pan' ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE
+}
 
 interface BodySceneProps {
   layers: LayerState
@@ -23,6 +34,7 @@ interface BodySceneProps {
 export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectMuscle, onToggleLayer, onToggleDepth }: BodySceneProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
+  const controlsRef = useRef<OrbitControlsImpl>(null)
 
   const hovered = hoveredId ? getMuscle(hoveredId) : null
 
@@ -41,6 +53,12 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
     const ro = new ResizeObserver(nudge)
     ro.observe(el)
     return () => { clearTimeout(t1); clearTimeout(t2); ro.disconnect() }
+  }, [])
+
+  useEffect(() => {
+    const restore = () => setDragMode(controlsRef.current, 'rotate')
+    window.addEventListener('pointerup', restore)
+    return () => window.removeEventListener('pointerup', restore)
   }, [])
 
   return (
@@ -67,9 +85,11 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
             issueHighlight={issueHighlight}
             onHover={setHoveredId}
             onSelect={onSelectMuscle}
+            onBodyPointerDown={() => setDragMode(controlsRef.current, 'pan')}
           />
         </Suspense>
         <OrbitControls
+          ref={controlsRef}
           target={[0, 0, 0]}
           enablePan
           screenSpacePanning

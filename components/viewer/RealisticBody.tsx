@@ -127,6 +127,7 @@ interface RealisticBodyProps {
   issueHighlight: IssueHighlight | null
   onHover: (id: string | null) => void
   onSelect: (id: string) => void
+  onBodyPointerDown?: () => void
 }
 
 function Layer({ file, visible }: { file: string; visible: boolean }) {
@@ -135,7 +136,7 @@ function Layer({ file, visible }: { file: string; visible: boolean }) {
   return <primitive object={obj} visible={visible} />
 }
 
-export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighlight, onHover, onSelect }: RealisticBodyProps) {
+export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighlight, onHover, onSelect, onBodyPointerDown }: RealisticBodyProps) {
   const skeleton = useGLTF(LAYER_FILES.skeleton)
   const muscles = useGLTF(LAYER_FILES.muscles)
   const hoverRef = useRef<string | null>(null)
@@ -229,6 +230,7 @@ export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighl
       <primitive
         object={muscleObj}
         visible={layers.muscles}
+        onPointerDown={onBodyPointerDown}
         onPointerMove={handleMove}
         onPointerOut={handleOut}
         onClick={handleClick}

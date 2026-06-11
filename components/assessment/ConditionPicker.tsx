@@ -138,7 +138,7 @@ export function ConditionPicker({ region, seedDescription, onClose }: ConditionP
         </div>
 
         <p className="mt-auto text-[9px] text-center leading-snug dark:text-emd-muted/40 text-clinical-muted/40">
-          Rotate by dragging · scroll to zoom at your pointer · right-drag to pan · click a muscle to start
+          Grab the figure to move it · drag the background to rotate · scroll to zoom at your pointer · click a muscle to start
         </p>
       </div>
     )
