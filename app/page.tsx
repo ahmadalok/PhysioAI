@@ -27,6 +27,14 @@ export default function HomePage() {
   const handleSelectIssue = (id: string) => setSelectedIssueId(id)
   const handleInvestigate = (seedText: string) => setGeminiSeed(seedText)
 
+  // A region pick from the AI search or the popular-area buttons must win over
+  // any previously selected muscle, so clear the muscle selection (a muscle's
+  // region otherwise takes precedence in selectedRegion below).
+  const handlePickRegion = (region: BodyRegion) => {
+    setSelectedMuscleId(null)
+    setRegionOverride(region)
+  }
+
   // The left program generator still needs a coarse region; derive it from the
   // selected muscle, falling back to a popular-area pick.
   const selectedRegion = selectedMuscleId
@@ -49,7 +57,7 @@ export default function HomePage() {
         region={selectedRegion}
         seedDescription={geminiSeed}
         onClose={() => { setSelectedMuscleId(null); setSelectedIssueId(null); setRegionOverride(null) }}
-        onPickRegion={setRegionOverride}
+        onPickRegion={handlePickRegion}
       />
 
       {/* CENTER: 3D figure, local-DB search, then issue detail */}
@@ -68,7 +76,7 @@ export default function HomePage() {
         <div className="shrink-0 max-h-[40%] overflow-y-auto py-4 border-t dark:border-emd-accent/10 border-clinical-border
           dark:bg-emd-bg bg-clinical-bg">
           <LocalIssueSearch onSelectIssue={handleSelectIssue} />
-          <AiIssueSearch onPickRegion={setRegionOverride} onSeedDescription={setGeminiSeed} />
+          <AiIssueSearch onPickRegion={handlePickRegion} onSeedDescription={setGeminiSeed} />
           <IssueDetail
             issueId={selectedIssueId}
             onSelectIssue={handleSelectIssue}
