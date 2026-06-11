@@ -165,6 +165,11 @@ export interface Practice {
   tools: string[]       // [] = no equipment, e.g. ["resistance band"]
   steps: string[]       // 3-5 short instruction steps
   dosage: string        // e.g. "3 x 30 s each side"
+  targets: string[]     // Muscle.id values mainly worked (>=1, resolvable)
+  progression: string   // one sentence: how to make it harder
+  regression: string    // one sentence: how to make it easier
+  mistakes: string[]    // 1-3 common mistakes
+  breathing: string     // one breathing cue
   cautions: string[]    // may be empty
 }
 

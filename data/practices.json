@@ -11,6 +11,11 @@
       "Release slowly and return to the starting position."
     ],
     "dosage": "3 x 10, daily",
+    "targets": ["longus_colli", "sternocleidomastoid"],
+    "progression": "Add a small resistance band looped around your head to resist the retraction.",
+    "regression": "Perform lying on your back to let gravity assist the movement.",
+    "mistakes": ["Tilting the chin down instead of drawing it straight back", "Tensing the shoulders during the movement"],
+    "breathing": "Exhale as you draw the chin back, inhale as you release.",
     "cautions": ["Stop if you feel sharp pain or dizziness."]
   },
   {
@@ -25,6 +30,11 @@
       "Return to centre and repeat on the other side."
     ],
     "dosage": "3 x 30 s each side",
+    "targets": ["upper_trapezius", "levator_scapulae"],
+    "progression": "Add gentle overpressure with your fingertips on the temporal bone while increasing the side-bend range.",
+    "regression": "Perform standing and allow the head to drop naturally without using your hand.",
+    "mistakes": ["Letting the anchored shoulder shrug up", "Rotating the neck during the side bend"],
+    "breathing": "Breathe slowly and steadily throughout the hold, relaxing deeper with each exhale.",
     "cautions": ["Use only gentle hand pressure; stop if you feel any sharp or radiating pain."]
   },
   {
@@ -39,6 +49,11 @@
       "Hold and breathe; keep the anchored shoulder down throughout."
     ],
     "dosage": "3 x 30 s each side",
+    "targets": ["levator_scapulae", "upper_trapezius"],
+    "progression": "Add gentle downward pressure through the crown of your head with your guiding hand to deepen the stretch.",
+    "regression": "Perform the rotation and side-bend without using your hand to guide the head.",
+    "mistakes": ["Allowing the anchored shoulder to rise", "Applying excessive force with the guiding hand"],
+    "breathing": "Inhale to prepare, then exhale and relax the neck muscles deeper into the stretch.",
     "cautions": ["Stop if pain radiates down the arm."]
   },
   {
@@ -53,6 +68,11 @@
       "Finish by placing the tongue on the roof of the mouth and letting the jaw hang heavy for 30 seconds."
     ],
     "dosage": "2 x 60 s each side",
+    "targets": ["masseter", "temporalis"],
+    "progression": "Use a massage ball against the cheek wall to apply more targeted and sustained pressure.",
+    "regression": "Apply only the lightest fingertip contact and focus on slow jaw opening without the circular motion.",
+    "mistakes": ["Applying too much pressure causing more tension", "Clenching the jaw while trying to massage it"],
+    "breathing": "Breathe slowly through the nose and let the jaw drop open on each exhale.",
     "cautions": []
   },
   {
@@ -67,6 +87,11 @@
       "Repeat in each direction: sideways, forward, and backward."
     ],
     "dosage": "3 x 5 holds per direction, daily",
+    "targets": ["sternocleidomastoid", "splenius", "upper_trapezius"],
+    "progression": "Increase the hold duration to ten seconds per contraction or add a second set.",
+    "regression": "Reduce the contraction intensity to about 30 percent effort and hold for only three seconds.",
+    "mistakes": ["Holding the breath during the contraction", "Allowing the head to actually move against the hand"],
+    "breathing": "Breathe normally throughout each five-second hold.",
     "cautions": ["Keep the effort light; stop if you feel sharp pain or dizziness."]
   },
   {
@@ -81,6 +106,11 @@
       "Return slowly to the start with control."
     ],
     "dosage": "3 x 12-15, daily",
+    "targets": ["middle_trapezius", "rhomboids", "deltoid"],
+    "progression": "Use a heavier band or add a one-second pause at full retraction.",
+    "regression": "Use a lighter band or loop a towel to reduce resistance.",
+    "mistakes": ["Shrugging the shoulders toward the ears", "Bending the elbows during the pull"],
+    "breathing": "Exhale as you pull the band apart, inhale as you return to the start.",
     "cautions": ["Keep shoulders away from the ears; stop if you feel sharp pain."]
   },
   {
@@ -95,6 +125,11 @@
       "Slide back down with control and repeat."
     ],
     "dosage": "3 x 10, daily",
+    "targets": ["lower_trapezius", "serratus_anterior", "deltoid"],
+    "progression": "Add a resistance band looped around your wrists to challenge the shoulder external rotators throughout the slide.",
+    "regression": "Reduce the range of the slide to only the level where contact with the wall can be maintained.",
+    "mistakes": ["Arching the lower back away from the wall", "Losing elbow or hand contact with the wall"],
+    "breathing": "Exhale as you slide the arms up, inhale as you lower them back down.",
     "cautions": ["Only go as high as you can while keeping contact with the wall."]
   },
   {
@@ -109,6 +144,11 @@
       "Alternate between these two positions slowly and with control."
     ],
     "dosage": "3 x 12, daily",
+    "targets": ["serratus_anterior", "rhomboids", "middle_trapezius"],
+    "progression": "Perform on an unstable surface such as a balance board to increase demand on scapular stabilisers.",
+    "regression": "Perform from a kneeling push-up position to reduce load.",
+    "mistakes": ["Bending the elbows during the movement", "Moving too fast without controlling both phases"],
+    "breathing": "Exhale as you push the floor away and spread the blades, inhale as you let them pinch.",
     "cautions": []
   },
   {
@@ -123,6 +163,11 @@
       "Keep your shoulder away from your ear throughout the movement."
     ],
     "dosage": "3 x 15 each side",
+    "targets": ["infraspinatus", "teres_minor"],
+    "progression": "Perform with the arm abducted to 90 degrees rather than at the side to increase shoulder stabiliser demand.",
+    "regression": "Use a lighter band and reduce the range of rotation if pain is present.",
+    "mistakes": ["Allowing the elbow to drift away from the side", "Shrugging the shoulder during the rotation"],
+    "breathing": "Exhale as you rotate outward, inhale as you return to the starting position.",
     "cautions": ["Stop if you feel pain deep in the shoulder joint."]
   },
   {
@@ -137,6 +182,11 @@
       "Return to start and repeat."
     ],
     "dosage": "3 x 30 s",
+    "targets": ["pectoralis_major", "pectoralis_minor"],
+    "progression": "Raise the forearm position higher on the door frame to target more of the upper pectoralis fibres.",
+    "regression": "Reduce the lean-forward distance to achieve a comfortable stretch without any pinching.",
+    "mistakes": ["Overextending the lumbar spine while leaning forward", "Dropping the chin or jutting the head forward"],
+    "breathing": "Inhale to prepare, then exhale and gently increase the lean to deepen the stretch.",
     "cautions": ["Avoid if you have shoulder instability; stop if you feel pain in the front of the shoulder."]
   },
   {
@@ -151,6 +201,11 @@
       "Keep the shoulder muscles as relaxed as possible and gradually increase the circle size only if pain-free."
     ],
     "dosage": "2 x 60 s each direction",
+    "targets": ["deltoid", "supraspinatus"],
+    "progression": "Increase the circle diameter gradually and add gentle figure-of-eight patterns.",
+    "regression": "Reduce the circle to a minimal sway of the wrist rather than the whole arm.",
+    "mistakes": ["Actively swinging the arm with muscle effort instead of body momentum", "Tensing the shoulder during the movement"],
+    "breathing": "Breathe slowly and steadily, letting the shoulder relax completely with each exhale.",
     "cautions": ["Stop if you feel sharp or worsening pain."]
   },
   {
@@ -165,6 +220,11 @@
       "Release and repeat."
     ],
     "dosage": "3 x 30 s each side",
+    "targets": ["infraspinatus", "teres_minor"],
+    "progression": "Increase the gentle overpressure very slightly with each set if there is no pain.",
+    "regression": "Reduce the overpressure and allow the forearm to lower only to the point of mild tension.",
+    "mistakes": ["Applying too much force and causing sharp pain", "Allowing the top shoulder to roll forward"],
+    "breathing": "Exhale slowly as you apply the overpressure, inhale as you release.",
     "cautions": ["Stop if you feel sharp pain or pinching; this stretch may not suit everyone."]
   },
   {
@@ -179,6 +239,11 @@
       "Release slowly and repeat on the other side."
     ],
     "dosage": "3 x 30 s each side",
+    "targets": ["wrist_extensors", "brachioradialis"],
+    "progression": "Add gentle neural mobilisation by turning your head away from the stretched arm while holding.",
+    "regression": "Allow a slight elbow bend to reduce the stretch intensity.",
+    "mistakes": ["Bending the elbow during the stretch", "Pulling too aggressively at the wrist"],
+    "breathing": "Breathe steadily; exhale and relax the forearm muscles with each breath out.",
     "cautions": ["Apply gentle pressure only; stop if you feel sharp pain or numbness."]
   },
   {
@@ -193,6 +258,11 @@
       "Release slowly and repeat on the other side."
     ],
     "dosage": "3 x 30 s each side",
+    "targets": ["wrist_flexors", "pronator_teres"],
+    "progression": "Add gentle neural tension by tilting your head away from the stretched arm while holding.",
+    "regression": "Allow a slight elbow bend to reduce the intensity of the stretch.",
+    "mistakes": ["Bending the elbow to reduce discomfort rather than reducing wrist angle", "Applying sudden forceful pressure"],
+    "breathing": "Exhale and relax the forearm as you gently increase the wrist extension.",
     "cautions": ["Stop if you feel tingling or sharp pain."]
   },
   {
@@ -207,6 +277,11 @@
       "The lowering phase is the key part; the upward phase is assisted."
     ],
     "dosage": "3 x 10-15, daily",
+    "targets": ["wrist_flexors", "pronator_teres"],
+    "progression": "Gradually increase the dumbbell weight by half a kilogram when three sets become pain-free.",
+    "regression": "Use only the weight of the hand with no dumbbell and focus on a slow five-second lowering.",
+    "mistakes": ["Rushing the lowering phase instead of controlling it over four seconds", "Using a weight that causes sharp pain"],
+    "breathing": "Exhale slowly during the controlled lowering phase.",
     "cautions": ["Start with a very light weight; stop if you feel sharp pain at the elbow or wrist."]
   },
   {
@@ -221,6 +296,11 @@
       "Flip the forearm over and repeat on the underside."
     ],
     "dosage": "2 x 90 s each side",
+    "targets": ["wrist_extensors", "wrist_flexors"],
+    "progression": "Use a harder ball such as a lacrosse ball and apply slightly more body weight through the arm.",
+    "regression": "Use a soft foam ball and apply minimal body weight to keep pressure comfortable.",
+    "mistakes": ["Rolling over bony prominences near the elbow", "Moving too quickly over tender spots"],
+    "breathing": "Breathe slowly and deeply; inhale to prepare, exhale as you sink into the tender spot.",
     "cautions": []
   },
   {
@@ -235,6 +315,11 @@
       "Move slowly between the two positions, letting your breath guide the rhythm."
     ],
     "dosage": "2 x 10 cycles, daily",
+    "targets": ["erector_spinae", "rectus_abdominis", "transversus_abdominis"],
+    "progression": "Add a brief two-second hold at each end position to challenge spinal control.",
+    "regression": "Reduce the range of movement and focus only on the lumbar segment if thoracic stiffness limits the full motion.",
+    "mistakes": ["Moving too quickly and losing the breath connection", "Extending or flexing only the neck rather than the whole spine"],
+    "breathing": "Inhale into the cow extension, exhale into the cat flexion — let the breath drive each phase.",
     "cautions": []
   },
   {
@@ -249,6 +334,11 @@
       "Hold and breathe deeply, letting tension release with each exhale."
     ],
     "dosage": "2 x 60 s",
+    "targets": ["erector_spinae", "quadratus_lumborum", "latissimus_dorsi"],
+    "progression": "Walk the hands to one side to add a lateral stretch targeting the opposite quadratus lumborum.",
+    "regression": "Place a pillow between your thighs and calves to reduce hip and knee compression.",
+    "mistakes": ["Holding the breath instead of breathing deeply into the lower back", "Sitting the hips too high off the heels"],
+    "breathing": "Inhale slowly through the nose, filling the lower back, and exhale fully to deepen the release.",
     "cautions": ["Use a folded blanket under the knees if needed; skip if you have knee pain."]
   },
   {
@@ -263,6 +353,11 @@
       "Return with control and repeat on the opposite side."
     ],
     "dosage": "3 x 10 each side, daily",
+    "targets": ["erector_spinae", "gluteus_maximus", "transversus_abdominis"],
+    "progression": "Add a resistance band looped around the wrist and opposite ankle to increase the stabilisation challenge.",
+    "regression": "Extend only the leg or only the arm at a time rather than the diagonal pairing.",
+    "mistakes": ["Rotating the pelvis as the limbs extend", "Lifting the arm or leg higher than spine level"],
+    "breathing": "Exhale as you extend the arm and leg, breathe steadily during the hold, inhale as you return.",
     "cautions": ["Keep movements slow and controlled; stop if you feel sharp lower back pain."]
   },
   {
@@ -277,6 +372,11 @@
       "Return to start and repeat on the opposite side."
     ],
     "dosage": "3 x 8 each side, daily",
+    "targets": ["transversus_abdominis", "rectus_abdominis", "erector_spinae"],
+    "progression": "Hold a light dumbbell in each hand to increase the lever arm and core demand.",
+    "regression": "Lower only one limb at a time rather than using the diagonal pairing.",
+    "mistakes": ["Allowing the lower back to lift off the floor", "Moving the limbs too quickly without control"],
+    "breathing": "Exhale fully before lowering the limbs, then breathe steadily as you hold the lowered position.",
     "cautions": ["If your lower back lifts off the floor, reduce the range of movement."]
   },
   {
@@ -291,6 +391,11 @@
       "Lower slowly back to the floor and repeat."
     ],
     "dosage": "3 x 12-15, daily",
+    "targets": ["gluteus_maximus", "erector_spinae", "transversus_abdominis"],
+    "progression": "Lift one leg at the top and hold the single-leg bridge position for two seconds.",
+    "regression": "Reduce the range and pause briefly at the top without fully extending the hips.",
+    "mistakes": ["Arching the lower back at the top rather than achieving a straight line", "Driving through the toes rather than the heels"],
+    "breathing": "Exhale as you lift the hips, inhale as you lower them back to the floor.",
     "cautions": []
   },
   {
@@ -305,6 +410,11 @@
       "Hold for 8-10 seconds, breathing normally, then lower slowly."
     ],
     "dosage": "3 x 6, daily",
+    "targets": ["rectus_abdominis", "transversus_abdominis"],
+    "progression": "Extend both arms forward during the hold to increase the moment arm and core demand.",
+    "regression": "Reduce the hold to three seconds and ensure the head and shoulders barely clear the floor.",
+    "mistakes": ["Pulling on the neck with the hands", "Flattening the lower back instead of keeping the natural curve"],
+    "breathing": "Breathe normally throughout the hold; do not hold the breath.",
     "cautions": ["Do not pull your neck with your hands; keep the lower back supported throughout."]
   },
   {
@@ -319,6 +429,11 @@
       "Shift the roller one segment up the spine and repeat, working from the mid-back toward the upper back."
     ],
     "dosage": "2 x 5 extensions per segment",
+    "targets": ["erector_spinae", "rhomboids", "middle_trapezius"],
+    "progression": "Add a light barbell or dowel across the chest to increase the load and deepen the extension.",
+    "regression": "Use a rolled towel instead of a foam roller to reduce the extension amplitude.",
+    "mistakes": ["Rolling over the lumbar spine or the neck", "Using the arms to force the extension rather than relaxing over the roller"],
+    "breathing": "Inhale to prepare, exhale and relax over the roller, breathing naturally through the hold.",
     "cautions": ["Do not roll over the lower back or neck; stop if you feel sharp pain."]
   },
   {
@@ -333,6 +448,11 @@
       "Repeat the cycle, focusing on the gentle rise and fall of the abdomen."
     ],
     "dosage": "2 x 10 breaths, daily",
+    "targets": ["diaphragm"],
+    "progression": "Add a light book on the abdomen as tactile resistance to increase diaphragm recruitment.",
+    "regression": "Reduce the breath ratios to a simple in-for-two, out-for-three count until the pattern feels natural.",
+    "mistakes": ["Allowing the chest to rise significantly on the inhale", "Forcing the breath rather than relaxing into the rhythm"],
+    "breathing": "Inhale through the nose for four counts into the belly, exhale through pursed lips for six counts.",
     "cautions": []
   },
   {
@@ -347,6 +467,11 @@
       "Hold and breathe; avoid arching the lower back."
     ],
     "dosage": "3 x 30 s each side",
+    "targets": ["psoas_major", "iliacus", "rectus_femoris"],
+    "progression": "Raise the rear foot onto a bench to increase the hip extension range.",
+    "regression": "Place a folded blanket under the kneeling knee and reduce the forward weight shift.",
+    "mistakes": ["Arching the lower back to create the stretch rather than posterior pelvic tilt", "Allowing the front knee to drift forward past the toes"],
+    "breathing": "Exhale and gently tuck the tailbone further on each breath out to deepen the stretch.",
     "cautions": [
       "Pad the kneeling knee.",
       "Stop if you feel pinching in the front of the hip."
@@ -364,6 +489,11 @@
       "Hold the stretch and breathe; keep your head and shoulders relaxed on the floor."
     ],
     "dosage": "3 x 30 s each side",
+    "targets": ["piriformis", "gluteus_maximus", "obturator_internus"],
+    "progression": "Perform seated on the edge of a chair with the ankle crossed over the opposite knee and hinge forward at the hips.",
+    "regression": "Do not pull the thigh; let gravity alone create the stretch.",
+    "mistakes": ["Allowing the flexed foot to relax, straining the knee", "Pulling the thigh so forcefully the pelvis lifts"],
+    "breathing": "Inhale slowly, then exhale and gently increase the pull to deepen the stretch.",
     "cautions": ["Stop if you feel sharp pain in the hip or knee."]
   },
   {
@@ -378,6 +508,11 @@
       "Lower slowly with control and repeat."
     ],
     "dosage": "3 x 15 each side",
+    "targets": ["gluteus_medius", "gluteus_minimus", "piriformis"],
+    "progression": "Add a heavier band or progress to a side-lying hip abduction with the leg fully extended.",
+    "regression": "Perform without the band and focus on pelvic stability.",
+    "mistakes": ["Rocking the pelvis backward to gain extra range", "Moving too fast without controlling the lowering phase"],
+    "breathing": "Exhale as you lift the knee, inhale as you lower it back down.",
     "cautions": []
   },
   {
@@ -392,6 +527,11 @@
       "Lower slowly with control and repeat."
     ],
     "dosage": "3 x 15 each side",
+    "targets": ["gluteus_medius", "tensor_fasciae_latae", "gluteus_minimus"],
+    "progression": "Add an ankle weight or a resistance band above the knees.",
+    "regression": "Reduce the lifting height and use a pillow under the lower hip for alignment support.",
+    "mistakes": ["Hiking the hip upward to gain height rather than abducting the leg", "Rotating the leg into external rotation during the lift"],
+    "breathing": "Exhale as you lift the leg, inhale as you lower it with control.",
     "cautions": []
   },
   {
@@ -406,6 +546,11 @@
       "Rock forward and repeat the movement in a slow, controlled rhythm."
     ],
     "dosage": "2 x 10 each side",
+    "targets": ["adductor_longus", "adductor_magnus", "gracilis"],
+    "progression": "Add a brief two-second hold at the end range of each rock-back.",
+    "regression": "Place hands on a raised surface such as a yoga block to reduce the depth of the hip sink.",
+    "mistakes": ["Rounding the lower back during the rock-back", "Moving too quickly without pausing at the end range"],
+    "breathing": "Exhale as you rock the hips back into the stretch, inhale as you return forward.",
     "cautions": ["Stop if you feel sharp pain in the groin or hip."]
   },
   {
@@ -420,6 +565,11 @@
       "Pause on any tender spots for 20-30 seconds until the sensitivity decreases."
     ],
     "dosage": "2 x 90 s each side",
+    "targets": ["piriformis", "gluteus_maximus", "gluteus_medius"],
+    "progression": "Use a harder massage ball instead of a foam roller for more specific deep pressure.",
+    "regression": "Use a very soft foam roller and reduce the amount of body weight transferred to the rolling side.",
+    "mistakes": ["Rolling directly over the bony greater trochanter", "Moving too quickly over tender spots without pausing"],
+    "breathing": "Breathe slowly and deeply; exhale and relax the glute when pausing on a tender spot.",
     "cautions": []
   },
   {
@@ -434,6 +584,11 @@
       "Hold and breathe; switch sides after the hold."
     ],
     "dosage": "3 x 30 s each side",
+    "targets": ["rectus_femoris", "vastus_lateralis", "vastus_medialis"],
+    "progression": "Perform on a slightly unstable surface such as a folded mat to challenge balance during the hold.",
+    "regression": "Loop a towel around the ankle instead of gripping it to reduce shoulder and wrist demand.",
+    "mistakes": ["Arching the lower back rather than tucking the tailbone", "Pulling the knee behind the hip instead of keeping it aligned"],
+    "breathing": "Breathe steadily throughout the hold; exhale to relax further into the stretch.",
     "cautions": ["Use a wall or chair for balance if needed; avoid pulling on the foot if you have knee pain."]
   },
   {
@@ -448,6 +603,11 @@
       "Hold the position and breathe; use the strap to maintain the position rather than to pull forcefully."
     ],
     "dosage": "3 x 30 s each side",
+    "targets": ["biceps_femoris", "semitendinosus", "semimembranosus"],
+    "progression": "Add a slight internal rotation of the leg in the strap to target the biceps femoris more specifically.",
+    "regression": "Allow a slight bend in the knee to reduce the intensity of the stretch.",
+    "mistakes": ["Pulling so hard the lower back lifts from the floor", "Bending the knee on the way up"],
+    "breathing": "Exhale and gently increase the leg height each breath; inhale to reset.",
     "cautions": ["Stop if you feel sharp pain or tingling down the leg."]
   },
   {
@@ -462,6 +622,11 @@
       "Allow the knee to bend back slowly with control and repeat."
     ],
     "dosage": "3 x 15 each side",
+    "targets": ["vastus_medialis", "rectus_femoris", "vastus_lateralis"],
+    "progression": "Increase band resistance or perform on a single leg with a slight forward lean.",
+    "regression": "Perform seated with a resistance band around the shin for a supported knee extension.",
+    "mistakes": ["Not achieving full knee extension at the end range", "Hyperextending the knee past neutral"],
+    "breathing": "Exhale as you straighten the knee, inhale as you allow it to bend back.",
     "cautions": ["Stop if you feel sharp pain inside the knee joint."]
   },
   {
@@ -476,6 +641,11 @@
       "Slide back up the wall when the hold is complete."
     ],
     "dosage": "3 x 30-45 s",
+    "targets": ["rectus_femoris", "vastus_medialis", "vastus_lateralis"],
+    "progression": "Lift one foot slightly off the floor to shift the load to a single leg during part of the hold.",
+    "regression": "Raise the hip angle to about 120 degrees to reduce quadriceps demand.",
+    "mistakes": ["Allowing the knees to cave inward", "Pushing through the toes instead of the full foot"],
+    "breathing": "Breathe normally and steadily throughout the hold; do not hold the breath.",
     "cautions": ["Do not allow the knees to cave inward; stop if you feel sharp knee pain."]
   },
   {
@@ -490,6 +660,11 @@
       "For the soleus, slightly bend the back knee while keeping the heel down, and hold that position."
     ],
     "dosage": "3 x 30 s each position each side",
+    "targets": ["gastrocnemius", "soleus"],
+    "progression": "Perform on a slight downward slope or with the toes elevated on a wedge to increase the stretch.",
+    "regression": "Reduce the step distance and lean only minimally forward.",
+    "mistakes": ["Allowing the heel to lift off the floor", "Rotating the foot outward during the stretch"],
+    "breathing": "Breathe steadily and exhale to relax deeper into the calf stretch on each breath out.",
     "cautions": []
   },
   {
@@ -504,6 +679,11 @@
       "Use both feet to rise back to the starting position and repeat."
     ],
     "dosage": "3 x 12-15 each side",
+    "targets": ["gastrocnemius", "soleus"],
+    "progression": "Add a loaded backpack or hold a dumbbell to increase the eccentric load.",
+    "regression": "Lower the heel only to the level of the step rather than below it.",
+    "mistakes": ["Rushing the lowering phase instead of taking the full four seconds", "Bouncing at the bottom rather than controlling the movement"],
+    "breathing": "Exhale slowly and steadily during the controlled four-second lowering.",
     "cautions": ["Begin with the straight-knee version before progressing to a bent-knee variant; stop if sharp Achilles pain develops."]
   },
   {
@@ -518,6 +698,11 @@
       "Continue rolling for the full duration, then switch feet."
     ],
     "dosage": "2 x 90 s each foot",
+    "targets": ["flexor_digitorum_longus", "flexor_hallucis_longus", "abductor_hallucis"],
+    "progression": "Stand fully and apply your full body weight through the arch during the roll.",
+    "regression": "Perform seated and apply only a fraction of your body weight through the foot.",
+    "mistakes": ["Rolling too quickly without pausing on tender spots", "Using a ball that is too hard and causing sharp pain"],
+    "breathing": "Breathe slowly; exhale and relax the foot as you pause on each tender area.",
     "cautions": []
   },
   {
@@ -532,6 +717,11 @@
       "Finally, spread all five toes apart as wide as possible, hold, and release."
     ],
     "dosage": "2 x 10 each exercise, daily",
+    "targets": ["abductor_hallucis", "flexor_digitorum_longus", "tibialis_posterior"],
+    "progression": "Perform the short foot exercise in a standing position on a single leg to add a balance challenge.",
+    "regression": "Focus only on the short foot contraction and omit the toe yoga until the primary exercise is comfortable.",
+    "mistakes": ["Curling the toes to create the arch shortening rather than using intrinsic muscles", "Rushing through the exercises without pausing to relax fully between repetitions"],
+    "breathing": "Breathe normally; exhale during each contraction to avoid breath-holding.",
     "cautions": []
   }
 ]

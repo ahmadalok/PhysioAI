@@ -181,6 +181,16 @@ describe('practices integrity', () => {
     for (const p of practices) expect(getPractice(p.id)?.name).toBe(p.name)
     expect(getPractice('nope')).toBeNull()
   })
+  it('every practice has training detail', () => {
+    for (const p of practices) {
+      expect(p.targets.length).toBeGreaterThanOrEqual(1)
+      for (const id of p.targets) expect(getMuscle(id)).not.toBeNull()
+      expect(p.progression.length).toBeGreaterThan(15)
+      expect(p.regression.length).toBeGreaterThan(15)
+      expect(p.mistakes.length).toBeGreaterThanOrEqual(1)
+      expect(p.breathing.length).toBeGreaterThan(10)
+    }
+  })
 })
 
 describe('nerves integrity', () => {
