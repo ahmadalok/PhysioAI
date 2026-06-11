@@ -54,8 +54,10 @@ describe('data integrity', () => {
     }
   })
 
-  it('the catalog has 88 muscles including deep-spine, breathing and foot-intrinsic batch', () => {
-    expect(catalog.length).toBe(88)
+  it('the catalog has 90 muscles including the abdominal-detail batch', () => {
+    expect(catalog.length).toBe(90)
+    expect(muscleIds.has('linea_alba')).toBe(true)
+    expect(muscleIds.has('pyramidalis')).toBe(true)
     expect(muscleIds.has('pectoralis_major')).toBe(true)
     expect(muscleIds.has('pectoralis_minor')).toBe(true)
     expect(muscleIds.has('serratus_anterior')).toBe(true)

@@ -17,7 +17,15 @@ from collections import OrderedDict
 ROOT = r"C:\Users\ahmad\Desktop\physioai"
 OUT_DIR = os.path.join(ROOT, "public", "models", "anatomy")
 MAP_PATH = os.path.join(ROOT, "data", "muscle-map.json")
-DECIMATE_RATIO = 0.25  # per-muscle; lower if the file is too large
+DECIMATE_RATIO = 0.25  # per-muscle default; lower if the file is too large
+# Muscles whose surface definition carries the read of the figure (the six-pack
+# grooves of the rectus abdominis, the oblique/flank shape). Decimate these far
+# less so the tendinous intersections and contours survive.
+HIGH_DETAIL_RATIO = 0.6
+HIGH_DETAIL = {
+    "rectus_abdominis", "external_oblique", "internal_oblique",
+    "pyramidalis", "linea_alba", "serratus_anterior",
+}
 MUSCLE_RGBA = (0.72, 0.16, 0.15, 1.0)
 
 def log(*a):
@@ -109,10 +117,10 @@ for node_name, src_names in groups.items():
     target.name = node_name
     target.data.name = node_name
 
-    # Decimate this muscle only.
+    # Decimate this muscle only. Detail-critical muscles keep more geometry.
     bpy.context.view_layer.objects.active = target
     dec = target.modifiers.new(name="dec", type='DECIMATE')
-    dec.ratio = DECIMATE_RATIO
+    dec.ratio = HIGH_DETAIL_RATIO if node_name in HIGH_DETAIL else DECIMATE_RATIO
     bpy.ops.object.modifier_apply(modifier=dec.name)
 
     # One shared material for a consistent muscle colour.

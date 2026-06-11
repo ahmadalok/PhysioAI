@@ -296,5 +296,7 @@
   { "id": "quadratus_plantae", "name": "Quadratus plantae", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "deep", "issues": ["plantar_fasciitis", "foot_intrinsic_weakness"] },
   { "id": "flexor_digitorum_brevis", "name": "Flexor digitorum brevis", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "intermediate", "issues": ["plantar_fasciitis", "foot_intrinsic_weakness"] },
   { "id": "extensor_digitorum_brevis", "name": "Extensor digitorum brevis", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "intermediate", "issues": ["foot_intrinsic_weakness"] },
-  { "id": "dorsal_interossei_foot", "name": "Dorsal interossei (foot)", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "deep", "issues": ["foot_intrinsic_weakness", "hallux_limitus"] }
+  { "id": "dorsal_interossei_foot", "name": "Dorsal interossei (foot)", "group": "Foot", "region": "ankle", "side": "bilateral", "depth": "deep", "issues": ["foot_intrinsic_weakness", "hallux_limitus"] },
+  { "id": "pyramidalis", "name": "Pyramidalis", "group": "Abdominal wall", "region": "core", "side": "bilateral", "depth": "superficial", "issues": ["abdominal_strain"] },
+  { "id": "linea_alba", "name": "Linea alba", "group": "Abdominal wall", "region": "core", "side": "bilateral", "depth": "superficial", "issues": ["diastasis_recti", "abdominal_strain"] }
 ]

@@ -318,5 +318,9 @@
   "Extensor digitorum brevis.r": "extensor_digitorum_brevis__r",
 
   "Dorsal interossei muscles of foot.l": "dorsal_interossei_foot__l",
-  "Dorsal interossei muscles of foot.r": "dorsal_interossei_foot__r"
+  "Dorsal interossei muscles of foot.r": "dorsal_interossei_foot__r",
+
+  "Pyramidalis muscle.l": "pyramidalis__l",
+  "Pyramidalis muscle.r": "pyramidalis__r",
+  "Linea alba": "linea_alba"
 }
