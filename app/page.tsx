@@ -8,23 +8,29 @@ import { IssueDetail } from '@/components/assessment/IssueDetail'
 import { useBodyViewer } from '@/hooks/useBodyViewer'
 import { getMuscle, getIssue, primaryMusclesForIssue } from '@/lib/anatomy/db'
 import { PracticesPanel } from '@/components/practices/PracticesPanel'
+import type { BodyRegion } from '@/types'
 
 export default function HomePage() {
   const { layers, toggleLayer, depth, toggleDepth } = useBodyViewer()
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null)
   const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null)
   const [geminiSeed, setGeminiSeed] = useState('')
+  // Set by the POPULAR AREAS buttons; a muscle selection always wins over it.
+  const [regionOverride, setRegionOverride] = useState<BodyRegion | null>(null)
 
   const handleSelectMuscle = (id: string) => {
     setSelectedMuscleId(id)
     setSelectedIssueId(null)
+    setRegionOverride(null)
   }
   const handleSelectIssue = (id: string) => setSelectedIssueId(id)
   const handleInvestigate = (seedText: string) => setGeminiSeed(seedText)
 
   // The left program generator still needs a coarse region; derive it from the
-  // selected muscle so that feature keeps working.
-  const selectedRegion = selectedMuscleId ? (getMuscle(selectedMuscleId)?.region ?? null) : null
+  // selected muscle, falling back to a popular-area pick.
+  const selectedRegion = selectedMuscleId
+    ? (getMuscle(selectedMuscleId)?.region ?? null)
+    : regionOverride
 
   // When an issue is selected, derive which muscles to light on the 3D body.
   const issue = selectedIssueId ? getIssue(selectedIssueId) : null
@@ -41,7 +47,8 @@ export default function HomePage() {
       <ConditionPicker
         region={selectedRegion}
         seedDescription={geminiSeed}
-        onClose={() => { setSelectedMuscleId(null); setSelectedIssueId(null) }}
+        onClose={() => { setSelectedMuscleId(null); setSelectedIssueId(null); setRegionOverride(null) }}
+        onPickRegion={setRegionOverride}
       />
 
       {/* CENTER: 3D figure, local-DB search, then issue detail */}

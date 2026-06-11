@@ -28,7 +28,15 @@ export function GoalSelector({ value, onChange }: GoalSelectorProps) {
                 : 'dark:bg-emd-surface dark:border-emd-accent/20 dark:text-emd-muted border-clinical-border text-clinical-muted'
               }`}
           >
-            <div className="font-medium">{goal.label}</div>
+            <div className="flex items-center justify-between gap-1">
+              <span className="font-medium">{goal.label}</span>
+              {value === goal.value && (
+                <svg viewBox="0 0 12 12" className="w-3 h-3 shrink-0" aria-hidden="true">
+                  <path d="M2 6.5 5 9.5 10 3" fill="none" stroke="currentColor" strokeWidth="2"
+                    strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
+            </div>
             <div className="text-[9px] opacity-60 mt-0.5">{goal.description}</div>
           </button>
         ))}
