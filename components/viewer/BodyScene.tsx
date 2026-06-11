@@ -35,6 +35,14 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const controlsRef = useRef<OrbitControlsImpl>(null)
+  // Mirror of hoveredId readable inside the capture-phase pointerdown listener
+  // below without re-subscribing it on every hover change.
+  const hoveredIdRef = useRef<string | null>(null)
+
+  const handleHover = (id: string | null) => {
+    hoveredIdRef.current = id
+    setHoveredId(id)
+  }
 
   const hovered = hoveredId ? getMuscle(hoveredId) : null
 
@@ -56,16 +64,25 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
   }, [])
 
   useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    // Holding the body rotates it; background drags move (pan) the figure.
+    // OrbitControls decides the gesture's action from mouseButtons/touches the
+    // moment ITS pointerdown listener runs, so the mode must be set before
+    // that — a capture-phase listener on the container is guaranteed to run
+    // first (capture precedes all bubble listeners). The hover mirror tells us
+    // whether the pointer sits on the body.
+    const pick = () => setDragMode(controlsRef.current, hoveredIdRef.current ? 'rotate' : 'pan')
     const restore = () => setDragMode(controlsRef.current, 'pan')
-    // Background drags MOVE the figure; holding the body rotates it. Start in
-    // pan (OrbitControls defaults to rotate) and return to pan after every
-    // gesture. pointercancel covers interrupted touch gestures (OS gestures,
-    // palm rejection) that never deliver a pointerup — without it the camera
-    // would stay stuck in rotate mode.
-    restore()
+    restore() // OrbitControls defaults to rotate; start in pan
+    el.addEventListener('pointerdown', pick, true)
+    // pointercancel covers interrupted touch gestures (OS gestures, palm
+    // rejection) that never deliver a pointerup — without it the camera would
+    // stay stuck in rotate mode.
     window.addEventListener('pointerup', restore)
     window.addEventListener('pointercancel', restore)
     return () => {
+      el.removeEventListener('pointerdown', pick, true)
       window.removeEventListener('pointerup', restore)
       window.removeEventListener('pointercancel', restore)
     }
@@ -93,7 +110,7 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
             hoveredId={hoveredId}
             selectedId={selectedId}
             issueHighlight={issueHighlight}
-            onHover={setHoveredId}
+            onHover={handleHover}
             onSelect={onSelectMuscle}
             onBodyPointerDown={() => setDragMode(controlsRef.current, 'rotate')}
           />
