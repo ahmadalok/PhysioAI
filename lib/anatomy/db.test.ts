@@ -109,6 +109,29 @@ describe('muscleIdFromMeshName', () => {
   })
 })
 
+describe('issues integrity', () => {
+  it('every issue has the phase-2 depth fields', () => {
+    for (const issue of issues) {
+      expect(issue.mechanism.length).toBeGreaterThan(60)
+      expect(issue.aggravators.length).toBeGreaterThanOrEqual(2)
+      expect(issue.whatHelps.length).toBeGreaterThanOrEqual(2)
+      expect(issue.recoveryOutlook.length).toBeGreaterThan(40)
+    }
+  })
+  it('every issue links at least 2 resolvable practices', () => {
+    for (const issue of issues) {
+      expect(issue.practices.length).toBeGreaterThanOrEqual(2)
+      for (const id of issue.practices) expect(getPractice(id)).not.toBeNull()
+    }
+  })
+  it('every issue lists at least 2 resolvable secondary muscles', () => {
+    for (const issue of issues) {
+      expect(issue.relatedMuscles.length).toBeGreaterThanOrEqual(2)
+      for (const id of issue.relatedMuscles) expect(getMuscle(id)).not.toBeNull()
+    }
+  })
+})
+
 describe('practices integrity', () => {
   const practices = practicesJson as Practice[]
   const KINDS = ['stretch', 'strengthen', 'mobility', 'release']

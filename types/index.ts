@@ -136,10 +136,15 @@ export interface Issue {
   id: string
   name: string
   summary: string
+  mechanism: string         // how the problem develops, 2-4 sentences
   commonCauses: string[]
+  aggravators: string[]     // what typically makes it worse
+  whatHelps: string[]       // what typically helps (general, non-prescriptive)
+  recoveryOutlook: string   // typical course, 1-3 sentences
   redFlags: string[]
   relatedIssues: string[]   // other Issue.id values
-  relatedMuscles: string[]  // Muscle.id values
+  relatedMuscles: string[]  // SECONDARILY involved Muscle.id values
+  practices: string[]       // Practice.id values (>=2)
 }
 
 // --- Visual practice library (data/practices.json). Practices are reusable
