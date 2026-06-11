@@ -5,7 +5,7 @@ import { useRef, useCallback, useMemo, useState, useEffect, Suspense } from 'rea
 import { useGLTF } from '@react-three/drei'
 import { type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
-import type { LayerState, LayerName, DepthState } from '@/types'
+import type { LayerState, LayerName, DepthState, IssueHighlight } from '@/types'
 import { muscleIdFromMeshName, getMuscle } from '@/lib/anatomy/db'
 
 const TARGET_HEIGHT = 2.3 // world units tall
@@ -21,6 +21,7 @@ const LAZY: LayerName[] = ['nerves']
 
 const HOVER_EMISSIVE = new THREE.Color('#22d3ee')
 const SELECT_EMISSIVE = new THREE.Color('#06b6d4')
+const SECONDARY_EMISSIVE = new THREE.Color('#f59e0b')
 
 // Decimation leaves hard per-face normals; average them so the surface reads smooth.
 function smoothShade(root: THREE.Object3D): THREE.Object3D {
@@ -64,22 +65,33 @@ const BLACK = new THREE.Color('#000000')
 // mutates the Three.js scene graph (an external mutable system), so it lives as a
 // module-level helper rather than inline in render/effect scope where the React
 // Compiler's immutability rule would (correctly, for React state) object.
+// Precedence: hovered > selected > primary (issue) > secondary (issue) > none.
 function paintHighlight(
   byId: Map<string, THREE.Mesh[]>,
   hoveredId: string | null,
   selectedId: string | null,
+  primary: Set<string>,
+  secondary: Set<string>,
 ) {
   for (const [id, meshes] of byId) {
     const isSelected = id === selectedId
     const isHovered = id === hoveredId
+    const isPrimary = primary.has(id)
+    const isSecondary = secondary.has(id)
     for (const mesh of meshes) {
       const mat = mesh.material as THREE.MeshStandardMaterial
-      if (isSelected) {
-        mat.emissive = SELECT_EMISSIVE
-        mat.emissiveIntensity = 0.9
-      } else if (isHovered) {
+      if (isHovered) {
         mat.emissive = HOVER_EMISSIVE
         mat.emissiveIntensity = 0.5
+      } else if (isSelected) {
+        mat.emissive = SELECT_EMISSIVE
+        mat.emissiveIntensity = 0.9
+      } else if (isPrimary) {
+        mat.emissive = SELECT_EMISSIVE
+        mat.emissiveIntensity = 0.9
+      } else if (isSecondary) {
+        mat.emissive = SECONDARY_EMISSIVE
+        mat.emissiveIntensity = 0.55
       } else {
         mat.emissive = BLACK
         mat.emissiveIntensity = 0
@@ -112,6 +124,7 @@ interface RealisticBodyProps {
   depth: DepthState
   hoveredId: string | null
   selectedId: string | null
+  issueHighlight: IssueHighlight | null
   onHover: (id: string | null) => void
   onSelect: (id: string) => void
 }
@@ -122,7 +135,7 @@ function Layer({ file, visible }: { file: string; visible: boolean }) {
   return <primitive object={obj} visible={visible} />
 }
 
-export function RealisticBody({ layers, depth, hoveredId, selectedId, onHover, onSelect }: RealisticBodyProps) {
+export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighlight, onHover, onSelect }: RealisticBodyProps) {
   const skeleton = useGLTF(LAYER_FILES.skeleton)
   const muscles = useGLTF(LAYER_FILES.muscles)
   const hoverRef = useRef<string | null>(null)
@@ -168,10 +181,12 @@ export function RealisticBody({ layers, depth, hoveredId, selectedId, onHover, o
     return { scale, minY: box.min.y, centerX: center.x, centerZ: center.z }
   }, [skeletonObj])
 
-  // Apply emissive highlight whenever hover/selection changes.
+  // Apply emissive highlight whenever hover/selection/issue changes.
   useEffect(() => {
-    paintHighlight(byId, hoveredId, selectedId)
-  }, [byId, hoveredId, selectedId])
+    const primary = new Set(issueHighlight?.primary ?? [])
+    const secondary = new Set(issueHighlight?.secondary ?? [])
+    paintHighlight(byId, hoveredId, selectedId, primary, secondary)
+  }, [byId, hoveredId, selectedId, issueHighlight])
 
   // Show/hide muscle meshes by depth band whenever the toggles change or the
   // Muscles layer flips. Keyed on byId so it also runs once after mount.

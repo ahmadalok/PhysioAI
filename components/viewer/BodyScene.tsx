@@ -8,18 +8,19 @@ import { RealisticBody } from './RealisticBody'
 import { HoverTooltip } from './HoverTooltip'
 import { LayerBar } from './LayerBar'
 import { getMuscle } from '@/lib/anatomy/db'
-import type { LayerState, LayerName, DepthState, MuscleDepth } from '@/types'
+import type { LayerState, LayerName, DepthState, MuscleDepth, IssueHighlight } from '@/types'
 
 interface BodySceneProps {
   layers: LayerState
   depth: DepthState
   selectedId: string | null
+  issueHighlight: IssueHighlight | null
   onSelectMuscle: (id: string) => void
   onToggleLayer: (name: LayerName) => void
   onToggleDepth: (level: MuscleDepth) => void
 }
 
-export function BodyScene({ layers, depth, selectedId, onSelectMuscle, onToggleLayer, onToggleDepth }: BodySceneProps) {
+export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectMuscle, onToggleLayer, onToggleDepth }: BodySceneProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -63,6 +64,7 @@ export function BodyScene({ layers, depth, selectedId, onSelectMuscle, onToggleL
             depth={depth}
             hoveredId={hoveredId}
             selectedId={selectedId}
+            issueHighlight={issueHighlight}
             onHover={setHoveredId}
             onSelect={onSelectMuscle}
           />

@@ -6,7 +6,7 @@ import { MuscleIssuesPanel } from '@/components/assessment/MuscleIssuesPanel'
 import { LocalIssueSearch } from '@/components/assessment/LocalIssueSearch'
 import { IssueDetail } from '@/components/assessment/IssueDetail'
 import { useBodyViewer } from '@/hooks/useBodyViewer'
-import { getMuscle } from '@/lib/anatomy/db'
+import { getMuscle, getIssue, primaryMusclesForIssue } from '@/lib/anatomy/db'
 
 export default function HomePage() {
   const { layers, toggleLayer, depth, toggleDepth } = useBodyViewer()
@@ -25,6 +25,15 @@ export default function HomePage() {
   // selected muscle so that feature keeps working.
   const selectedRegion = selectedMuscleId ? (getMuscle(selectedMuscleId)?.region ?? null) : null
 
+  // When an issue is selected, derive which muscles to light on the 3D body.
+  const issue = selectedIssueId ? getIssue(selectedIssueId) : null
+  const issueHighlight = issue
+    ? {
+        primary: primaryMusclesForIssue(issue.id).map(m => m.id),
+        secondary: issue.relatedMuscles,
+      }
+    : null
+
   return (
     <div className="flex overflow-hidden min-h-0" style={{ height: 'calc(100vh - 3.5rem)' }}>
       {/* LEFT: Gemini search + program generator (pre-filled, never auto-run) */}
@@ -41,6 +50,7 @@ export default function HomePage() {
             layers={layers}
             depth={depth}
             selectedId={selectedMuscleId}
+            issueHighlight={issueHighlight}
             onSelectMuscle={handleSelectMuscle}
             onToggleLayer={toggleLayer}
             onToggleDepth={toggleDepth}

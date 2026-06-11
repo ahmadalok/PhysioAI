@@ -162,3 +162,10 @@ export interface Practice {
   dosage: string        // e.g. "3 x 30 s each side"
   cautions: string[]    // may be empty
 }
+
+// Muscle ids to highlight when an issue is selected. Primary muscles light cyan
+// (SELECT_EMISSIVE); secondary muscles light amber (SECONDARY_EMISSIVE).
+export interface IssueHighlight {
+  primary: string[]
+  secondary: string[]
+}
