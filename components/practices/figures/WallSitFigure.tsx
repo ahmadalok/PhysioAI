@@ -14,7 +14,7 @@ export function WallSitFigure(props: FigureProps) {
         }
         .wsit-target { animation: wsit-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .wsit-target { animation-play-state: running; }
-        @keyframes wsit-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes wsit-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .wsit-second { animation: wsit-arms 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .wsit-second { animation-play-state: running; }
         @keyframes wsit-arms {
@@ -33,34 +33,34 @@ export function WallSitFigure(props: FigureProps) {
       {/* ground shadow */}
       <ellipse cx="74" cy="173" rx="42" ry="4" fill="currentColor" opacity={0.08} />
       {/* shins fixed on floor */}
-      <line x1="60" y1="132" x2="60" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-      <line x1="88" y1="132" x2="88" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="60" y1="132" x2="60" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+      <line x1="88" y1="132" x2="88" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* feet on floor (fixed) */}
-      <line x1="50" y1="172" x2="70" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-      <line x1="78" y1="172" x2="98" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="50" y1="172" x2="70" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+      <line x1="78" y1="172" x2="98" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* body group slides down slightly */}
       <g className="wsit-body" style={{ transformOrigin: '100px 132px' }}>
         {/* thighs horizontal */}
-        <line x1="60" y1="132" x2="160" y2="132" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="60" y1="132" x2="160" y2="132" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* torso upright against wall */}
-        <path d="M 160 132 Q 161 107 160 82" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <path d="M 160 132 Q 161 107 160 82" stroke="currentColor" strokeWidth={11} opacity={0.3} fill="none" strokeLinecap="round" />
         {/* short neck line */}
-        <line x1="160" y1="82" x2="156" y2="73" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="160" y1="82" x2="156" y2="73" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* head */}
-        <circle cx="150" cy="65" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+        <circle cx="150" cy="65" r="9" fill="currentColor" opacity={0.3} />
         {/* quad glow — front of both thighs, rides the sliding body group */}
         <g className="wsit-target">
-          <ellipse cx="90" cy="132" rx="24" ry="8" fill="currentColor" opacity={0.18} stroke="none" />
-          <ellipse cx="130" cy="132" rx="20" ry="8" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="90" cy="132" rx="28.8" ry="9.6" fill="#e11d48" opacity={0.8} stroke="none" />
+          <ellipse cx="130" cy="132" rx="24" ry="9.6" fill="#e11d48" opacity={0.8} stroke="none" />
         </g>
       </g>
       {/* arms resting on thighs — secondary steady 1px */}
       <g className="wsit-second" style={{ transformOrigin: '152px 100px' }}>
-        <line x1="152" y1="100" x2="128" y2="120" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <line x1="152" y1="100" x2="140" y2="124" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="152" y1="100" x2="128" y2="120" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <line x1="152" y1="100" x2="140" y2="124" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* hand circles */}
-        <circle cx="128" cy="120" r="3" fill="currentColor" />
-        <circle cx="140" cy="124" r="3" fill="currentColor" />
+        <circle cx="128" cy="120" r="3" fill="currentColor" opacity={0.3} />
+        <circle cx="140" cy="124" r="3" fill="currentColor" opacity={0.3} />
       </g>
       {/* direction arc — small down arc at the hips */}
       <path

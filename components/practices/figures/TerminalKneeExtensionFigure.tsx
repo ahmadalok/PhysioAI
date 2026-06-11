@@ -14,7 +14,7 @@ export function TerminalKneeExtensionFigure(props: FigureProps) {
         }
         .tke-target { animation: tke-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .tke-target { animation-play-state: running; }
-        @keyframes tke-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes tke-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .tke-second { animation: tke-band 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .tke-second { animation-play-state: running; }
         @keyframes tke-band {
@@ -33,22 +33,22 @@ export function TerminalKneeExtensionFigure(props: FigureProps) {
       {/* ground shadow */}
       <ellipse cx="100" cy="173" rx="38" ry="4" fill="currentColor" opacity={0.08} />
       {/* torso */}
-      <path d="M 100 128 Q 101 105 100 82" stroke="currentColor" strokeWidth="5" fill="none" strokeLinecap="round" />
+      <path d="M 100 128 Q 101 105 100 82" stroke="currentColor" strokeWidth={11} opacity={0.3} fill="none" strokeLinecap="round" />
       {/* short neck line */}
-      <line x1="100" y1="82" x2="100" y2="73" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="100" y1="82" x2="100" y2="73" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* head */}
-      <circle cx="100" cy="64" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+      <circle cx="100" cy="64" r="9" fill="currentColor" opacity={0.3} />
       {/* supporting leg straight (fixed) — de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="108" y1="128" x2="108" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="108" y1="128" x2="108" y2="172" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* foot line */}
-        <line x1="108" y1="172" x2="120" y2="172" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="108" y1="172" x2="120" y2="172" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
       </g>
       {/* thigh of working leg (fixed) */}
-      <line x1="92" y1="128" x2="92" y2="150" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <line x1="92" y1="128" x2="92" y2="150" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       {/* quad glow just above knee — rides on the fixed thigh which is already the working segment */}
       <g className="tke-target">
-        <ellipse cx="92" cy="143" rx="8" ry="10" fill="currentColor" opacity={0.18} stroke="none" />
+        <ellipse cx="92" cy="143" rx="9.6" ry="12" fill="#e11d48" opacity={0.8} stroke="none" />
       </g>
       {/* band from knee to wall (equipment) — secondary tightens scaleX */}
       <g className="tke-second" style={{ transformOrigin: '92px 150px' }}>
@@ -56,9 +56,9 @@ export function TerminalKneeExtensionFigure(props: FigureProps) {
       </g>
       {/* shin/knee group rotates around knee joint */}
       <g className="tke-knee" style={{ transformOrigin: '92px 150px' }}>
-        <line x1="92" y1="150" x2="92" y2="172" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="92" y1="150" x2="92" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* foot line */}
-        <line x1="92" y1="172" x2="80" y2="172" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="92" y1="172" x2="80" y2="172" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       </g>
       {/* direction arc — straightening arc at the knee */}
       <path
