@@ -5,6 +5,7 @@ import practicesJson from '@/data/practices.json'
 import type { Practice } from '@/types'
 import {
   getMuscle, getIssue, issuesForMuscle, searchIssues, muscleIdFromMeshName, getPractice,
+  issuesInvolvingMuscle, primaryMusclesForIssue, coOccurringMuscles, practicesForIssue,
 } from '@/lib/anatomy/db'
 
 describe('data integrity', () => {
@@ -154,5 +155,33 @@ describe('practices integrity', () => {
   it('getPractice resolves every id and rejects unknowns', () => {
     for (const p of practices) expect(getPractice(p.id)?.name).toBe(p.name)
     expect(getPractice('nope')).toBeNull()
+  })
+})
+
+describe('correlation readers', () => {
+  it('issuesInvolvingMuscle excludes direct issues and finds secondary links', () => {
+    const direct = new Set(issuesForMuscle('serratus_anterior').map(i => i.id))
+    const involving = issuesInvolvingMuscle('serratus_anterior')
+    expect(involving.length).toBeGreaterThanOrEqual(1)
+    for (const i of involving) {
+      expect(direct.has(i.id)).toBe(false)
+      expect(i.relatedMuscles).toContain('serratus_anterior')
+    }
+  })
+  it('primaryMusclesForIssue inverts muscle.issues', () => {
+    for (const m of primaryMusclesForIssue('scapular_winging')) {
+      expect(m.issues).toContain('scapular_winging')
+    }
+    expect(primaryMusclesForIssue('scapular_winging').length).toBeGreaterThanOrEqual(1)
+  })
+  it('coOccurringMuscles excludes self, resolves, dedupes', () => {
+    const co = coOccurringMuscles('serratus_anterior')
+    expect(co.length).toBeGreaterThanOrEqual(2)
+    expect(co.map(m => m.id)).not.toContain('serratus_anterior')
+    expect(new Set(co.map(m => m.id)).size).toBe(co.length)
+  })
+  it('practicesForIssue returns the issue practices in order', () => {
+    const ids = getIssue('scapular_winging')!.practices
+    expect(practicesForIssue('scapular_winging').map(p => p.id)).toEqual(ids)
   })
 })

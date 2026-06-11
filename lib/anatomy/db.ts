@@ -55,3 +55,34 @@ export function muscleIdFromMeshName(meshName: string): string | null {
   const id = meshName.replace(/__[lr]$/i, '')
   return muscleById.has(id) ? id : null
 }
+
+// Issues where the muscle is secondarily involved (listed in relatedMuscles),
+// excluding the muscle's own direct (primary) issues.
+export function issuesInvolvingMuscle(muscleId: string): Issue[] {
+  const direct = new Set(muscleById.get(muscleId)?.issues ?? [])
+  return issues.filter(i => !direct.has(i.id) && i.relatedMuscles.includes(muscleId))
+}
+
+// Muscles whose issues[] list this issue as primary.
+export function primaryMusclesForIssue(issueId: string): Muscle[] {
+  return catalog.filter(m => m.issues.includes(issueId))
+}
+
+// Muscles that co-occur with this muscle across its issues (primaries and
+// secondaries of both direct and involving issues), deduped, excluding itself.
+export function coOccurringMuscles(muscleId: string): Muscle[] {
+  const ids = new Set<string>()
+  const all = [...issuesForMuscle(muscleId), ...issuesInvolvingMuscle(muscleId)]
+  for (const issue of all) {
+    for (const m of primaryMusclesForIssue(issue.id)) ids.add(m.id)
+    for (const id of issue.relatedMuscles) ids.add(id)
+  }
+  ids.delete(muscleId)
+  return [...ids].map(id => muscleById.get(id)).filter((m): m is Muscle => Boolean(m))
+}
+
+export function practicesForIssue(issueId: string): Practice[] {
+  const issue = issueById.get(issueId)
+  if (!issue) return []
+  return issue.practices.map(id => practiceById.get(id)).filter((p): p is Practice => Boolean(p))
+}
