@@ -5,6 +5,7 @@ import { useRef, useCallback, useMemo, useState, useEffect, Suspense } from 'rea
 import { useGLTF } from '@react-three/drei'
 import { type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
+import { mergeVertices } from 'three-stdlib'
 import type { LayerState, LayerName, DepthState, IssueHighlight } from '@/types'
 import { muscleIdFromMeshName, getMuscle } from '@/lib/anatomy/db'
 
@@ -40,10 +41,42 @@ function smoothShade(root: THREE.Object3D): THREE.Object3D {
   return root
 }
 
+// glTF export splits a vertex at every face (flat-shaded loops), so plain
+// computeVertexNormals can only average within a single triangle and the
+// low-poly muscles read as faceted — most visibly on the heavily decimated deep
+// layer and when the hover highlight brightens them. Dropping the per-face
+// normals/uvs and welding coincident positions rebuilds a shared-vertex surface,
+// so the recomputed normals average across the whole muscle and it shades smooth.
+// Muscles use one flat colour (no texture), so discarding uvs is safe here.
+function weldSmooth(root: THREE.Object3D): THREE.Object3D {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh
+    if (!mesh.isMesh || !mesh.geometry) return
+    let g = mesh.geometry as THREE.BufferGeometry
+    g.deleteAttribute('normal')
+    g.deleteAttribute('uv')
+    try {
+      g = mergeVertices(g)
+    } catch {
+      // keep the original geometry if welding fails on odd input
+    }
+    g.computeVertexNormals()
+    mesh.geometry = g
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+    for (const m of mats) {
+      if (m && 'flatShading' in m) {
+        ;(m as THREE.MeshStandardMaterial).flatShading = false
+        m.needsUpdate = true
+      }
+    }
+  })
+  return root
+}
+
 // Clone the muscle scene, give every muscle mesh its OWN material instance (so
 // highlighting one doesn't light the rest), and index meshes by catalog id.
 function prepareMuscles(scene: THREE.Object3D) {
-  const obj = smoothShade(scene.clone(true))
+  const obj = weldSmooth(scene.clone(true))
   const byId = new Map<string, THREE.Mesh[]>()
   obj.traverse((o) => {
     const mesh = o as THREE.Mesh
