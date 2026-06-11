@@ -119,6 +119,26 @@ function applyDepthVisibility(
   }
 }
 
+// X-ray focus: when a covered (non-superficial) muscle is selected, ghost every
+// other muscle so the selection shows through solid. Another module-level
+// Three.js mutation helper, same React Compiler reasoning as paintHighlight.
+function applyFocusGhost(
+  byId: Map<string, THREE.Mesh[]>,
+  selectedId: string | null,
+  ghost: boolean,
+) {
+  for (const [id, meshes] of byId) {
+    const ghosted = ghost && id !== selectedId
+    for (const mesh of meshes) {
+      const mat = mesh.material as THREE.MeshStandardMaterial
+      mat.transparent = ghosted
+      mat.opacity = ghosted ? 0.15 : 1
+      mat.depthWrite = !ghosted
+      mat.needsUpdate = true
+    }
+  }
+}
+
 interface RealisticBodyProps {
   layers: LayerState
   depth: DepthState
@@ -195,6 +215,14 @@ export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighl
     applyDepthVisibility(byId, depth, layers.muscles)
   }, [byId, depth, layers.muscles])
 
+  // X-ray reveal: a selected intermediate/deep muscle would otherwise stay
+  // hidden under the muscles above it, so ghost everything else while it is
+  // selected. Superficial selections keep the normal render.
+  useEffect(() => {
+    const ghost = selectedId !== null && getMuscle(selectedId)?.depth !== 'superficial'
+    applyFocusGhost(byId, selectedId, ghost)
+  }, [byId, selectedId])
+
   const handleMove = useCallback((e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
     const id = muscleIdFromMeshName((e.object as THREE.Mesh).name)
@@ -213,6 +241,9 @@ export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighl
 
   const handleClick = useCallback((e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation()
+    // A grab-to-pan gesture ends with a click on the grabbed muscle; only a
+    // press that barely moved counts as an intentional selection.
+    if (e.delta > 4) return
     const id = muscleIdFromMeshName((e.object as THREE.Mesh).name)
     if (id) onSelect(id)
   }, [onSelect])
