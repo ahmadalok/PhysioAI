@@ -8,12 +8,23 @@ export function JawReleaseMassageFigure(props: FigureProps) {
         .jrm-hand { animation: jrm-orbit 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .jrm-hand { animation-play-state: running; }
         @keyframes jrm-orbit {
-          from { transform: translate(0px, 0px); }
-          to   { transform: translate(6px, -5px); }
+          0%   { transform: translate(0px, 0px); }
+          55%  { transform: translate(6px, -5px); }
+          100% { transform: translate(5px, -4px); }
         }
         .jrm-target { animation: jrm-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .jrm-target { animation-play-state: running; }
         @keyframes jrm-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        .jrm-second { animation: jrm-tilt 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
+        .playing .jrm-second { animation-play-state: running; }
+        @keyframes jrm-tilt {
+          0%   { transform: rotate(0deg); }
+          55%  { transform: rotate(-3deg); }
+          100% { transform: rotate(-2deg); }
+        }
+        .jrm-arrow { animation: jrm-dash 1.2s linear infinite; animation-play-state: paused; }
+        .playing .jrm-arrow { animation-play-state: running; }
+        @keyframes jrm-dash { to { stroke-dashoffset: -16; } }
       `}</style>
       {/* torso */}
       <line x1="100" y1="130" x2="100" y2="170" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
@@ -22,11 +33,15 @@ export function JawReleaseMassageFigure(props: FigureProps) {
       {/* left arm — non-working, de-emphasise */}
       <g opacity={0.45}>
         <line x1="76" y1="134" x2="72" y2="168" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        {/* hand */}
+        <circle cx="72" cy="168" r="3" fill="currentColor" opacity={0.45} />
       </g>
-      {/* neck */}
-      <line x1="100" y1="130" x2="100" y2="116" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-      {/* head (side view) */}
-      <circle cx="100" cy="105" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+      {/* short neck line */}
+      <line x1="100" y1="130" x2="100" y2="118" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      {/* head + subtle tilt (secondary) */}
+      <g className="jrm-second" style={{ transformOrigin: '100px 118px' }}>
+        <circle cx="100" cy="107" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+      </g>
       {/* arm raised to face */}
       <line x1="124" y1="134" x2="118" y2="112" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
       {/* masseter / jaw glow — small, rides the orbiting hand group */}
@@ -39,6 +54,18 @@ export function JawReleaseMassageFigure(props: FigureProps) {
           <ellipse cx="112" cy="112" rx="9" ry="7" fill="currentColor" opacity={0.18} stroke="none" />
         </g>
       </g>
+      {/* direction arc — small circular arc at the jaw */}
+      <path
+        d="M 106 106 A 10 10 0 0 1 118 104"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        opacity={0.5}
+        strokeLinecap="round"
+        className="jrm-arrow"
+        style={{ strokeDasharray: '4 4' }}
+      />
+      <polygon points="118,104 116,98 122,108" fill="currentColor" opacity={0.5} />
     </FigureFrame>
   )
 }
