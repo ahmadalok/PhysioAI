@@ -63,6 +63,7 @@ export default function HomePage() {
         muscleId={selectedMuscleId}
         selectedIssueId={selectedIssueId}
         onSelectIssue={handleSelectIssue}
+        onSelectMuscle={handleSelectMuscle}
       />
     </div>
   )

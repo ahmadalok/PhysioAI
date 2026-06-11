@@ -1,17 +1,20 @@
 // components/assessment/MuscleIssuesPanel.tsx
 'use client'
 
-import { getMuscle, issuesForMuscle } from '@/lib/anatomy/db'
+import { getMuscle, issuesForMuscle, issuesInvolvingMuscle, coOccurringMuscles } from '@/lib/anatomy/db'
 
 interface MuscleIssuesPanelProps {
   muscleId: string | null
   selectedIssueId: string | null
   onSelectIssue: (issueId: string) => void
+  onSelectMuscle: (id: string) => void
 }
 
-export function MuscleIssuesPanel({ muscleId, selectedIssueId, onSelectIssue }: MuscleIssuesPanelProps) {
+export function MuscleIssuesPanel({ muscleId, selectedIssueId, onSelectIssue, onSelectMuscle }: MuscleIssuesPanelProps) {
   const muscle = muscleId ? getMuscle(muscleId) : null
-  const issues = muscleId ? issuesForMuscle(muscleId) : []
+  const primaryIssues = muscleId ? issuesForMuscle(muscleId) : []
+  const involvedIssues = muscleId ? issuesInvolvingMuscle(muscleId) : []
+  const relatedMuscles = muscleId ? coOccurringMuscles(muscleId) : []
 
   return (
     <div className="w-56 h-full p-4 flex flex-col gap-3 overflow-y-auto
@@ -32,10 +35,14 @@ export function MuscleIssuesPanel({ muscleId, selectedIssueId, onSelectIssue }: 
           </div>
 
           <p className="text-[9px] dark:text-emd-muted/60 text-clinical-muted/60">
-            Related issues — tap one for detail:
+            Tap an issue for detail.
+          </p>
+
+          <p className="text-[10px] tracking-widest font-semibold dark:text-emd-accent text-clinical-accent">
+            PRIMARY ISSUES
           </p>
           <div className="flex flex-col gap-1.5">
-            {issues.map(issue => (
+            {primaryIssues.map(issue => (
               <button
                 key={issue.id}
                 onClick={() => onSelectIssue(issue.id)}
@@ -48,6 +55,46 @@ export function MuscleIssuesPanel({ muscleId, selectedIssueId, onSelectIssue }: 
               </button>
             ))}
           </div>
+
+          {involvedIssues.length > 0 && (
+            <>
+              <p className="text-[10px] tracking-widest font-semibold dark:text-emd-accent text-clinical-accent">
+                ALSO INVOLVED IN
+              </p>
+              <div className="flex flex-col gap-1.5">
+                {involvedIssues.map(issue => (
+                  <button
+                    key={issue.id}
+                    onClick={() => onSelectIssue(issue.id)}
+                    className={`px-2.5 py-2 rounded-lg text-left text-[10px] border transition-colors
+                      ${selectedIssueId === issue.id
+                        ? 'dark:bg-emd-accent/15 dark:border-emd-accent dark:text-emd-accent bg-clinical-surface border-clinical-accent text-clinical-accent'
+                        : 'dark:bg-emd-surface dark:border-emd-accent/15 dark:text-emd-muted border-clinical-border text-clinical-muted hover:dark:border-emd-accent hover:border-clinical-accent'}`}
+                  >
+                    {issue.name}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+
+          {relatedMuscles.length > 0 && (
+            <>
+              <p className="text-[10px] tracking-widest font-semibold dark:text-emd-accent text-clinical-accent">
+                MAY SHARE THE CAUSE
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {relatedMuscles.map(m => (
+                  <button key={m.id} onClick={() => onSelectMuscle(m.id)}
+                    className="px-2 py-1 rounded-full text-[9px] border transition-colors
+                      bg-amber-400/10 border-amber-500/40 text-amber-700 hover:border-amber-500
+                      dark:bg-amber-400/10 dark:border-amber-400/40 dark:text-amber-400 dark:hover:border-amber-300">
+                    {m.name}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
         </>
       )}
     </div>
