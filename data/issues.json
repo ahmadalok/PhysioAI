@@ -754,5 +754,345 @@
     "relatedIssues": ["achilles_tendinopathy"],
     "relatedMuscles": ["fibularis_longus", "tibialis_posterior", "soleus", "gastrocnemius"],
     "practices": ["short_foot_toe_yoga", "wall_calf_stretch", "plantar_ball_roll"]
+  },
+  {
+    "id": "tmj_dysfunction",
+    "name": "Temporomandibular joint dysfunction",
+    "summary": "Pain, clicking, or restricted movement at the jaw joint, driven by jaw-muscle overactivity and joint disc displacement, often worsened by clenching and stress.",
+    "mechanism": "The temporomandibular joint is a sliding hinge where the mandibular condyle articulates with the skull via a fibrocartilage disc. When the masseter and temporalis are chronically overloaded through clenching, grinding (bruxism), or sustained jaw tension during stress, the joint is compressed beyond its tolerance. The disc can shift anteriorly, producing a clicking or clunking sound as the condyle catches and releases it during opening. Myofascial trigger points in the masseter and temporalis refer pain into the jaw, cheek, and temple. Poor cervical posture increases the resting tension of the jaw-closing muscles, amplifying the compressive load.",
+    "commonCauses": [
+      "bruxism (teeth grinding) especially during sleep",
+      "psychological stress with jaw clenching",
+      "forward-head posture increasing jaw-muscle tension"
+    ],
+    "aggravators": [
+      "chewing hard or chewy foods",
+      "opening the mouth wide (e.g. yawning, dental visits)",
+      "stress and anxiety",
+      "sleeping prone or with the jaw pressed against a pillow"
+    ],
+    "whatHelps": [
+      "jaw-muscle self-massage and myofascial release",
+      "diaphragmatic breathing to reduce systemic tension",
+      "chin tuck to reduce cervical load on jaw muscles",
+      "avoiding wide or forced jaw opening"
+    ],
+    "recoveryOutlook": "Mild to moderate TMJ dysfunction typically improves within 6-12 weeks with conservative care including jaw exercises, load management, and stress reduction. Disc displacement with persistent locking may require specialist assessment and occasionally an occlusal splint.",
+    "redFlags": [
+      "jaw locking in the closed position that cannot be self-reduced",
+      "progressive limitation in mouth opening without improvement"
+    ],
+    "relatedIssues": [
+      "tension_headache",
+      "cervicogenic_headache"
+    ],
+    "relatedMuscles": [
+      "sternocleidomastoid",
+      "scalenes",
+      "upper_trapezius"
+    ],
+    "practices": [
+      "jaw_release_massage",
+      "chin_tuck",
+      "diaphragmatic_breathing"
+    ]
+  },
+  {
+    "id": "tension_headache",
+    "name": "Tension-type headache",
+    "summary": "Bilateral, non-pulsating head pain described as a tight band around the skull, arising from myofascial overload of the cervical and jaw-closing muscles.",
+    "mechanism": "Tension-type headache originates primarily from sensitised myofascial structures in the suboccipital, cervical, and jaw-closing muscle groups. Sustained contraction of the upper trapezius, sternocleidomastoid, and splenius capitis—particularly in forward-head posture—creates ischaemia and the accumulation of metabolic by-products that sensitise peripheral nociceptors. Over time, central sensitisation amplifies the pain so that even normally innocuous muscle activity becomes painful. The levator scapulae and splenius capitis exert direct traction on the cervical spine, contributing to the dull, aching head pain that spreads from the neck over the occiput and towards the forehead.",
+    "commonCauses": [
+      "prolonged screen use with forward-head posture",
+      "psychological stress and muscle bracing",
+      "poor sleep position stressing cervical muscles"
+    ],
+    "aggravators": [
+      "sustained computer work",
+      "stress and fatigue",
+      "missing meals or dehydration",
+      "poor neck-support while sleeping"
+    ],
+    "whatHelps": [
+      "cervical posture correction and chin tuck exercises",
+      "upper trapezius and levator scapulae stretching",
+      "jaw muscle release",
+      "regular movement breaks from sustained postures"
+    ],
+    "recoveryOutlook": "Episodic tension headaches often respond quickly to posture correction and manual therapy targeting cervical muscles. Chronic daily headache patterns require a longer programme of graded exercise and stress management over 8-16 weeks.",
+    "redFlags": [
+      "sudden thunderclap onset or worst-ever headache",
+      "headache with fever, neck stiffness, or photophobia"
+    ],
+    "relatedIssues": [
+      "tmj_dysfunction",
+      "cervicogenic_headache",
+      "neck_strain"
+    ],
+    "relatedMuscles": [
+      "upper_trapezius",
+      "sternocleidomastoid",
+      "splenius",
+      "levator_scapulae"
+    ],
+    "practices": [
+      "upper_trap_stretch",
+      "chin_tuck",
+      "jaw_release_massage"
+    ]
+  },
+  {
+    "id": "deep_gluteal_syndrome",
+    "name": "Deep gluteal syndrome",
+    "summary": "Sciatic nerve or other deep buttock nerve irritation caused by compression from the deep hip external rotators, producing posterior buttock pain that can radiate into the posterior thigh.",
+    "mechanism": "The deep gluteal space is a narrow anatomical corridor containing the sciatic nerve, inferior gluteal vessels, and five small external hip rotators: obturator internus, obturator externus, quadratus femoris, gemellus superior, and gemellus inferior. Any of these muscles can hypertrophy from overuse, go into spasm after direct trauma, or develop fibrous adhesions following a fall onto the buttock. The resulting compression or tethering of the sciatic nerve (or its branches) produces buttock pain and posterior thigh referral that is reproduced by hip internal rotation in flexion—a movement that stretches and compresses the rotators against the nerve. Unlike lumbar disc sciatica, there is typically no spinal provocation and the pain is localised to the buttock.",
+    "commonCauses": [
+      "direct trauma to the buttock",
+      "prolonged sitting on hard surfaces",
+      "sudden increase in hip rotator demand such as trail running"
+    ],
+    "aggravators": [
+      "prolonged sitting especially on hard surfaces",
+      "ascending stairs with hip flexed and internally rotated",
+      "crossing the affected leg",
+      "hip flexion combined with internal rotation"
+    ],
+    "whatHelps": [
+      "figure-four hip external rotator stretching",
+      "gluteal foam rolling",
+      "progressive hip strengthening in non-provocative positions",
+      "reducing sustained hip-flexed sitting"
+    ],
+    "recoveryOutlook": "Deep gluteal syndrome typically responds over 6-12 weeks of targeted stretching, load management, and hip strengthening. Cases with significant nerve irritation may take 3-4 months. Persistent or progressive neurological symptoms warrant imaging.",
+    "redFlags": [
+      "progressive lower-limb motor weakness",
+      "bilateral symptoms or saddle sensory change suggesting central cause"
+    ],
+    "relatedIssues": [
+      "piriformis_syndrome",
+      "sciatica_referral"
+    ],
+    "relatedMuscles": [
+      "piriformis",
+      "gluteus_maximus",
+      "gluteus_medius"
+    ],
+    "practices": [
+      "figure_four_stretch",
+      "glute_foam_roll",
+      "glute_bridge"
+    ]
+  },
+  {
+    "id": "plantar_fasciitis",
+    "name": "Plantar fasciitis",
+    "summary": "Degenerative irritation of the plantar fascia at its calcaneal origin, producing sharp medial heel pain that is worst with the first steps in the morning.",
+    "mechanism": "The plantar fascia is a thick band of connective tissue running from the medial calcaneal tubercle to the bases of the proximal phalanges; it supports the medial longitudinal arch through a windlass mechanism. Compressive and tensile loads at the calcaneal insertion increase sharply with prolonged standing, running, or a sudden rise in activity on hard surfaces. The abductor hallucis and intrinsic foot muscles provide dynamic arch support; when these are weak or fatigued, load transfers disproportionately to the fascia. Overnight, the tissue contracts in a shortened position, so the first morning steps re-tension the irritated insertion—producing the hallmark searing heel pain that eases after a few minutes of walking.",
+    "commonCauses": [
+      "sudden increase in walking or running load",
+      "prolonged standing on hard surfaces",
+      "reduced ankle dorsiflexion range limiting calf contribution to load sharing"
+    ],
+    "aggravators": [
+      "first steps in the morning",
+      "walking barefoot on hard floors",
+      "prolonged standing",
+      "running especially after rest periods"
+    ],
+    "whatHelps": [
+      "plantar fascia and calf stretching",
+      "intrinsic foot strengthening with short-foot exercises",
+      "supportive footwear with adequate heel cushioning",
+      "gradual loading progression"
+    ],
+    "recoveryOutlook": "Most cases of plantar fasciitis resolve within 6-12 months with conservative care. Structured loading programmes that include eccentric calf exercise and intrinsic foot strengthening produce the best outcomes, with significant improvement typically seen by 8 weeks.",
+    "redFlags": [
+      "localised heel pain at rest unrelated to loading suggesting stress fracture",
+      "bilateral or diffuse plantar pain in a younger person suggesting enthesopathy"
+    ],
+    "relatedIssues": [
+      "achilles_tendinopathy",
+      "tibialis_posterior_dysfunction"
+    ],
+    "relatedMuscles": [
+      "gastrocnemius",
+      "soleus",
+      "tibialis_posterior"
+    ],
+    "practices": [
+      "plantar_ball_roll",
+      "wall_calf_stretch",
+      "short_foot_toe_yoga",
+      "eccentric_heel_drop"
+    ]
+  },
+  {
+    "id": "pronator_teres_syndrome",
+    "name": "Pronator teres syndrome",
+    "summary": "Median nerve entrapment at the proximal forearm between the two heads of the pronator teres, producing aching forearm pain and hand paraesthesia worsened by repetitive forearm rotation.",
+    "mechanism": "The median nerve enters the forearm by passing between the humeral and ulnar heads of the pronator teres muscle, then continues under the fibrous arch of the flexor digitorum superficialis. Hypertrophy of the pronator teres from repeated gripping and pronation activities—manual work, throwing, racquet sports—can compress the nerve at this point. Unlike carpal tunnel syndrome the entrapment is proximal, so thenar weakness and sensory loss include the palm of the hand (supplied by the palmar cutaneous branch which arises proximal to the wrist). Sustained forearm pronation and resisted elbow flexion both provoke symptoms.",
+    "commonCauses": [
+      "repetitive forearm pronation and gripping tasks",
+      "manual work with sustained forearm rotation",
+      "throwing or racquet-sport overload"
+    ],
+    "aggravators": [
+      "prolonged forearm pronation such as computer mouse use",
+      "gripping firmly while rotating the forearm",
+      "resisted elbow flexion with forearm pronated",
+      "sustained wrist flexion with pronation"
+    ],
+    "whatHelps": [
+      "forearm self-massage to reduce pronator teres tension",
+      "wrist flexor and forearm stretching",
+      "progressive eccentric loading of forearm flexors",
+      "activity modification to reduce sustained pronation"
+    ],
+    "recoveryOutlook": "Pronator teres syndrome typically responds to conservative management over 8-12 weeks. Persistent electrodiagnostically confirmed entrapment that fails 3-6 months of conservative care may warrant surgical decompression.",
+    "redFlags": [
+      "progressive thenar muscle wasting",
+      "persistent sensory loss in the median nerve distribution"
+    ],
+    "relatedIssues": [
+      "medial_epicondylalgia",
+      "lateral_epicondylalgia"
+    ],
+    "relatedMuscles": [
+      "wrist_flexors",
+      "biceps_brachii"
+    ],
+    "practices": [
+      "wrist_flexor_stretch",
+      "forearm_ball_release",
+      "eccentric_wrist_curl"
+    ]
+  },
+  {
+    "id": "popliteus_strain",
+    "name": "Popliteus strain",
+    "summary": "Overload or acute tearing of the popliteus muscle or tendon at the posterior knee, producing pain with resisted knee unlocking and downhill walking.",
+    "mechanism": "The popliteus is a small triangular muscle whose primary role is to 'unlock' the fully extended knee by internally rotating the tibia on the femur, allowing flexion to begin. It also provides important restraint to posterior tibial translation and assists the posterior cruciate ligament under load. During downhill running or walking, the popliteus works eccentrically against the forward momentum of the body on the flexed knee, generating high tensile loads at the musculotendinous junction. A sudden change of direction or hyperextension event can produce an acute strain. Overuse injury is common in trail runners and cyclists who rapidly increase hill training.",
+    "commonCauses": [
+      "downhill running with rapid increase in volume",
+      "cycling with the saddle too low or too far forward",
+      "sudden change of direction or hyperextension mechanism"
+    ],
+    "aggravators": [
+      "descending stairs and downhill running",
+      "resisted internal tibial rotation",
+      "squatting with rapid knee-loading",
+      "prolonged sitting with knee flexed"
+    ],
+    "whatHelps": [
+      "relative rest from provocative downhill or knee-locking movements",
+      "progressive terminal knee extension strengthening",
+      "hamstring and calf flexibility to reduce posterior knee compression",
+      "gradual return to hill running"
+    ],
+    "recoveryOutlook": "Mild popliteus strains typically resolve within 2-4 weeks. More significant musculotendinous injuries may require 6-8 weeks. Full return to downhill running is guided by pain-free single-leg squat and step-down performance.",
+    "redFlags": [
+      "posterolateral knee swelling and bruising suggesting posterolateral corner injury",
+      "posterior knee pain with buckling suggesting PCL involvement"
+    ],
+    "relatedIssues": [
+      "hamstring_strain",
+      "it_band_syndrome"
+    ],
+    "relatedMuscles": [
+      "biceps_femoris",
+      "gastrocnemius",
+      "semimembranosus"
+    ],
+    "practices": [
+      "strap_hamstring_stretch",
+      "terminal_knee_extension",
+      "wall_calf_stretch"
+    ]
+  },
+  {
+    "id": "breathing_pattern_dysfunction",
+    "name": "Breathing pattern dysfunction",
+    "summary": "Habitual overuse of the accessory neck and chest muscles for breathing rather than the diaphragm, leading to chronic neck tension, reduced thoracic mobility, and stress-amplified pain.",
+    "mechanism": "Normal quiet breathing is driven primarily by the diaphragm, which descends to expand the thoracic cavity and create negative pressure. Under stress or with chronic pain, breathing shifts to an upper-chest pattern dominated by the scalenes, sternocleidomastoid, and upper trapezius—muscles designed for accessory use only. Sustained recruitment of these accessory muscles creates chronic tension in the neck and upper thorax, elevates the first rib, and reduces the normal pump-handle and bucket-handle motion of the thoracic cage. Over months, this pattern increases cervicogenic pain sensitivity, impairs thoracic mobility, and perpetuates a cycle of heightened sympathetic arousal. The restricted thoracic expansion also reduces load-sharing in the thoracolumbar fascia, increasing lumbar spinal loading.",
+    "commonCauses": [
+      "chronic pain or anxiety driving sympathetic arousal",
+      "prolonged forward-head posture limiting diaphragm descent",
+      "habitual upper-chest breathing pattern reinforced over time"
+    ],
+    "aggravators": [
+      "stress and anxiety",
+      "sustained sitting with thoracic kyphosis",
+      "talking for long periods",
+      "high-intensity exercise without conscious breath control"
+    ],
+    "whatHelps": [
+      "diaphragmatic breathing retraining in supine and then loaded positions",
+      "thoracic mobility and extension exercises",
+      "cat-cow and spinal segmental mobility drills",
+      "reducing sustained sitting to relieve thoracic restriction"
+    ],
+    "recoveryOutlook": "Breathing pattern dysfunction responds well to diaphragmatic retraining, with most people noticing reduced neck tension within 3-4 weeks. Normalisation of the habitual pattern takes 6-12 weeks of consistent practice.",
+    "redFlags": [
+      "dyspnoea at rest or with minimal exertion suggesting cardiac or pulmonary pathology",
+      "unilateral breath sounds or rib pain with trauma"
+    ],
+    "relatedIssues": [
+      "upper_trap_tension",
+      "neck_strain",
+      "tmj_dysfunction"
+    ],
+    "relatedMuscles": [
+      "scalenes",
+      "sternocleidomastoid",
+      "upper_trapezius",
+      "pectoralis_minor"
+    ],
+    "practices": [
+      "diaphragmatic_breathing",
+      "cat_cow",
+      "thoracic_roller_extension"
+    ]
+  },
+  {
+    "id": "hallux_limitus",
+    "name": "Hallux limitus",
+    "summary": "Restricted dorsiflexion of the first metatarsophalangeal joint, causing altered gait mechanics and pain at the base of the big toe during push-off.",
+    "mechanism": "Normal walking and running require approximately 65 degrees of first MTP joint dorsiflexion at push-off. When this range is restricted—by cartilage loss (hallux rigidus), tight intrinsic foot muscles, reduced ankle dorsiflexion, or chronic overloading of the joint—the body compensates by supinating the foot, externally rotating the leg, or increasing load through the lateral foot. The abductor hallucis and flexor hallucis longus are particularly affected as they become shortened and trigger-point laden when the joint is chronically held in a limited range. Stiff calf muscles reduce ankle dorsiflexion and shift compensatory load to the first MTP, accelerating joint cartilage wear over time.",
+    "commonCauses": [
+      "progressive first MTP cartilage degeneration",
+      "chronic reduced ankle dorsiflexion placing excess load on the first MTP",
+      "repetitive forefoot loading in running or dancing"
+    ],
+    "aggravators": [
+      "pushing off during walking and running",
+      "stair and hill climbing",
+      "high heels shifting load to the forefoot",
+      "tight footwear compressing the forefoot"
+    ],
+    "whatHelps": [
+      "intrinsic foot strengthening to support the first ray",
+      "calf and plantar fascia flexibility to improve load distribution",
+      "rocker-bottom footwear to reduce first MTP bending",
+      "manual joint mobilisation of the first MTP"
+    ],
+    "recoveryOutlook": "Functional hallux limitus from soft-tissue restriction responds well to strengthening and mobility work over 8-12 weeks. Structural hallux rigidus from cartilage loss is a chronic condition managed conservatively with footwear modification; severe cases may require surgical fusion or cheilectomy.",
+    "redFlags": [
+      "acute onset with severe swelling and heat suggesting gout",
+      "increasing deformity with skin breakdown"
+    ],
+    "relatedIssues": [
+      "plantar_fasciitis",
+      "tibialis_posterior_dysfunction"
+    ],
+    "relatedMuscles": [
+      "gastrocnemius",
+      "tibialis_anterior",
+      "fibularis_longus"
+    ],
+    "practices": [
+      "short_foot_toe_yoga",
+      "plantar_ball_roll",
+      "wall_calf_stretch"
+    ]
   }
 ]

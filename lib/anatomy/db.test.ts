@@ -50,8 +50,8 @@ describe('data integrity', () => {
     }
   })
 
-  it('the catalog has 54 muscles including chest', () => {
-    expect(catalog.length).toBe(54)
+  it('the catalog has 76 muscles including chest', () => {
+    expect(catalog.length).toBe(76)
     expect(muscleIds.has('pectoralis_major')).toBe(true)
     expect(muscleIds.has('pectoralis_minor')).toBe(true)
     expect(muscleIds.has('serratus_anterior')).toBe(true)
