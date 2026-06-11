@@ -14,7 +14,7 @@ export function GluteFoamRollFigure(props: FigureProps) {
         }
         .gfr-target { animation: gfr-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .gfr-target { animation-play-state: running; }
-        @keyframes gfr-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes gfr-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .gfr-second { animation: gfr-arms 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .gfr-second { animation-play-state: running; }
         @keyframes gfr-arms {
@@ -36,40 +36,40 @@ export function GluteFoamRollFigure(props: FigureProps) {
       <g className="gfr-body" style={{ transformOrigin: '100px 144px' }}>
         {/* glute glow over the roller, rides the sliding body */}
         <g className="gfr-target">
-          <ellipse cx="100" cy="144" rx="18" ry="8" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="100" cy="144" rx="22" ry="10" fill="#e11d48" opacity={0.8} stroke="none" />
         </g>
         {/* seated torso leaning back slightly */}
-        <line x1="100" y1="144" x2="100" y2="100" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="100" y1="144" x2="100" y2="100" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* neck + head */}
-        <line x1="100" y1="100" x2="100" y2="90" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="100" cy="81" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+        <line x1="100" y1="100" x2="100" y2="90" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <circle cx="100" cy="81" r="9" fill="currentColor" opacity={0.3} />
         {/* support arms — shift 2px as secondary */}
         <g className="gfr-second" style={{ transformOrigin: '100px 120px' }}>
           {/* left hand behind on floor for support — de-emphasise */}
-          <g opacity={0.45}>
-            <line x1="100" y1="120" x2="122" y2="138" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-            <line x1="122" y1="138" x2="136" y2="156" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+          <g opacity={0.18}>
+            <line x1="100" y1="120" x2="122" y2="138" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+            <line x1="122" y1="138" x2="136" y2="156" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
             {/* hand circle */}
-            <circle cx="136" cy="156" r="3" fill="currentColor" />
+            <circle cx="136" cy="156" r="3" fill="currentColor" opacity={0.3} />
           </g>
           {/* right hand behind on floor for support — de-emphasise */}
-          <g opacity={0.45}>
-            <line x1="100" y1="120" x2="78" y2="138" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-            <line x1="78" y1="138" x2="64" y2="156" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+          <g opacity={0.18}>
+            <line x1="100" y1="120" x2="78" y2="138" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+            <line x1="78" y1="138" x2="64" y2="156" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
             {/* hand circle */}
-            <circle cx="64" cy="156" r="3" fill="currentColor" />
+            <circle cx="64" cy="156" r="3" fill="currentColor" opacity={0.3} />
           </g>
         </g>
         {/* bent legs / feet on floor — de-emphasise */}
-        <g opacity={0.45}>
-          <line x1="100" y1="144" x2="76" y2="126" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-          <line x1="76" y1="126" x2="56" y2="148" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <g opacity={0.18}>
+          <line x1="100" y1="144" x2="76" y2="126" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+          <line x1="76" y1="126" x2="56" y2="148" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
           {/* foot line */}
-          <line x1="56" y1="148" x2="46" y2="154" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-          <line x1="100" y1="144" x2="124" y2="126" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-          <line x1="124" y1="126" x2="144" y2="148" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+          <line x1="56" y1="148" x2="46" y2="154" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+          <line x1="100" y1="144" x2="124" y2="126" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+          <line x1="124" y1="126" x2="144" y2="148" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
           {/* foot line */}
-          <line x1="144" y1="148" x2="154" y2="154" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+          <line x1="144" y1="148" x2="154" y2="154" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         </g>
       </g>
       {/* back-and-forth arc above the roller */}

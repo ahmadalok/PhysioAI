@@ -14,7 +14,7 @@ export function ClamshellFigure(props: FigureProps) {
         }
         .cs-target { animation: cs-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .cs-target { animation-play-state: running; }
-        @keyframes cs-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes cs-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .cs-second { animation: cs-pelvis 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .cs-second { animation-play-state: running; }
         @keyframes cs-pelvis {
@@ -32,34 +32,34 @@ export function ClamshellFigure(props: FigureProps) {
       <ellipse cx="90" cy="163" rx="54" ry="4" fill="currentColor" opacity={0.08} />
       {/* torso side-lying — pelvis steadies with counter-roll as secondary */}
       <g className="cs-second" style={{ transformOrigin: '98px 148px' }}>
-        <line x1="60" y1="148" x2="136" y2="148" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="60" y1="148" x2="136" y2="148" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* neck + head */}
-        <line x1="136" y1="148" x2="148" y2="140" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="154" cy="132" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+        <line x1="136" y1="148" x2="148" y2="140" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <circle cx="154" cy="132" r="9" fill="currentColor" opacity={0.3} />
       </g>
       {/* bottom leg: thigh + shin (fixed) — de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="60" y1="148" x2="44" y2="128" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <line x1="44" y1="128" x2="20" y2="148" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="60" y1="148" x2="44" y2="128" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
+        <line x1="44" y1="128" x2="20" y2="148" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* foot line */}
-        <line x1="20" y1="148" x2="14" y2="154" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="20" y1="148" x2="14" y2="154" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
       </g>
       {/* top knee opens around hip, feet stay together */}
       <g className="cs-topleg" style={{ transformOrigin: '60px 148px' }}>
         {/* gluteus medius glow rides the opening thigh */}
         <g className="cs-target">
-          <ellipse cx="52" cy="140" rx="14" ry="7" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="52" cy="140" rx="17" ry="8" fill="#e11d48" opacity={0.8} stroke="none" />
         </g>
-        <line x1="60" y1="148" x2="44" y2="128" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <line x1="44" y1="128" x2="20" y2="148" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="60" y1="148" x2="44" y2="128" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <line x1="44" y1="128" x2="20" y2="148" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* foot line */}
-        <line x1="20" y1="148" x2="14" y2="154" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="20" y1="148" x2="14" y2="154" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       </g>
       {/* supporting arm — de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="110" y1="148" x2="128" y2="132" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="110" y1="148" x2="128" y2="132" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* hand circle */}
-        <circle cx="128" cy="132" r="3" fill="currentColor" />
+        <circle cx="128" cy="132" r="3" fill="currentColor" opacity={0.3} />
       </g>
       {/* opening arc at the knee */}
       <path

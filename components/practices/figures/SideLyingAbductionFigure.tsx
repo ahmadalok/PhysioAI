@@ -14,7 +14,7 @@ export function SideLyingAbductionFigure(props: FigureProps) {
         }
         .sla-target { animation: sla-pulse 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .sla-target { animation-play-state: running; }
-        @keyframes sla-pulse { from { opacity: 0.12 } to { opacity: 0.28 } }
+        @keyframes sla-pulse { from { opacity: 0.55 } to { opacity: 0.95 } }
         .sla-second { animation: sla-waist 2.4s ease-in-out infinite alternate; animation-play-state: paused; }
         .playing .sla-second { animation-play-state: running; }
         @keyframes sla-waist {
@@ -32,38 +32,38 @@ export function SideLyingAbductionFigure(props: FigureProps) {
       <ellipse cx="90" cy="163" rx="58" ry="4" fill="currentColor" opacity={0.08} />
       {/* torso side-lying — supporting waist compresses 1px as secondary */}
       <g className="sla-second" style={{ transformOrigin: '105px 150px' }}>
-        <line x1="70" y1="150" x2="140" y2="150" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="70" y1="150" x2="140" y2="150" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* neck + head */}
-        <line x1="140" y1="150" x2="152" y2="142" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="158" cy="134" r="9" stroke="currentColor" strokeWidth="5" fill="none" />
+        <line x1="140" y1="150" x2="152" y2="142" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
+        <circle cx="158" cy="134" r="9" fill="currentColor" opacity={0.3} />
       </g>
       {/* bottom straight leg (fixed) — de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="70" y1="150" x2="22" y2="150" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="70" y1="150" x2="22" y2="150" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* foot line */}
-        <line x1="22" y1="150" x2="14" y2="156" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="22" y1="150" x2="14" y2="156" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
       </g>
       {/* top straight leg lifts around hip */}
       <g className="sla-topleg" style={{ transformOrigin: '70px 150px' }}>
         {/* side-of-hip glow rides the lifting leg */}
         <g className="sla-target">
-          <ellipse cx="58" cy="148" rx="16" ry="7" fill="currentColor" opacity={0.18} stroke="none" />
+          <ellipse cx="58" cy="148" rx="19" ry="8" fill="#e11d48" opacity={0.8} stroke="none" />
         </g>
-        <line x1="70" y1="150" x2="22" y2="150" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+        <line x1="70" y1="150" x2="22" y2="150" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
         {/* foot line */}
-        <line x1="22" y1="150" x2="14" y2="156" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        <line x1="22" y1="150" x2="14" y2="156" stroke="currentColor" strokeWidth={11} opacity={0.3} strokeLinecap="round" />
       </g>
       {/* lower arm supporting head — de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="140" y1="150" x2="148" y2="134" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="140" y1="150" x2="148" y2="134" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* hand circle */}
-        <circle cx="148" cy="134" r="3" fill="currentColor" />
+        <circle cx="148" cy="134" r="3" fill="currentColor" opacity={0.3} />
       </g>
       {/* top arm resting on hip — de-emphasise */}
-      <g opacity={0.45}>
-        <line x1="110" y1="150" x2="104" y2="138" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <g opacity={0.18}>
+        <line x1="110" y1="150" x2="104" y2="138" stroke="currentColor" strokeWidth={11} strokeLinecap="round" />
         {/* hand circle */}
-        <circle cx="104" cy="138" r="3" fill="currentColor" />
+        <circle cx="104" cy="138" r="3" fill="currentColor" opacity={0.3} />
       </g>
       {/* rising arc at the ankle */}
       <path
