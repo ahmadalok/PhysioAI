@@ -4,42 +4,45 @@ import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 
-// A fuzzy knit bobble hat that perches on the figure's head. It is real 3D
-// geometry parented to the body, so it rotates, zooms and pans with the model
-// naturally (unlike the old 2D face overlay, it has no front/back to fight).
-// The dangling tail swings with a little spring physics whenever the view moves.
+// A little fez perched on the figure's head: a deep-red felt truncated cone with
+// a flat top and a long black tassel. It is real 3D geometry parented to the
+// body, so it rotates, zooms and pans with the model naturally. The tassel
+// swings with a touch of spring physics whenever the view moves.
 
-const KNIT = '#c0392b'    // cozy knit red
-const BRIM = '#f2efe6'    // off-white folded brim
-const POM = '#fafafa'     // fuzzy white pom-pom
+const FELT = '#8e1b1b'    // deep maroon felt
+const FELT_TOP = '#7a1616' // slightly darker flat top
+const TASSEL = '#161616'  // black cord + tuft
 
-function knitMaterial(color: string, roughness = 0.95) {
+function feltMaterial(color: string, roughness = 0.92) {
   return <meshStandardMaterial color={color} roughness={roughness} metalness={0} />
 }
 
 interface FuzzHatProps {
   // Crown anchor in the body's local coordinates, and a body-height unit the
-  // hat sizes itself from so it scales with the figure.
+  // fez sizes itself from so it stays proportional to the figure.
   position: [number, number, number]
   unit: number
 }
 
 export function FuzzHat({ position, unit }: FuzzHatProps) {
-  const tailRef = useRef<THREE.Group>(null)
-  // Swing state: angle + angular velocity on two axes (side-to-side, fore-aft).
+  const tasselRef = useRef<THREE.Group>(null)
   const sideS = useRef({ a: 0, v: 0 })
   const foreS = useRef({ a: 0, v: 0 })
   const prevAz = useRef<number | null>(null)
   const prevEl = useRef<number | null>(null)
 
-  const r = unit * 0.072 // cap radius, derived from body height
+  // Sized to the head (the skull is roughly this fraction of body height).
+  const baseR = unit * 0.034
+  const topR = unit * 0.028
+  const fezH = unit * 0.058
+  const fezCenterY = fezH * 0.12       // sit mostly above the crown, a little sunk
+  const topY = fezCenterY + fezH * 0.5 // flat top of the fez
 
   useFrame(({ camera, clock }, dtRaw) => {
-    const tail = tailRef.current
-    if (!tail) return
-    const dt = Math.min(dtRaw, 1 / 30) // clamp so a stutter can't explode the spring
+    const tassel = tasselRef.current
+    if (!tassel) return
+    const dt = Math.min(dtRaw, 1 / 30)
 
-    // Camera orbit angles; their per-frame change is what "shakes" the tail.
     const az = Math.atan2(camera.position.x, camera.position.z)
     const el = Math.atan2(camera.position.y, Math.hypot(camera.position.x, camera.position.z))
     if (prevAz.current === null) { prevAz.current = az; prevEl.current = el }
@@ -50,54 +53,52 @@ export function FuzzHat({ position, unit }: FuzzHatProps) {
     prevAz.current = az
     prevEl.current = el
 
-    // Spring-damper pulling the tail back to rest, plus an impulse from motion.
     const k = 26, damp = 4.5
-    const sideImpulse = THREE.MathUtils.clamp(dAz * 7, -0.6, 0.6)
-    const foreImpulse = THREE.MathUtils.clamp(-dEl * 7, -0.6, 0.6)
+    const sideImpulse = THREE.MathUtils.clamp(dAz * 7, -0.7, 0.7)
+    const foreImpulse = THREE.MathUtils.clamp(-dEl * 7, -0.7, 0.7)
     sideS.current.v += (-k * sideS.current.a - damp * sideS.current.v) * dt + sideImpulse
     sideS.current.a += sideS.current.v * dt
     foreS.current.v += (-k * foreS.current.a - damp * foreS.current.v) * dt + foreImpulse
     foreS.current.a += foreS.current.v * dt
 
-    // A gentle idle bob so the tail always looks alive.
     const t = clock.elapsedTime
-    tail.rotation.z = sideS.current.a + Math.sin(t * 1.5) * 0.05
-    tail.rotation.x = foreS.current.a + Math.cos(t * 1.2) * 0.04
+    tassel.rotation.z = sideS.current.a + Math.sin(t * 1.5) * 0.06
+    tassel.rotation.x = foreS.current.a + Math.cos(t * 1.2) * 0.05
   })
 
   return (
     <group position={position}>
-      {/* Cap dome, sunk slightly onto the crown so it reads as worn. */}
-      <mesh position={[0, -r * 0.15, 0]} scale={[1, 0.82, 1]}>
-        <sphereGeometry args={[r, 22, 18, 0, Math.PI * 2, 0, Math.PI * 0.6]} />
-        {knitMaterial(KNIT)}
+      {/* Fez body: a truncated cone, wider at the base, with a flat top. */}
+      <mesh position={[0, fezCenterY, 0]}>
+        <cylinderGeometry args={[topR, baseR, fezH, 32, 1, false]} />
+        {feltMaterial(FELT)}
+      </mesh>
+      {/* A hair-thin darker disc reads as the felt flat top. */}
+      <mesh position={[0, topY + 0.0001, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[topR, 32]} />
+        {feltMaterial(FELT_TOP, 0.85)}
       </mesh>
 
-      {/* Folded brim band around the base. */}
-      <mesh position={[0, -r * 0.55, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[r * 0.98, r * 0.17, 14, 32]} />
-        {knitMaterial(BRIM, 0.9)}
-      </mesh>
-
-      {/* Swinging tail: pivots at the top-back of the cap and droops down-back.
-          The whole group rotates from the spring, jiggling the pom on the end. */}
-      <group ref={tailRef} position={[0, r * 0.45, -r * 0.25]}>
-        <mesh position={[0, -r * 0.45, -r * 0.2]}>
-          <sphereGeometry args={[r * 0.2, 12, 10]} />
-          {knitMaterial(KNIT)}
+      {/* Tassel: a black button at the top centre, a cord draping down the back,
+          and a frayed tuft on the end. The whole group swings from the spring. */}
+      <group ref={tasselRef} position={[0, topY, 0]}>
+        <mesh position={[0, 0, 0]}>
+          <sphereGeometry args={[topR * 0.16, 10, 8]} />
+          {feltMaterial(TASSEL, 0.7)}
         </mesh>
-        <mesh position={[0, -r * 0.95, -r * 0.42]}>
-          <sphereGeometry args={[r * 0.16, 12, 10]} />
-          {knitMaterial(KNIT)}
+        {/* cord: a thin cylinder leaning back and down */}
+        <mesh position={[0, -fezH * 0.5, -baseR * 0.45]} rotation={[0.5, 0, 0]}>
+          <cylinderGeometry args={[topR * 0.05, topR * 0.05, fezH * 1.15, 6]} />
+          {feltMaterial(TASSEL, 0.7)}
         </mesh>
-        <mesh position={[0, -r * 1.4, -r * 0.62]}>
-          <sphereGeometry args={[r * 0.13, 12, 10]} />
-          {knitMaterial(KNIT)}
+        {/* frayed tuft at the end of the cord */}
+        <mesh position={[0, -fezH * 1.0, -baseR * 0.95]}>
+          <coneGeometry args={[topR * 0.22, fezH * 0.55, 8]} />
+          {feltMaterial(TASSEL, 0.95)}
         </mesh>
-        {/* Fuzzy pom-pom: a low-detail icosahedron reads as a soft tuft. */}
-        <mesh position={[0, -r * 1.9, -r * 0.84]}>
-          <icosahedronGeometry args={[r * 0.34, 1]} />
-          {knitMaterial(POM, 1)}
+        <mesh position={[0, -fezH * 1.32, -baseR * 1.05]}>
+          <coneGeometry args={[topR * 0.12, fezH * 0.3, 6]} />
+          {feltMaterial(TASSEL, 0.95)}
         </mesh>
       </group>
     </group>

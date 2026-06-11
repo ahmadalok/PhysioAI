@@ -75,6 +75,15 @@ function weldSmooth(root: THREE.Object3D): THREE.Object3D {
   return root
 }
 
+// three.js dropped the `object.visible` check from its raycaster years ago, so a
+// depth-hidden muscle would STILL intercept hover/click — peeling a layer would
+// then pick the invisible muscle in front instead of the exposed one behind.
+// Giving each muscle mesh a visibility-aware raycast restores "pick what you see".
+const meshRaycast = THREE.Mesh.prototype.raycast
+function visibleRaycast(this: THREE.Mesh, raycaster: THREE.Raycaster, intersects: THREE.Intersection[]) {
+  if (this.visible) meshRaycast.call(this, raycaster, intersects)
+}
+
 // Clone the muscle scene, give every muscle mesh its OWN material instance (so
 // highlighting one doesn't light the rest), and index meshes by catalog id.
 function prepareMuscles(scene: THREE.Object3D) {
@@ -87,6 +96,7 @@ function prepareMuscles(scene: THREE.Object3D) {
     if (!id) return
     const base = mesh.material as THREE.MeshStandardMaterial
     mesh.material = base.clone() // independent emissive per mesh
+    mesh.raycast = visibleRaycast // a hidden depth band must not block picks
     const list = byId.get(id) ?? []
     list.push(mesh)
     byId.set(id, list)
