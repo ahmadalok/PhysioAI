@@ -139,6 +139,24 @@ function applyFocusGhost(
   }
 }
 
+// See-through skeleton: when the user is looking inside the body (x-ray muscle
+// focus, or a peeled depth band), opaque bones would hide exactly what they are
+// trying to see. Same module-level mutation pattern as the helpers above.
+function applySkeletonGhost(root: THREE.Object3D, ghost: boolean) {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh
+    if (!mesh.isMesh) return
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+    for (const m of mats) {
+      const mat = m as THREE.MeshStandardMaterial
+      mat.transparent = ghost
+      mat.opacity = ghost ? 0.22 : 1
+      mat.depthWrite = !ghost
+      mat.needsUpdate = true
+    }
+  })
+}
+
 interface RealisticBodyProps {
   layers: LayerState
   depth: DepthState
@@ -222,6 +240,15 @@ export function RealisticBody({ layers, depth, hoveredId, selectedId, issueHighl
     const ghost = selectedId !== null && getMuscle(selectedId)?.depth !== 'superficial'
     applyFocusGhost(byId, selectedId, ghost)
   }, [byId, selectedId])
+
+  // Bones block the view of exactly what x-ray focus and depth peeling try to
+  // reveal (deep muscles live inside the ribcage and pelvis), so the skeleton
+  // turns translucent whenever the user is looking inside.
+  useEffect(() => {
+    const xray = selectedId !== null && getMuscle(selectedId)?.depth !== 'superficial'
+    const peeled = !depth.superficial || !depth.intermediate || !depth.deep
+    applySkeletonGhost(skeletonObj, xray || peeled)
+  }, [skeletonObj, selectedId, depth])
 
   const handleMove = useCallback((e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation()
