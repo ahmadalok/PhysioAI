@@ -58,7 +58,14 @@ export function BodyScene({ layers, depth, selectedId, issueHighlight, onSelectM
   useEffect(() => {
     const restore = () => setDragMode(controlsRef.current, 'rotate')
     window.addEventListener('pointerup', restore)
-    return () => window.removeEventListener('pointerup', restore)
+    // pointercancel covers interrupted touch gestures (OS gestures, palm
+    // rejection) that never deliver a pointerup — without it the camera
+    // would stay stuck in pan mode.
+    window.addEventListener('pointercancel', restore)
+    return () => {
+      window.removeEventListener('pointerup', restore)
+      window.removeEventListener('pointercancel', restore)
+    }
   }, [])
 
   return (
