@@ -9,6 +9,11 @@ description into a structured multi-week rehab program.
 > Educational tool, not a medical device. Nothing here replaces a real diagnosis or
 > personal treatment plan — it is a helper, not a substitute for professional care.
 
+**New to the codebase?** Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — a
+plain-language walkthrough of how everything works: structure, the component/function
+tree, the stack, network communication, how to toggle features, and a full security
+section.
+
 ## Features
 
 - **3D muscle figure** built from the open-source Z-Anatomy model, with ~90
