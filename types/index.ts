@@ -70,19 +70,6 @@ export interface Program {
   program_weeks: ProgramWeek[]
 }
 
-export interface IssueCause {
-  condition: string
-  region: BodyRegion
-  explanation: string
-}
-
-export interface IssueAnalysis {
-  region: BodyRegion | null
-  seek_medical_attention: boolean
-  advice: string
-  causes: IssueCause[]
-}
-
 export interface GenerateProgramInput {
   region: BodyRegion
   condition: string | null

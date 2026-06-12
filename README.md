@@ -86,6 +86,11 @@ npm run typecheck  # tsc --noEmit
 npm run lint       # eslint
 ```
 
+## Deploying online
+
+To put PhysioAI on a public URL (Vercel + Supabase + Gemini, all free tiers), follow
+the step-by-step beginner guide in [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## How the data fits together
 
 All clinical content is hand-authored, frozen JSON read with zero runtime AI, so

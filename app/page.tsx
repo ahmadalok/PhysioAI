@@ -10,6 +10,7 @@ import { GuidedTriage } from '@/components/assessment/GuidedTriage'
 import { useBodyViewer } from '@/hooks/useBodyViewer'
 import { getMuscle, getIssue, primaryMusclesForIssue } from '@/lib/anatomy/db'
 import { PracticesPanel } from '@/components/practices/PracticesPanel'
+import { GUIDED_TRIAGE_ENABLED } from '@/lib/featureFlags'
 import type { BodyRegion } from '@/types'
 
 export default function HomePage() {
@@ -62,7 +63,6 @@ export default function HomePage() {
         seedDescription={geminiSeed}
         onClose={() => { setSelectedMuscleId(null); setSelectedIssueId(null); setRegionOverride(null) }}
         onPickRegion={handlePickRegion}
-        onSeedDescription={setGeminiSeed}
       />
 
       {/* CENTER: 3D figure, local-DB search, then issue detail */}
@@ -94,23 +94,27 @@ export default function HomePage() {
               </svg>
               {centerMode === 'painpoint' ? 'Pain-point mode: on' : 'Where does it hurt?'}
             </button>
-            <button
-              onClick={() => setCenterMode(m => (m === 'triage' ? 'search' : 'triage'))}
-              aria-pressed={centerMode === 'triage'}
-              className={`mb-2 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors
-                ${centerMode === 'triage'
-                  ? 'bg-sky-500 border-sky-500 text-white shadow-[0_2px_10px_rgba(14,165,233,0.35)]'
-                  : 'dark:bg-emd-surface dark:border-emd-accent/25 dark:text-emd-muted border-clinical-border text-clinical-muted hover:border-sky-400 hover:text-sky-500'}`}
-            >
-              <svg viewBox="0 0 12 12" className="w-3 h-3" aria-hidden="true">
-                <path d="M2.5 2.5h7M2.5 6h7M2.5 9.5h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" fill="none" />
-              </svg>
-              {centerMode === 'triage' ? 'Guided triage: on' : 'Guided triage'}
-            </button>
+            {/* Guided triage is hidden behind a flag for now (kept for a future
+                update); only the pain-point pill shows when it is off. */}
+            {GUIDED_TRIAGE_ENABLED && (
+              <button
+                onClick={() => setCenterMode(m => (m === 'triage' ? 'search' : 'triage'))}
+                aria-pressed={centerMode === 'triage'}
+                className={`mb-2 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors
+                  ${centerMode === 'triage'
+                    ? 'bg-sky-500 border-sky-500 text-white shadow-[0_2px_10px_rgba(14,165,233,0.35)]'
+                    : 'dark:bg-emd-surface dark:border-emd-accent/25 dark:text-emd-muted border-clinical-border text-clinical-muted hover:border-sky-400 hover:text-sky-500'}`}
+              >
+                <svg viewBox="0 0 12 12" className="w-3 h-3" aria-hidden="true">
+                  <path d="M2.5 2.5h7M2.5 6h7M2.5 9.5h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+                </svg>
+                {centerMode === 'triage' ? 'Guided triage: on' : 'Guided triage'}
+              </button>
+            )}
           </div>
           {centerMode === 'painpoint'
             ? <PainPointResults muscleId={selectedMuscleId} onSelectIssue={handleSelectIssue} />
-            : centerMode === 'triage'
+            : centerMode === 'triage' && GUIDED_TRIAGE_ENABLED
             ? <GuidedTriage muscleId={selectedMuscleId} onSelectIssue={handleSelectIssue} />
             : <LocalIssueSearch onSelectIssue={handleSelectIssue} />}
           <IssueDetail

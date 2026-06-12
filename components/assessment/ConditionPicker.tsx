@@ -3,8 +3,6 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { GoalSelector } from './GoalSelector'
 import { DidYouKnowCard } from '@/components/facts/DidYouKnowCard'
-import { AiIssueSearch } from './AiIssueSearch'
-import { AI_SEARCH_ENABLED } from '@/lib/featureFlags'
 import type { BodyRegion, Goal } from '@/types'
 
 const REGION_CONDITIONS: Record<string, string[]> = {
@@ -39,7 +37,6 @@ interface ConditionPickerProps {
   seedDescription?: string
   onClose: () => void
   onPickRegion?: (region: BodyRegion) => void
-  onSeedDescription?: (text: string) => void
 }
 
 // Tiny numbered progress dot used by the two-step header in the active state.
@@ -67,7 +64,7 @@ function StepDot({ n, label, state }: { n: string; label: string; state: 'done' 
   )
 }
 
-export function ConditionPicker({ region, seedDescription, onClose, onPickRegion, onSeedDescription }: ConditionPickerProps) {
+export function ConditionPicker({ region, seedDescription, onClose, onPickRegion }: ConditionPickerProps) {
   const router = useRouter()
   const [selectedCondition, setSelectedCondition] = useState<string | null>(null)
   const [freeText, setFreeText] = useState('')
@@ -116,13 +113,6 @@ export function ConditionPicker({ region, seedDescription, onClose, onPickRegion
     }
   }
 
-  // The Gemini symptom search lives in the left panel and can be turned off in
-  // one place via the AI_SEARCH_ENABLED flag. It needs both callbacks to act on
-  // a result, so it only renders when the parent wires them up.
-  const aiSearch = AI_SEARCH_ENABLED && onPickRegion && onSeedDescription
-    ? <AiIssueSearch onPickRegion={onPickRegion} onSeedDescription={onSeedDescription} />
-    : null
-
   if (!region) {
     const steps = [
       { n: '1', t: 'Pick an area', d: 'Click a muscle on the 3D body, or start from a popular area below.' },
@@ -139,8 +129,6 @@ export function ConditionPicker({ region, seedDescription, onClose, onPickRegion
             Find the source of your pain and get a guided rehab program built around it.
           </p>
         </div>
-
-        {aiSearch}
 
         <div className="flex flex-col gap-0">
           <p className="text-[9px] tracking-widest font-semibold mb-3 dark:text-emd-muted/50 text-clinical-muted/50">
@@ -204,8 +192,6 @@ export function ConditionPicker({ region, seedDescription, onClose, onPickRegion
       <p className="-mt-2 text-[9px] dark:text-emd-muted/60 text-clinical-muted/60">
         Select what fits, or describe it in your own words below.
       </p>
-
-      {aiSearch}
 
       {/* Two-step progress: where am I in the flow? */}
       <div className="flex items-center gap-3 pb-3 border-b dark:border-emd-accent/10 border-clinical-border">
