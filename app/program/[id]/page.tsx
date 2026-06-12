@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { createClient as createServiceClient } from '@supabase/supabase-js'
@@ -50,6 +51,7 @@ export default async function ProgramPage({ params }: Props) {
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-8">
+      <Link href="/dashboard" className="text-[11px] mb-4 inline-block dark:text-emd-accent text-clinical-accent">← Your programs</Link>
       <div className="mb-2">
         <p className="text-[10px] tracking-widest dark:text-emd-muted text-clinical-muted">{program.region.replace(/_/g, ' ').toUpperCase()} · {program.goal.replace(/_/g, ' ').toUpperCase()}</p>
         <h1 className="text-xl font-semibold mt-1 dark:text-white text-clinical-muted">{program.title}</h1>

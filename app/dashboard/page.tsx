@@ -1,11 +1,13 @@
-import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
+import { GuestPrograms } from '@/components/dashboard/GuestPrograms'
 
 export default async function DashboardPage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) redirect('/auth')
+  // A guest still gets a dashboard: their programs are tied to the localStorage
+  // guest token and fetched client-side (service role) rather than by user_id.
+  if (!user) return <GuestPrograms />
 
   const { data: programs } = await supabase
     .from('programs')

@@ -23,13 +23,10 @@ export async function updateSession(request: NextRequest) {
     }
   )
 
-  const { data: { user } } = await supabase.auth.getUser()
-
-  if (!user && request.nextUrl.pathname.startsWith('/dashboard')) {
-    const url = request.nextUrl.clone()
-    url.pathname = '/auth'
-    return NextResponse.redirect(url)
-  }
+  // Refresh the auth session cookie. We no longer gate /dashboard here: the
+  // dashboard renders a guest view (programs tied to the localStorage token) for
+  // signed-out visitors instead of bouncing them to /auth.
+  await supabase.auth.getUser()
 
   return supabaseResponse
 }
