@@ -6,8 +6,8 @@ the deep ones, trace the nerves that supply them, and open animated rehab practi
 for any issue. An optional Gemini-powered search turns a plain-language description
 of your symptoms into likely regions and conditions.
 
-> Educational tool, not a medical device. Nothing here is a diagnosis or a
-> personal treatment plan.
+> Educational tool, not a medical device. Nothing here replaces a real diagnosis or
+> personal treatment plan — it is a helper, not a substitute for professional care.
 
 ## Features
 
