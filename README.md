@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PhysioAI
 
-## Getting Started
+An interactive, browser-based physiotherapy explorer. Spin a 3D anatomical figure,
+click a muscle to see the conditions linked to it, peel back muscle layers to reach
+the deep ones, trace the nerves that supply them, and open animated rehab practices
+for any issue. An optional Gemini-powered search turns a plain-language description
+of your symptoms into likely regions and conditions.
 
-First, run the development server:
+> Educational tool, not a medical device. Nothing here is a diagnosis or a
+> personal treatment plan.
+
+## Features
+
+- **3D muscle figure** built from the open-source Z-Anatomy model, with ~90
+  pickable muscles. Hover to identify, click to select, orbit / zoom-to-cursor /
+  drag-to-pan to inspect.
+- **Depth peeling** — superficial / intermediate / deep toggles reveal the muscles
+  hidden beneath others. An x-ray focus mode fades the rest of the body (and the
+  skeleton) so a selected deep muscle shows through.
+- **Click-to-issues database** — selecting a muscle surfaces its primary issues,
+  the issues it is secondarily *involved in*, and the muscles that may *share the
+  cause*. Each issue carries mechanism, aggravators, what helps, recovery outlook,
+  red flags, and a diagnosis-source badge (muscle / nerve / tendon / joint).
+- **Peripheral nerve layer** — 18 nerves link the muscles they innervate to the
+  issues they can drive (for example the long thoracic nerve and scapular winging).
+- **Animated practice library** — 38 stretches, strengthening drills, and mobility
+  exercises, each with a hand-drawn animated SVG figure that loops the movement,
+  plus target muscles, progressions, common mistakes, and breathing cues.
+- **Gemini "Ask AI" search** — describe symptoms in your own words and get likely
+  regions and conditions back; degrades gracefully when the API is unavailable.
+- **Did You Know?** — a rotating card of 525 medically reviewed training, nutrition,
+  and anatomy facts.
+- **Program generator** — turns a region, condition, and goal into a structured
+  multi-week rehab program (backed by Supabase + Gemini).
+- A bit of personality: a toggleable head accessory (fez, pigtails, or none) that
+  rides on the figure with a touch of swing physics.
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router) + React 19, TypeScript (strict)
+- [React Three Fiber](https://r3f.docs.pmnd.rs/) + [drei](https://github.com/pmndrs/drei)
+  + [three.js](https://threejs.org) for the 3D viewer
+- Tailwind CSS 3 for styling
+- [Google Gemini](https://ai.google.dev/) (`@google/generative-ai`) for the AI flows
+- [Supabase](https://supabase.com) for auth and the program store
+- [Vitest](https://vitest.dev) for the data-integrity tests
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20+
+- A Supabase project (for auth and the program generator)
+- A Google Gemini API key (for the AI search and program generation)
+
+### Install and configure
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a `.env.local` in the project root:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+GEMINI_API_KEY=your-gemini-api-key
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The 3D viewer, the muscle/issue/nerve/practice database, and the facts card all
+work without any keys — only the AI search and program generator need Gemini and
+Supabase.
 
-## Learn More
+### Run
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev        # start the dev server on http://localhost:3000
+npm run build      # production build
+npm run start      # serve the production build
+npm test           # data-integrity test suite (Vitest)
+npm run typecheck  # tsc --noEmit
+npm run lint       # eslint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How the data fits together
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All clinical content is hand-authored, frozen JSON read with zero runtime AI, so
+clicking a muscle is a pure lookup. Integrity tests keep every cross-reference valid.
 
-## Deploy on Vercel
+| File | Holds | Count |
+| --- | --- | --- |
+| `data/muscle-catalog.json` | muscles (id, group, region, depth, primary issues) | 90 |
+| `data/issues.json` | conditions (mechanism, causes, red flags, source type, nerves, practices, related muscles/issues) | 64 |
+| `data/nerves.json` | nerves (origin, muscles supplied, issues driven) | 18 |
+| `data/practices.json` | rehab practices (steps, dosage, targets, progressions) | 38 |
+| `data/facts.json` | did-you-know facts across 8 categories | 525 |
+| `data/muscle-map.json` | Blender source-object name to glTF node id | — |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`lib/anatomy/db.ts` and `lib/anatomy/facts.ts` are the read points; the readers
+resolve relationships in both directions (a muscle's issues, an issue's primary
+muscles, a nerve's muscles, co-occurring muscles, and so on).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 3D model pipeline
+
+The pickable `muscles.glb` is produced from the Z-Anatomy Blender file by a headless
+export script (`.anatomy-src/export_muscles_pickable.py`) driven by
+`data/muscle-map.json`. It copies and joins each muscle's source parts, decimates
+them, applies one shared material, and writes one named node per muscle per side so
+the viewer's raycaster can resolve clicks. The large Z-Anatomy source is not checked
+into the repo.
+
+## Attribution
+
+Anatomical models are from [Z-Anatomy](https://www.z-anatomy.com/), licensed under
+CC BY-SA 3.0. Attribution is preserved in the app's viewer.
