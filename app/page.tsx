@@ -6,6 +6,7 @@ import { MuscleIssuesPanel } from '@/components/assessment/MuscleIssuesPanel'
 import { LocalIssueSearch } from '@/components/assessment/LocalIssueSearch'
 import { IssueDetail } from '@/components/assessment/IssueDetail'
 import { PainPointResults } from '@/components/assessment/PainPointResults'
+import { GuidedTriage } from '@/components/assessment/GuidedTriage'
 import { useBodyViewer } from '@/hooks/useBodyViewer'
 import { getMuscle, getIssue, primaryMusclesForIssue } from '@/lib/anatomy/db'
 import { PracticesPanel } from '@/components/practices/PracticesPanel'
@@ -16,8 +17,9 @@ export default function HomePage() {
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null)
   const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null)
   const [geminiSeed, setGeminiSeed] = useState('')
-  // Pain-point mode: tap the body to get a ranked list of likely issues there.
-  const [painPointMode, setPainPointMode] = useState(false)
+  // Center column has three mutually-exclusive modes: free-text search (default),
+  // pain-point (tap -> ranked list), and guided triage (tap -> questions -> list).
+  const [centerMode, setCenterMode] = useState<'search' | 'painpoint' | 'triage'>('search')
   // Set by the POPULAR AREAS buttons; a muscle selection always wins over it.
   const [regionOverride, setRegionOverride] = useState<BodyRegion | null>(null)
 
@@ -78,23 +80,38 @@ export default function HomePage() {
         </div>
         <div className="shrink-0 max-h-[40%] overflow-y-auto py-4 border-t dark:border-emd-accent/10 border-clinical-border
           dark:bg-emd-bg bg-clinical-bg">
-          <div className="w-full max-w-xl mx-auto px-4 flex justify-center">
+          <div className="w-full max-w-xl mx-auto px-4 flex justify-center gap-2 flex-wrap">
             <button
-              onClick={() => setPainPointMode(v => !v)}
-              aria-pressed={painPointMode}
+              onClick={() => setCenterMode(m => (m === 'painpoint' ? 'search' : 'painpoint'))}
+              aria-pressed={centerMode === 'painpoint'}
               className={`mb-2 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors
-                ${painPointMode
+                ${centerMode === 'painpoint'
                   ? 'bg-rose-500 border-rose-500 text-white shadow-[0_2px_10px_rgba(244,63,94,0.35)]'
                   : 'dark:bg-emd-surface dark:border-emd-accent/25 dark:text-emd-muted border-clinical-border text-clinical-muted hover:border-rose-400 hover:text-rose-500'}`}
             >
               <svg viewBox="0 0 12 12" className="w-3 h-3" aria-hidden="true">
                 <path d="M6 1.5 C3.5 4 2 5.5 2 7.5 a4 4 0 0 0 8 0 C10 5.5 8.5 4 6 1.5 Z" fill="currentColor" />
               </svg>
-              {painPointMode ? 'Pain-point mode: on' : 'Where does it hurt?'}
+              {centerMode === 'painpoint' ? 'Pain-point mode: on' : 'Where does it hurt?'}
+            </button>
+            <button
+              onClick={() => setCenterMode(m => (m === 'triage' ? 'search' : 'triage'))}
+              aria-pressed={centerMode === 'triage'}
+              className={`mb-2 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors
+                ${centerMode === 'triage'
+                  ? 'bg-sky-500 border-sky-500 text-white shadow-[0_2px_10px_rgba(14,165,233,0.35)]'
+                  : 'dark:bg-emd-surface dark:border-emd-accent/25 dark:text-emd-muted border-clinical-border text-clinical-muted hover:border-sky-400 hover:text-sky-500'}`}
+            >
+              <svg viewBox="0 0 12 12" className="w-3 h-3" aria-hidden="true">
+                <path d="M2.5 2.5h7M2.5 6h7M2.5 9.5h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+              </svg>
+              {centerMode === 'triage' ? 'Guided triage: on' : 'Guided triage'}
             </button>
           </div>
-          {painPointMode
+          {centerMode === 'painpoint'
             ? <PainPointResults muscleId={selectedMuscleId} onSelectIssue={handleSelectIssue} />
+            : centerMode === 'triage'
+            ? <GuidedTriage muscleId={selectedMuscleId} onSelectIssue={handleSelectIssue} />
             : <LocalIssueSearch onSelectIssue={handleSelectIssue} />}
           <IssueDetail
             issueId={selectedIssueId}

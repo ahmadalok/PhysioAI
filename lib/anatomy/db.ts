@@ -5,7 +5,10 @@ import catalogJson from '@/data/muscle-catalog.json'
 import issuesJson from '@/data/issues.json'
 import practicesJson from '@/data/practices.json'
 import nervesJson from '@/data/nerves.json'
-import type { Muscle, Issue, Practice, Nerve } from '@/types'
+import type {
+  Muscle, Issue, Practice, Nerve, IssueSource,
+  TriageAnswers, TriageSensation, TriageOnset, TriageAggravation,
+} from '@/types'
 
 const catalog = catalogJson as Muscle[]
 const issues = issuesJson as Issue[]
@@ -128,7 +131,10 @@ export interface RankedIssue {
   score: number
 }
 
-export function rankIssuesForMuscle(muscleId: string, limit = 6): RankedIssue[] {
+// The anatomical base score for every candidate issue around a tapped muscle:
+// the muscle's own primary issues weigh most, the issues it is secondarily
+// involved in weigh less, and its shared-cause neighbours' issues weigh least.
+function baseScores(muscleId: string): Map<string, number> {
   const scores = new Map<string, number>()
   const add = (id: string, w: number) => scores.set(id, (scores.get(id) ?? 0) + w)
 
@@ -137,10 +143,73 @@ export function rankIssuesForMuscle(muscleId: string, limit = 6): RankedIssue[] 
   for (const m of coOccurringMuscles(muscleId)) {                 // shared-cause neighbours
     for (const i of issuesForMuscle(m.id)) add(i.id, 1)
   }
+  return scores
+}
 
+function rankFromScores(scores: Map<string, number>, limit: number): RankedIssue[] {
   return [...scores.entries()]
     .map(([id, score]) => ({ issue: issueById.get(id), score }))
     .filter((r): r is RankedIssue => Boolean(r.issue))
     .sort((a, b) => b.score - a.score || a.issue.name.localeCompare(b.issue.name))
     .slice(0, limit)
+}
+
+export function rankIssuesForMuscle(muscleId: string, limit = 6): RankedIssue[] {
+  return rankFromScores(baseScores(muscleId), limit)
+}
+
+// --- Guided triage: three quick questions refine the pain-point ranking. Each
+// answer maps to a structured signal already in the database, so the refinement
+// is deterministic and offline: sensation -> the issue's source type, onset ->
+// keywords in how the problem develops, aggravation -> keywords in what makes it
+// worse. The nudges are modest, so the anatomical base score still dominates and
+// the answers only re-order plausible candidates. ---
+
+const SENSATION_SOURCES: Record<TriageSensation, IssueSource[]> = {
+  aching: ['muscular'],
+  sharp: ['tendon', 'joint'],
+  burning: ['nerve_related'],
+  stiff: ['joint', 'muscular'],
+}
+
+const ONSET_KEYWORDS: Record<TriageOnset, string[]> = {
+  sudden: ['tear', 'strain', 'sprain', 'acute', 'sudden', 'trauma', 'pop', 'twist', 'rupture', 'wrench', 'fall'],
+  gradual: ['overuse', 'repetitive', 'gradual', 'chronic', 'tendinopath', 'degenerat', 'over time', 'prolonged', 'cumulative', 'build'],
+}
+
+const AGGRAVATION_KEYWORDS: Record<TriageAggravation, string[]> = {
+  movement: ['lift', 'movement', 'activity', 'load', 'running', 'overhead', 'grip', 'reach', 'bend', 'twist', 'climb', 'jump', 'push', 'pull', 'rotat', 'walk', 'squat', 'throw', 'carry'],
+  rest: ['rest', 'night', 'sitting', 'sleep', 'prolonged', 'morning', 'still', 'inactivity', 'sustained', 'desk'],
+}
+
+const containsAny = (text: string, keywords: string[]): boolean => {
+  const t = text.toLowerCase()
+  return keywords.some(k => t.includes(k))
+}
+
+// How much the triage answers raise this issue's likelihood. Each independent
+// signal that matches adds a fixed weight; non-matches add nothing.
+export function triageBoost(issue: Issue, answers: TriageAnswers): number {
+  let boost = 0
+  if (answers.sensation && SENSATION_SOURCES[answers.sensation].includes(issue.sourceType)) {
+    boost += 1.5
+  }
+  if (answers.onset && containsAny(issue.mechanism, ONSET_KEYWORDS[answers.onset])) {
+    boost += 1
+  }
+  if (answers.aggravation && containsAny(issue.aggravators.join(' '), AGGRAVATION_KEYWORDS[answers.aggravation])) {
+    boost += 1
+  }
+  return boost
+}
+
+// The pain-point ranking, re-weighted by the triage answers. With no answers
+// this is exactly rankIssuesForMuscle.
+export function triageRank(muscleId: string, answers: TriageAnswers, limit = 6): RankedIssue[] {
+  const scores = baseScores(muscleId)
+  for (const [id, base] of scores) {
+    const issue = issueById.get(id)
+    if (issue) scores.set(id, base + triageBoost(issue, answers))
+  }
+  return rankFromScores(scores, limit)
 }

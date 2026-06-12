@@ -8,8 +8,9 @@ import {
   getMuscle, getIssue, issuesForMuscle, searchIssues, muscleIdFromMeshName, getPractice,
   issuesInvolvingMuscle, primaryMusclesForIssue, coOccurringMuscles, practicesForIssue,
   getNerve, nervesForMuscle, musclesForNerve, issuesForNerve, nervesForIssue,
-  rankIssuesForMuscle,
+  rankIssuesForMuscle, triageBoost, triageRank,
 } from '@/lib/anatomy/db'
+import type { Issue } from '@/types'
 import { FIGURE_IDS } from '@/components/practices/figures'
 
 describe('data integrity', () => {
@@ -268,5 +269,58 @@ describe('pain-point ranking', () => {
   it('respects the limit and returns empty for an unknown muscle', () => {
     expect(rankIssuesForMuscle('serratus_anterior', 3).length).toBeLessThanOrEqual(3)
     expect(rankIssuesForMuscle('nope')).toEqual([])
+  })
+})
+
+describe('guided triage', () => {
+  // A crafted issue lets us test each answer signal deterministically, without
+  // depending on the exact wording of any real issue in the database.
+  const fake: Issue = {
+    id: 'fake', name: 'Fake', summary: '', sourceType: 'nerve_related',
+    mechanism: 'A nerve is compressed suddenly after a fall.',
+    commonCauses: [], aggravators: ['worse at night', 'prolonged sitting'],
+    whatHelps: [], recoveryOutlook: '', redFlags: [],
+    relatedIssues: [], relatedMuscles: [], nerves: [], practices: [],
+  }
+
+  describe('triageBoost', () => {
+    it('is zero with no answers', () => {
+      expect(triageBoost(fake, {})).toBe(0)
+    })
+    it('boosts when the sensation maps to the issue source type', () => {
+      expect(triageBoost(fake, { sensation: 'burning' })).toBe(1.5)   // burning -> nerve_related
+    })
+    it('does not boost when the sensation maps to a different source type', () => {
+      expect(triageBoost(fake, { sensation: 'aching' })).toBe(0)      // aching -> muscular
+    })
+    it('boosts when the onset keyword appears in the mechanism', () => {
+      expect(triageBoost(fake, { onset: 'sudden' })).toBe(1)          // "suddenly" matches
+      expect(triageBoost(fake, { onset: 'gradual' })).toBe(0)
+    })
+    it('boosts when the aggravation keyword appears in the aggravators', () => {
+      expect(triageBoost(fake, { aggravation: 'rest' })).toBe(1)      // "night" matches
+      expect(triageBoost(fake, { aggravation: 'movement' })).toBe(0)
+    })
+    it('sums independent signals', () => {
+      expect(triageBoost(fake, { sensation: 'burning', onset: 'sudden', aggravation: 'rest' })).toBe(3.5)
+    })
+  })
+
+  describe('triageRank', () => {
+    it('with no answers matches the plain pain-point ranking', () => {
+      expect(triageRank('serratus_anterior', {}).map(r => r.issue.id))
+        .toEqual(rankIssuesForMuscle('serratus_anterior').map(r => r.issue.id))
+    })
+    it('a matching sensation raises a candidate issue score by exactly its boost', () => {
+      const id = 'scapular_winging' // nerve_related, primary of serratus
+      const before = triageRank('serratus_anterior', {}, 50).find(r => r.issue.id === id)
+      const after = triageRank('serratus_anterior', { sensation: 'burning' }, 50).find(r => r.issue.id === id)
+      expect(before).toBeTruthy()
+      expect(after!.score).toBeCloseTo(before!.score + 1.5)
+    })
+    it('respects the limit and returns empty for an unknown muscle', () => {
+      expect(triageRank('serratus_anterior', { sensation: 'burning' }, 3).length).toBeLessThanOrEqual(3)
+      expect(triageRank('nope', { sensation: 'burning' })).toEqual([])
+    })
   })
 })

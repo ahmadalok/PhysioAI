@@ -160,6 +160,20 @@ export interface Issue {
   practices: string[]       // Practice.id values (>=2)
 }
 
+// --- Guided triage: after the user taps where it hurts, three quick questions
+// refine the ranked shortlist. Each answer nudges the local-DB ranking; nothing
+// here leaves the browser. ---
+
+export type TriageSensation = 'aching' | 'sharp' | 'burning' | 'stiff'
+export type TriageOnset = 'sudden' | 'gradual'
+export type TriageAggravation = 'movement' | 'rest'
+
+export interface TriageAnswers {
+  sensation?: TriageSensation | null
+  onset?: TriageOnset | null
+  aggravation?: TriageAggravation | null
+}
+
 // --- Visual practice library (data/practices.json). Practices are reusable
 // across issues; Issue.practices references these by id. Distinct from the
 // program generator's Exercise type above. ---
