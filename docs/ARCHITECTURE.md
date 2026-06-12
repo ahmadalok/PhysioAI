@@ -1,8 +1,31 @@
-# PhysioAI — How the whole thing works (a beginner's guide)
+# PhysioAI — A study guide to a real web app
 
-This document explains the entire PhysioAI codebase in plain language. It assumes
-you can read a little code but does **not** assume you know React, Next.js, 3D, or
-databases. Every term is explained the first time it shows up.
+> **Who this is for.** This is a *teaching* document — a learning companion for new
+> developers and students who want to understand how a modern web app is built by
+> studying one end to end. It is for internal/personal study, **not** end-user help
+> or a contribution manual. It assumes you can read a little code but does **not**
+> assume you know React, Next.js, 3D, or databases. Every term is explained the first
+> time it appears.
+
+**How to study with it.** Read a section, then open the file it points at and match
+the words to the actual code — the explanation only sticks once you've seen the lines
+it describes. Do the **"Try it yourself"** experiments in [§13](#13-study-exercises-and-self-check);
+you learn far more by poking the running app than by reading about it. The
+**self-check questions** there let you test whether a section landed.
+
+**Concepts you'll learn from this project** (each links to where it shows up):
+
+- The **client/server split** — what runs in the browser vs. on a server, and why
+  secrets live on only one side — [§2](#2-the-10000-foot-view), [§8](#8-network-communication-who-talks-to-whom), [§10](#10-security-concepts)
+- The **component model** and one-way data flow (React) — [§5](#5-the-component-tree-who-draws-what)
+- **State management** with hooks — [§5](#5-the-component-tree-who-draws-what), [§7](#7-the-3d-viewer-explained)
+- Separating **data from UI** — a pure data layer + pure functions you can test — [§6](#6-the-data-layer-the-frozen-json-brain)
+- **REST-style API endpoints** and the request/response lifecycle — [§8](#8-network-communication-who-talks-to-whom)
+- **Databases, migrations, and Row Level Security** — [§6](#6-the-data-layer-the-frozen-json-brain), [§10](#10-security-concepts)
+- **Real-time 3D rendering** in a web page — [§7](#7-the-3d-viewer-explained)
+- **Capability-based access** — unguessable tokens instead of accounts — [§10](#10-security-concepts)
+- **Feature flags** for shipping/hiding work safely — [§9](#9-turning-features-on-and-off)
+- **Resilience patterns** — retry/fallback when an outside service fails — [§8](#8-network-communication-who-talks-to-whom)
 
 If you only read one thing: PhysioAI is a website. Most of it runs **in your
 browser** off hand-written data files (no internet needed). A small part — turning
@@ -23,6 +46,7 @@ a goal into a rehab program, and saving programs — talks to two outside servic
 10. [Security concepts](#10-security-concepts)
 11. [Glossary](#11-glossary)
 12. [Where to go next](#12-where-to-go-next)
+13. [Study exercises and self-check](#13-study-exercises-and-self-check)
 
 ---
 
@@ -546,3 +570,81 @@ When you build any of these, the pattern is: design it first (a short spec), put
 clinical data in the JSON files (and let the tests guard the cross-references), keep
 secrets server-side, and gate anything experimental behind a flag in
 `lib/featureFlags.ts`.
+
+---
+
+## 13. Study exercises and self-check
+
+This section turns the guide into a course. Work top to bottom; each part builds on
+the last.
+
+### Suggested study path
+
+1. **Get it running.** Follow the README, then `npm run dev`. Click around with the
+   guide's [§1](#1-what-physioai-is) and [§2](#2-the-10000-foot-view) open. Goal: a feel for what the app does.
+2. **Read one component fully.** Open `app/page.tsx` with [§5](#5-the-component-tree-who-draws-what) beside it. Find the
+   `useState` lines (that's the "single source of truth") and trace one callback
+   (e.g. `handleSelectMuscle`). Goal: understand data-down / events-up.
+3. **Read the data layer.** Open `lib/anatomy/db.ts` with [§6](#6-the-data-layer-the-frozen-json-brain). Pick one function and
+   follow what JSON it reads. Then run `npm test` and skim `db.test.ts` to see how
+   pure functions get tested. Goal: see why separating data from UI is powerful.
+4. **Follow a network call.** Read [§8](#8-network-communication-who-talks-to-whom) part B, then open
+   `app/api/generate-program/route.ts`. Goal: understand the request lifecycle and
+   the client/server boundary.
+5. **Study the security model.** Read [§10](#10-security-concepts) with
+   `supabase/migrations/001_initial.sql` and `lib/supabase/*` open. Goal: understand
+   secrets, RLS, and capability tokens — the ideas that transfer to any app.
+
+### Try it yourself (small experiments)
+
+Each one is safe and reversible. Do them in the running dev app.
+
+1. **Watch a feature flag work.** In `lib/featureFlags.ts` set
+   `GUIDED_TRIAGE_ENABLED = true`, save, reload. The "Guided triage" pill reappears.
+   Set it back to `false`. *Concept: feature flags ([§9](#9-turning-features-on-and-off)).*
+2. **Prove "clicking a muscle is local."** Open your browser's DevTools → Network tab,
+   clear it, then click muscles and peel layers. Notice **no requests fire**. Now
+   press **Generate Program** and watch a request to `/api/generate-program` appear.
+   *Concept: the client/server split ([§2](#2-the-10000-foot-view), [§8](#8-network-communication-who-talks-to-whom)).*
+3. **Add a log inside the data layer.** Temporarily add
+   `console.log('ranking', muscleId)` at the top of `rankIssuesForMuscle` in
+   `lib/anatomy/db.ts`. Reload, turn on "Where does it hurt?", tap the body, and watch
+   the console. Remove it after. *Concept: a pure data layer ([§6](#6-the-data-layer-the-frozen-json-brain)).*
+4. **Break a cross-reference on purpose.** In `data/issues.json`, change one
+   `relatedMuscles` entry to a muscle id that doesn't exist, then run `npm test`. Watch
+   a test fail and tell you exactly what's wrong. Undo it. *Concept: tests guarding
+   data integrity ([§6](#6-the-data-layer-the-frozen-json-brain)).*
+5. **See the secret boundary.** Search the browser bundle for your Gemini key (DevTools
+   → Sources, or search the page) — you won't find it, because it has no
+   `NEXT_PUBLIC_` prefix. The Supabase URL/anon key *are* there, by design.
+   *Concept: secrets vs. public env vars ([§10.1](#101-secrets-vs-public-values-the-next_public_-rule)).*
+6. **Change a tunable default.** In `hooks/useBodyViewer.ts` set
+   `skeleton: false` in `INITIAL_LAYERS`, reload, and see the figure start without the
+   skeleton. *Concept: configuration vs. code ([§9](#9-turning-features-on-and-off)).*
+
+### Check your understanding
+
+Try to answer before peeking; the bracket says where the answer lives.
+
+1. When you click a muscle, does any data leave your computer? Why or why not? *([§2](#2-the-10000-foot-view), [§6](#6-the-data-layer-the-frozen-json-brain))*
+2. What does "state lives at the top, flows down" mean, and which component is the
+   "single source of truth" for the main page? *([§5](#5-the-component-tree-who-draws-what))*
+3. Why is the Supabase **anon** key safe to ship to the browser, but the
+   **service-role** key is not? What stops the anon key from reading other people's
+   programs? *([§10.1](#101-secrets-vs-public-values-the-next_public_-rule), [§10.2](#102-row-level-security-rls--the-databases-own-bouncer))*
+4. A guest with no account still has "their" saved programs. How does the app know
+   which programs are theirs, and why is the token sent in the request body instead of
+   the URL? *([§10.4](#104-capability-tokens-guest-token--program-id))*
+5. Gemini returns an error mid-generation. What does the app do, and where is that
+   logic? *([§8](#8-network-communication-who-talks-to-whom) B, `lib/claude/client.ts`)*
+6. Where would you add a brand-new optional feature so it can be turned off in one
+   place? *([§9](#9-turning-features-on-and-off))*
+
+### Capstone: trace one feature end to end
+
+Pick **"generate a program"** and write down, in your own words, every hop from the
+button press to the program appearing on screen: which component holds the input,
+which file sends the request, what the server does with Supabase and Gemini, what the
+safety gate checks, what gets saved, and how the browser ends up on `/program/<id>`.
+Check yourself against [§8](#8-network-communication-who-talks-to-whom) part B. If you can narrate that without looking, you
+understand the architecture.

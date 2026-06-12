@@ -9,10 +9,11 @@ description into a structured multi-week rehab program.
 > Educational tool, not a medical device. Nothing here replaces a real diagnosis or
 > personal treatment plan — it is a helper, not a substitute for professional care.
 
-**New to the codebase?** Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — a
-plain-language walkthrough of how everything works: structure, the component/function
-tree, the stack, network communication, how to toggle features, and a full security
-section.
+**Studying this project to learn?** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) is a
+teaching guide for new developers and students — a plain-language walkthrough of how a
+real web app is built, using this codebase as the example: structure, the
+component/function tree, the stack, network communication, feature flags, and a full
+security section, with hands-on exercises and self-check questions.
 
 ## Features
 
