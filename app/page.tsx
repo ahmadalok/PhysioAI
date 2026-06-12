@@ -5,6 +5,7 @@ import { ConditionPicker } from '@/components/assessment/ConditionPicker'
 import { MuscleIssuesPanel } from '@/components/assessment/MuscleIssuesPanel'
 import { LocalIssueSearch } from '@/components/assessment/LocalIssueSearch'
 import { IssueDetail } from '@/components/assessment/IssueDetail'
+import { PainPointResults } from '@/components/assessment/PainPointResults'
 import { useBodyViewer } from '@/hooks/useBodyViewer'
 import { getMuscle, getIssue, primaryMusclesForIssue } from '@/lib/anatomy/db'
 import { PracticesPanel } from '@/components/practices/PracticesPanel'
@@ -15,6 +16,8 @@ export default function HomePage() {
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null)
   const [selectedIssueId, setSelectedIssueId] = useState<string | null>(null)
   const [geminiSeed, setGeminiSeed] = useState('')
+  // Pain-point mode: tap the body to get a ranked list of likely issues there.
+  const [painPointMode, setPainPointMode] = useState(false)
   // Set by the POPULAR AREAS buttons; a muscle selection always wins over it.
   const [regionOverride, setRegionOverride] = useState<BodyRegion | null>(null)
 
@@ -75,7 +78,24 @@ export default function HomePage() {
         </div>
         <div className="shrink-0 max-h-[40%] overflow-y-auto py-4 border-t dark:border-emd-accent/10 border-clinical-border
           dark:bg-emd-bg bg-clinical-bg">
-          <LocalIssueSearch onSelectIssue={handleSelectIssue} />
+          <div className="w-full max-w-xl mx-auto px-4 flex justify-center">
+            <button
+              onClick={() => setPainPointMode(v => !v)}
+              aria-pressed={painPointMode}
+              className={`mb-2 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-colors
+                ${painPointMode
+                  ? 'bg-rose-500 border-rose-500 text-white shadow-[0_2px_10px_rgba(244,63,94,0.35)]'
+                  : 'dark:bg-emd-surface dark:border-emd-accent/25 dark:text-emd-muted border-clinical-border text-clinical-muted hover:border-rose-400 hover:text-rose-500'}`}
+            >
+              <svg viewBox="0 0 12 12" className="w-3 h-3" aria-hidden="true">
+                <path d="M6 1.5 C3.5 4 2 5.5 2 7.5 a4 4 0 0 0 8 0 C10 5.5 8.5 4 6 1.5 Z" fill="currentColor" />
+              </svg>
+              {painPointMode ? 'Pain-point mode: on' : 'Where does it hurt?'}
+            </button>
+          </div>
+          {painPointMode
+            ? <PainPointResults muscleId={selectedMuscleId} onSelectIssue={handleSelectIssue} />
+            : <LocalIssueSearch onSelectIssue={handleSelectIssue} />}
           <IssueDetail
             issueId={selectedIssueId}
             onSelectIssue={handleSelectIssue}

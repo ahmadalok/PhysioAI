@@ -117,3 +117,30 @@ export function nervesForIssue(issueId: string): Nerve[] {
   if (!issue) return []
   return issue.nerves.map(id => nerveById.get(id)).filter((n): n is Nerve => Boolean(n))
 }
+
+// --- Pain-point mode: given the muscle tapped where it hurts, rank the issues
+// most likely to be behind that spot. The tapped muscle's own problems weigh
+// most, the issues it is secondarily involved in weigh less, and the problems of
+// the muscles that share its causes weigh least. ---
+
+export interface RankedIssue {
+  issue: Issue
+  score: number
+}
+
+export function rankIssuesForMuscle(muscleId: string, limit = 6): RankedIssue[] {
+  const scores = new Map<string, number>()
+  const add = (id: string, w: number) => scores.set(id, (scores.get(id) ?? 0) + w)
+
+  for (const i of issuesForMuscle(muscleId)) add(i.id, 3)         // its own primary issues
+  for (const i of issuesInvolvingMuscle(muscleId)) add(i.id, 2)   // secondarily involved
+  for (const m of coOccurringMuscles(muscleId)) {                 // shared-cause neighbours
+    for (const i of issuesForMuscle(m.id)) add(i.id, 1)
+  }
+
+  return [...scores.entries()]
+    .map(([id, score]) => ({ issue: issueById.get(id), score }))
+    .filter((r): r is RankedIssue => Boolean(r.issue))
+    .sort((a, b) => b.score - a.score || a.issue.name.localeCompare(b.issue.name))
+    .slice(0, limit)
+}

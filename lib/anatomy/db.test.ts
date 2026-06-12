@@ -8,6 +8,7 @@ import {
   getMuscle, getIssue, issuesForMuscle, searchIssues, muscleIdFromMeshName, getPractice,
   issuesInvolvingMuscle, primaryMusclesForIssue, coOccurringMuscles, practicesForIssue,
   getNerve, nervesForMuscle, musclesForNerve, issuesForNerve, nervesForIssue,
+  rankIssuesForMuscle,
 } from '@/lib/anatomy/db'
 import { FIGURE_IDS } from '@/components/practices/figures'
 
@@ -245,5 +246,27 @@ describe('correlation readers', () => {
   it('practicesForIssue returns the issue practices in order', () => {
     const ids = getIssue('scapular_winging')!.practices
     expect(practicesForIssue('scapular_winging').map(p => p.id)).toEqual(ids)
+  })
+})
+
+describe('pain-point ranking', () => {
+  it('ranks the tapped muscle primary issues highest and resolves to real issues', () => {
+    const ranked = rankIssuesForMuscle('serratus_anterior')
+    expect(ranked.length).toBeGreaterThan(0)
+    expect(ranked.length).toBeLessThanOrEqual(6)
+    // scores are non-increasing
+    for (let i = 1; i < ranked.length; i++) {
+      expect(ranked[i - 1].score).toBeGreaterThanOrEqual(ranked[i].score)
+    }
+    // a primary issue of serratus must rank at or near the top with a high score
+    const primaryIds = issuesForMuscle('serratus_anterior').map(i => i.id)
+    expect(primaryIds).toContain(ranked[0].issue.id)
+    expect(ranked[0].score).toBeGreaterThanOrEqual(3)
+    // every ranked entry is a real issue
+    for (const r of ranked) expect(getIssue(r.issue.id)).not.toBeNull()
+  })
+  it('respects the limit and returns empty for an unknown muscle', () => {
+    expect(rankIssuesForMuscle('serratus_anterior', 3).length).toBeLessThanOrEqual(3)
+    expect(rankIssuesForMuscle('nope')).toEqual([])
   })
 })
