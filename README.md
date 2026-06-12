@@ -23,6 +23,9 @@ of your symptoms into likely regions and conditions.
   red flags, and a diagnosis-source badge (muscle / nerve / tendon / joint).
 - **Peripheral nerve layer** — 18 nerves link the muscles they innervate to the
   issues they can drive (for example the long thoracic nerve and scapular winging).
+- **Pain-point mode** — tap the spot that hurts and get a ranked list of the
+  conditions most likely behind it, weighted by how directly each is tied to the
+  tapped muscle.
 - **Animated practice library** — 38 stretches, strengthening drills, and mobility
   exercises, each with a hand-drawn animated SVG figure that loops the movement,
   plus target muscles, progressions, common mistakes, and breathing cues.
