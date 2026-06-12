@@ -3,8 +3,8 @@
 An interactive, browser-based physiotherapy explorer. Spin a 3D anatomical figure,
 click a muscle to see the conditions linked to it, peel back muscle layers to reach
 the deep ones, trace the nerves that supply them, and open animated rehab practices
-for any issue. An optional Gemini-powered search turns a plain-language description
-of your symptoms into likely regions and conditions.
+for any issue. A Gemini-powered generator turns a region, goal, and a short
+description into a structured multi-week rehab program.
 
 > Educational tool, not a medical device. Nothing here replaces a real diagnosis or
 > personal treatment plan — it is a helper, not a substitute for professional care.
@@ -29,8 +29,6 @@ of your symptoms into likely regions and conditions.
 - **Animated practice library** — 38 stretches, strengthening drills, and mobility
   exercises, each with a hand-drawn animated SVG figure that loops the movement,
   plus target muscles, progressions, common mistakes, and breathing cues.
-- **Gemini "Ask AI" search** — describe symptoms in your own words and get likely
-  regions and conditions back; degrades gracefully when the API is unavailable.
 - **Did You Know?** — a rotating card of 525 medically reviewed training, nutrition,
   and anatomy facts.
 - **Program generator** — turns a region, condition, and goal into a structured
