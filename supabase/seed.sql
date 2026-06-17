@@ -27,7 +27,7 @@ insert into exercises (name, description, body_region, muscle_groups, conditions
  array['muscle_strain','stiffness','mobility'],
  'beginner', array['recover','mobility'],
  3, 12, 30,
- array[],
+ array[]::text[],
  'Recommended by NICE guidelines for non-specific low back pain. Improves spinal mobility.'),
 
 ('Glute Bridge',
@@ -36,7 +36,7 @@ insert into exercises (name, description, body_region, muscle_groups, conditions
  array['muscle_strain','general_strengthening','return_to_sport'],
  'beginner', array['recover','strengthen','return_to_sport'],
  3, 12, 60,
- array[],
+ array[]::text[],
  'Hip extensor strengthening reduces lumbar load. APTA guidelines recommend for LBP rehab.'),
 
 ('McKenzie Extension Press-Up',
@@ -64,7 +64,7 @@ insert into exercises (name, description, body_region, muscle_groups, conditions
  array['patellofemoral_pain','post_surgery','general_strengthening'],
  'beginner', array['recover','strengthen'],
  3, 15, 45,
- array[],
+ array[]::text[],
  'VMO activation crucial for patellofemoral tracking. Evidence-based for PFPS rehab (Witvrouw et al., 2014).'),
 
 ('Wall Sit',
@@ -91,7 +91,7 @@ insert into exercises (name, description, body_region, muscle_groups, conditions
  array['patellofemoral_pain','it_band_syndrome'],
  'beginner', array['recover','strengthen'],
  3, 15, 45,
- array[],
+ array[]::text[],
  'Hip abductor weakness contributes to patellofemoral malalignment. Clamshell directly targets gluteus medius.'),
 
 -- SHOULDER
@@ -101,7 +101,7 @@ insert into exercises (name, description, body_region, muscle_groups, conditions
  array['rotator_cuff_tear','frozen_shoulder','post_surgery'],
  'beginner', array['recover','mobility'],
  3, 20, 30,
- array[],
+ array[]::text[],
  'Codman pendulum exercises — distraction reduces compressive forces. First-line in shoulder rehab guidelines.'),
 
 ('Band External Rotation',
@@ -119,5 +119,5 @@ insert into exercises (name, description, body_region, muscle_groups, conditions
  array['shoulder_impingement','posture','upper_back_pain'],
  'beginner', array['recover','strengthen','mobility'],
  3, 12, 45,
- array[],
+ array[]::text[],
  'Scapular stability is prerequisite for shoulder function. Trapezius strengthening reduces impingement risk.');

@@ -62,6 +62,32 @@ OUTPUT: Return ONLY valid JSON matching this exact schema — no markdown, no ex
 }`
 }
 
+const BODY_REGIONS = [
+  'lower_back', 'upper_back', 'neck', 'shoulder',
+  'knee', 'hip', 'ankle', 'elbow', 'wrist', 'chest', 'core',
+] as const
+
+export function buildAnalyzePrompt(description: string): string {
+  return `You are an evidence-based musculoskeletal triage assistant. A patient describes their problem in their own words. Identify the single most likely body region and 3–5 plausible causes/conditions drawn ONLY from established clinical knowledge (APTA & NICE clinical practice guidelines, orthopaedic and physiotherapy literature). For each cause give one short plain-language sentence explaining why it fits the description.
+
+Flag seek_medical_attention: true if the description contains red flags (bilateral leg symptoms, bladder/bowel dysfunction, unexplained weight loss, severe unrelenting night pain, history of cancer, high-energy trauma, fever with spinal pain, progressive neurological deficit).
+
+"region" and each cause "region" MUST be one of exactly these values:
+${BODY_REGIONS.join(', ')}
+
+Return ONLY valid JSON, no markdown, no commentary, in this exact schema:
+{
+  "region": "one of the allowed region values, or the best fit",
+  "seek_medical_attention": false,
+  "advice": "one short sentence of safe general guidance",
+  "causes": [
+    { "condition": "short condition name", "region": "allowed region value", "explanation": "one sentence on why it fits" }
+  ]
+}
+
+PATIENT DESCRIPTION: "${description.replace(/"/g, "'")}"`
+}
+
 export function buildUserPrompt(input: GenerateProgramInput, exercises: Exercise[]): string {
   const exerciseList = exercises.map(e =>
     `- ID: ${e.id} | Name: ${e.name} | Conditions: ${e.conditions.join(', ')} | Goals: ${e.goal.join(', ')} | Difficulty: ${e.difficulty} | Evidence: ${e.evidence_notes}`

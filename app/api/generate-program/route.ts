@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { createClient as createServiceClient } from '@supabase/supabase-js'
-import { geminiModel } from '@/lib/claude/client'
+import { generateText } from '@/lib/claude/client'
 import { buildSystemPrompt, buildUserPrompt } from '@/lib/claude/prompts'
 import type { GenerateProgramInput, Exercise } from '@/types'
 import type { ClaudeProgram } from '@/lib/claude/types'
@@ -29,10 +29,15 @@ export async function POST(request: NextRequest) {
     exercises = data ?? []
   }
 
-  // Call Gemini (free tier: 1,500 requests/day)
+  // Call Gemini (free tier) with retry/fallback for transient overloads.
   const fullPrompt = buildSystemPrompt() + '\n\n' + buildUserPrompt(input, exercises)
-  const result = await geminiModel.generateContent(fullPrompt)
-  const rawText = result.response.text()
+  let rawText: string
+  try {
+    rawText = await generateText(fullPrompt)
+  } catch (err) {
+    console.error('[generate-program] generateText failed:', String((err as Error)?.message ?? err))
+    return NextResponse.json({ error: 'The AI service is busy right now. Please try again in a moment.' }, { status: 503 })
+  }
 
   let parsed: ClaudeProgram
   try {
@@ -40,6 +45,7 @@ export async function POST(request: NextRequest) {
     const cleaned = rawText.replace(/^```(?:json)?\n?/m, '').replace(/\n?```$/m, '').trim()
     parsed = JSON.parse(cleaned)
   } catch {
+    console.error('[generate-program] JSON parse failed. Raw (first 600):', rawText.slice(0, 600))
     return NextResponse.json({ error: 'Failed to parse AI response' }, { status: 500 })
   }
 
@@ -73,6 +79,7 @@ export async function POST(request: NextRequest) {
     .single()
 
   if (progError || !program) {
+    console.error('[generate-program] program insert failed:', JSON.stringify(progError))
     return NextResponse.json({ error: 'Failed to save program' }, { status: 500 })
   }
 

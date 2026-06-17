@@ -18,8 +18,8 @@ const config: Config = {
           border: '#22c55e22',
         },
         clinical: {
-          bg: '#f4f7f9',
-          surface: '#e8f5ee',
+          bg: '#fbfaf7',
+          surface: '#f1f5f2',
           accent: '#15803d',
           muted: '#1a5c35',
           pain: '#f87171',
